@@ -834,7 +834,7 @@ export const EEA_PRODUCTS: EeaProduct[] = [
   "supplier": "GET Auto",
   "supplierSlug": "get-auto",
   "city": "Lagos",
-  "summary": "Electric vehicle listed by GET Auto.",
+  "summary": "Your written quote confirms the final price, stock and delivery.",
   "specs": [],
   "sample": false,
   "price": {
@@ -853,7 +853,7 @@ export const EEA_PRODUCTS: EeaProduct[] = [
   "supplier": "GET Auto",
   "supplierSlug": "get-auto",
   "city": "Lagos",
-  "summary": "Vehicle listed by GET Auto.",
+  "summary": "Your written quote confirms the final price, stock and delivery.",
   "specs": [],
   "sample": false,
   "price": {
