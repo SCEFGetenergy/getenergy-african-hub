@@ -41,3 +41,5 @@
 - The six business pillars, their enquiry paths and page ownership live in src/legacy/pillars.ts; the header gives each pillar its own menu and legacy.ts renders the service-page pillar strip from it. Planned offerings are text only, never links. Why: one source for enquiry routing and no proposed service presented as available.
 - EEA54 catalogue: src/lib/eea54.ts; /eea54/* React routes hand off to the EEA54 form via ?need=; samples never carry prices. Why: one catalogue and enquiry path.
 - Service portal sections come from pillars.ts in legacy.ts; pillars.ts maps request types for the account filter. Why: one source.
+
+- GETS Trading research navigation/content lives in src/lib/trading.ts; /trading is React-owned inside the legacy shell. Why: a dedicated portal without duplicating business pillars or simulating provider integrations.

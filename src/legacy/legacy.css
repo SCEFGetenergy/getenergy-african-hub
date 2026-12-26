@@ -1102,3 +1102,44 @@ details[open]>*:not(summary){animation:detopen .22s ease-out}
 .svc-portal .mk-top+.head,.svc-portal .pillar-plan+.head{margin-top:56px}
 .svc-track{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1024px){.svc-portal .mk-top{grid-template-columns:minmax(0,1fr)}}
+
+/* GETS Trading: a research portal, not a seventh business pillar. */
+.gets-promotion{background:var(--panel)}
+.gets-promo-grid,.gets-hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.gets-promotion h2{font-size:clamp(2.6rem,5vw,4rem)}
+.gets-tagline{font:700 1.7rem/1.2 var(--display);margin:12px 0}
+.gets-commercial{margin-top:32px}
+.gets-screen{background:var(--navy-deep);color:#fff;border:1px solid var(--blue);border-radius:18px;padding:26px;min-width:0;box-shadow:0 15px 35px #081F4514}
+.gets-screen svg{width:100%;height:auto;display:block;margin:18px 0}
+.gets-grid{stroke:#ffffff18;stroke-width:1;fill:none}
+.gets-line{stroke:var(--lime);stroke-width:3;fill:none}
+.gets-screen p{color:#fff;font-size:.85rem;margin:0}
+.gets-screen .gets-graphic-note{color:#ccd8ea;font-size:.82rem}
+.gets-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.gets-pills span{border:1px solid #ffffff35;border-radius:24px;padding:5px 12px;font-size:.75rem;letter-spacing:.04em}
+.gets-hero{background:var(--navy-deep);color:#fff;padding:64px 0}
+.gets-hero h1{color:#fff;font-size:clamp(2.5rem,6vw,4.6rem)}
+.gets-hero .eyebrow{color:var(--lime)}
+.gets-hero .gets-tagline{color:var(--lime)}
+.gets-workspace{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;padding-top:40px;padding-bottom:56px}
+.gets-nav{display:flex;flex-direction:column;gap:5px;align-self:start;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--panel)}
+.gets-nav a,.gets-market-nav a{min-height:44px;padding:10px 12px;color:var(--ink);font-weight:600;border-radius:8px;text-decoration:none}
+.gets-nav a[aria-current],.gets-market-nav a[aria-current]{background:var(--green-soft);color:var(--ink);box-shadow:inset 3px 0 var(--green)}
+.gets-content{min-width:0}
+.gets-content h2{font-size:clamp(1.8rem,3vw,2.7rem);margin:8px 0 20px}
+.gets-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.gets-card{display:block;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:24px;text-decoration:none;color:var(--ink);min-width:0}
+.gets-card h3,.gets-callout h3{font-size:1.6rem;margin:12px 0}
+.gets-card p,.gets-callout p{color:var(--muted)}
+.gets-card b,.gets-resource{color:var(--blue)}
+.gets-status{display:inline-block;padding:5px 10px;background:var(--green-soft);color:var(--ink);border-radius:20px;font-size:.78rem;font-weight:600}
+.gets-market-nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.gets-market-nav a{border:1px solid var(--line);font-size:.9rem}
+.gets-callout{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin:24px 0}
+.gets-lessons{display:grid;gap:12px;margin-top:24px}
+.gets-lessons details{border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.gets-lessons summary{font-weight:700;cursor:pointer;min-height:44px;align-content:center}
+.gets-resource{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.gets-disclaimer{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;font-size:.85rem;color:var(--muted)}
+@media(max-width:900px){.gets-promo-grid,.gets-hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}.gets-workspace{grid-template-columns:minmax(0,1fr);gap:24px}.gets-nav{flex-direction:row;flex-wrap:wrap}.gets-nav a{flex:1 1 140px}.gets-hero{padding:40px 0}}
+@media(max-width:540px){.gets-cards{grid-template-columns:minmax(0,1fr)}.gets-screen{padding:20px}.gets-commercial{grid-template-columns:minmax(0,1fr)}.gets-promotion .btn{width:100%}.gets-card,.gets-callout{padding:20px}.gets-nav a{font-size:.9rem}}

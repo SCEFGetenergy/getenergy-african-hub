@@ -43,6 +43,7 @@ import { Route as SmartMeteringRouteImport } from './routes/smart-metering'
 import { Route as SolarPowerRouteImport } from './routes/solar-power'
 import { Route as TeamInviteRouteImport } from './routes/team-invite'
 import { Route as TechnologyRouteImport } from './routes/technology'
+import { Route as TradingRouteImport } from './routes/trading'
 import { Route as TrainingRouteImport } from './routes/training'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -257,6 +258,11 @@ const TeamInviteRoute = TeamInviteRouteImport.update({
 const TechnologyRoute = TechnologyRouteImport.update({
   id: '/technology',
   path: '/technology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TradingRoute = TradingRouteImport.update({
+  id: '/trading',
+  path: '/trading',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrainingRoute = TrainingRouteImport.update({
@@ -544,6 +550,7 @@ export interface FileRoutesByFullPath {
   '/solar-power': typeof SolarPowerRoute
   '/team-invite': typeof TeamInviteRoute
   '/technology': typeof TechnologyRoute
+  '/trading': typeof TradingRoute
   '/training': typeof TrainingRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -625,6 +632,7 @@ export interface FileRoutesByTo {
   '/solar-power': typeof SolarPowerRoute
   '/team-invite': typeof TeamInviteRoute
   '/technology': typeof TechnologyRoute
+  '/trading': typeof TradingRoute
   '/training': typeof TrainingRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -708,6 +716,7 @@ export interface FileRoutesById {
   '/solar-power': typeof SolarPowerRoute
   '/team-invite': typeof TeamInviteRoute
   '/technology': typeof TechnologyRoute
+  '/trading': typeof TradingRoute
   '/training': typeof TrainingRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -791,6 +800,7 @@ export interface FileRouteTypes {
     | '/solar-power'
     | '/team-invite'
     | '/technology'
+    | '/trading'
     | '/training'
     | '/account'
     | '/admin'
@@ -872,6 +882,7 @@ export interface FileRouteTypes {
     | '/solar-power'
     | '/team-invite'
     | '/technology'
+    | '/trading'
     | '/training'
     | '/account'
     | '/admin'
@@ -954,6 +965,7 @@ export interface FileRouteTypes {
     | '/solar-power'
     | '/team-invite'
     | '/technology'
+    | '/trading'
     | '/training'
     | '/_authenticated/account'
     | '/_authenticated/admin'
@@ -1037,6 +1049,7 @@ export interface RootRouteChildren {
   SolarPowerRoute: typeof SolarPowerRoute
   TeamInviteRoute: typeof TeamInviteRoute
   TechnologyRoute: typeof TechnologyRoute
+  TradingRoute: typeof TradingRoute
   TrainingRoute: typeof TrainingRoute
   AcademyLoginRoute: typeof AcademyLoginRoute
   AcademyRegisterRoute: typeof AcademyRegisterRoute
@@ -1311,6 +1324,13 @@ declare module '@tanstack/react-router' {
       path: '/technology'
       fullPath: '/technology'
       preLoaderRoute: typeof TechnologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trading': {
+      id: '/trading'
+      path: '/trading'
+      fullPath: '/trading'
+      preLoaderRoute: typeof TradingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/training': {
@@ -1708,6 +1728,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolarPowerRoute: SolarPowerRoute,
   TeamInviteRoute: TeamInviteRoute,
   TechnologyRoute: TechnologyRoute,
+  TradingRoute: TradingRoute,
   TrainingRoute: TrainingRoute,
   AcademyLoginRoute: AcademyLoginRoute,
   AcademyRegisterRoute: AcademyRegisterRoute,

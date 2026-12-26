@@ -21,3 +21,10 @@ describe('EEA54 marketplace route ownership', () => {
     expect(isReactPage('/eea54-other')).toBe(false);
   });
 });
+
+describe('GETS Trading route ownership', () => {
+  it('renders the trading portal without consuming unrelated paths', () => {
+    expect(isReactPage('/trading')).toBe(true);
+    expect(isReactPage('/trading-other')).toBe(false);
+  });
+});

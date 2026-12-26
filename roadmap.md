@@ -138,3 +138,9 @@
 - [ ] Signed-in check of the per-service account filter (needs a test account; not opened this turn)
 - [ ] Owner to confirm: GET Auto "Planned" label for conventional vehicles and trucks now that priced trucks are listed
 - [x] Vehicle prices approved and shown; January 2027 Academy intake held at the owner's request (plan says B18, site says B16 — unresolved)
+
+## GETS Trading portal
+- [x] Dedicated /trading research and education portal, homepage promotion and three commercial CTAs; no seventh business unit
+- [x] Verified 1440/1280/1024/390/360 navigation and research views, provider links, existing signed-out account flow; 271 tests passed and preview build OK
+- [x] Keep the current six units; place GETS Trading as the seventh navigation item immediately before Company (owner follow-up)
+- [ ] Live data, broker connection, AI research, calendar and account-linked alerts/watchlists/journal — owner confirmed providers not chosen; waiting for selection and integration credentials
