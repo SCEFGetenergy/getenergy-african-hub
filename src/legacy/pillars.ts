@@ -84,3 +84,22 @@ export function localHref(href: string, pathname: string): string {
   const i = href.indexOf("#");
   return i > 0 && href.slice(0, i) === pathname ? href.slice(i) : href;
 }
+
+/** Which pillar a stored request belongs to, by its request type; shared enquiries list both. */
+const REQUEST_PILLARS: Record<string, PillarKey[]> = {
+  electricity: ["electricity"], bills: ["electricity"], equipment: ["electricity"], paas: ["electricity"], community: ["electricity"],
+  training: ["academy"],
+  ev: ["auto", "emobility"], "fleet-transition": ["auto"],
+  eea: ["eea54"],
+  fuel: ["fuel"], cngbook: ["fuel"], "cng-maintenance": ["fuel"], "cng-refuelling": ["fuel"],
+  "host-site": ["emobility"], "ev-hybrid-services": ["emobility"],
+};
+
+export function pillarsForRequestType(type: string): PillarKey[] {
+  if (type.startsWith("academy-")) return ["academy"];
+  return REQUEST_PILLARS[type] ?? [];
+}
+
+export function isPillarKey(value: unknown): value is PillarKey {
+  return typeof value === "string" && PILLARS.some((p) => p.key === value);
+}

@@ -13,3 +13,11 @@ describe('request-answer route ownership', () => {
     expect(isReactPage('/answers-missing')).toBe(false);
   });
 });
+describe('EEA54 marketplace route ownership', () => {
+  it('renders category, product and store pages through the React outlet', () => {
+    expect(isReactPage('/eea54/category/vehicles')).toBe(true);
+    expect(isReactPage('/eea54/product/baic-x55-apex')).toBe(true);
+    expect(isReactPage('/eea54/store/get-auto')).toBe(true);
+    expect(isReactPage('/eea54-other')).toBe(false);
+  });
+});

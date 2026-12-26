@@ -10,8 +10,10 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHero, Section, SectionHeading } from "@/components/site/ui-bits";
 import { BRAND } from "@/lib/site";
+import { PILLARS, isPillarKey, pillarsForRequestType, type PillarKey } from "@/legacy/pillars";
 
 export const Route = createFileRoute("/_authenticated/account")({
+  validateSearch: (s: Record<string, unknown>): { service?: PillarKey } => (isPillarKey(s["service"]) ? { service: s["service"] } : {}),
   head: () => ({
     meta: [
       { title: "My Account | GetEnergy Dashboard" },
@@ -50,11 +52,15 @@ const STATUS_STYLES: Record<string, string> = {
   closed: "bg-muted text-muted-foreground",
 };
 
+const chip = (on: boolean) =>
+  `inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary"}`;
+
 const statusLabel = (status: string) => STATUS_LABELS[status.toLowerCase()] ?? status;
 const statusStyle = (status: string) => STATUS_STYLES[status.toLowerCase()] ?? "bg-muted text-muted-foreground";
 
 function AccountPage() {
   const navigate = useNavigate();
+  const { service } = Route.useSearch();
   const queryClient = useQueryClient();
 
   const profileQuery = useQuery({
@@ -144,6 +150,8 @@ function AccountPage() {
 
   const profile = profileQuery.data;
   const requests = requestsQuery.data ?? [];
+  const activePillar = service ? PILLARS.find((p) => p.key === service) : undefined;
+  const shown = service ? requests.filter((r) => pillarsForRequestType(r.request_type).includes(service)) : requests;
   const electricityRequests = electricityQuery.data ?? [];
 
   return (
@@ -207,23 +215,33 @@ function AccountPage() {
           </Card>
 
           <div>
-            <SectionHeading eyebrow="My requests" title={`${requests.length} request${requests.length === 1 ? "" : "s"}`} />
+            <SectionHeading eyebrow="My requests" title={`${shown.length} request${shown.length === 1 ? "" : "s"}`} />
+            <nav aria-label="Filter requests by service" className="mt-4 flex flex-wrap gap-2">
+              <Link to="/account" aria-current={service ? undefined : "true"} className={chip(!service)}>All services</Link>
+              {PILLARS.map((p) => (
+                <Link key={p.key} to="/account" search={{ service: p.key }} aria-current={service === p.key ? "true" : undefined} className={chip(service === p.key)}>
+                  {p.name}
+                </Link>
+              ))}
+            </nav>
             <div className="mt-6 space-y-4">
               {requestsQuery.isLoading ? (
                 <p className="text-sm text-muted-foreground">Loading your requests…</p>
-              ) : requests.length === 0 ? (
+              ) : shown.length === 0 ? (
                 <Card>
                   <CardContent className="py-8 text-center">
                     <p className="text-sm text-muted-foreground">
-                      You have not submitted a request yet. Requests made while signed in appear here.
+                      {activePillar
+                        ? `You have no ${activePillar.name} requests yet. Requests made while signed in appear here.`
+                        : "You have not submitted a request yet. Requests made while signed in appear here."}
                     </p>
                     <Button asChild className="mt-4">
-                      <Link to="/contact">{BRAND.primaryCta}</Link>
+                      {activePillar ? <a href={activePillar.enquiry.href}>{activePillar.enquiry.label}</a> : <Link to="/contact">{BRAND.primaryCta}</Link>}
                     </Button>
                   </CardContent>
                 </Card>
               ) : (
-                requests.map((request) => (
+                shown.map((request) => (
                   <Card key={request.id} className="card-elevated">
                     <CardContent className="pt-6">
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -260,6 +278,7 @@ function AccountPage() {
         </div>
       </Section>
 
+      {!service || service === "electricity" ? (
       <Section>
         <SectionHeading eyebrow="Electricity" title="My electricity token requests" />
         <p className="mt-2 text-sm text-muted-foreground">
@@ -305,6 +324,7 @@ function AccountPage() {
           )}
         </div>
       </Section>
+      ) : null}
     </>
   );
 }

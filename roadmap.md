@@ -130,3 +130,11 @@
 ## Homepage showroom follow-up
 - [x] Apply revised heading/intro, BYD default, on-demand videos and quote/explore buttons using the shared showroom catalogue
 - [x] Verify 1440/1024/390/360 layouts, brand/media/model changes, video controls and desktop/mobile quote prefill; 252 tests passed, preview build OK; no publication or enquiry submissions
+
+## EEA54 marketplace portal
+- [x] Rebuild /energy-ecommerce front page in the uploaded marketplace design; all buttons feed the existing EEA54 request form
+- [x] Add separate category, product/vehicle and store pages from the uploaded catalogue; approved GET Auto prices shown with validity
+- [x] Other services: portal section on each legacy service page, per-service filter in the account area, buttons checked
+- [ ] Signed-in check of the per-service account filter (needs a test account; not opened this turn)
+- [ ] Owner to confirm: GET Auto "Planned" label for conventional vehicles and trucks now that priced trucks are listed
+- [x] Vehicle prices approved and shown; January 2027 Academy intake held at the owner's request (plan says B18, site says B16 — unresolved)

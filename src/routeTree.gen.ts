@@ -53,6 +53,7 @@ import { Route as AcademyResetPasswordRouteImport } from './routes/academy.reset
 import { Route as ApiSophiaRouteImport } from './routes/api/sophia'
 import { Route as CompanyIndexRouteImport } from './routes/company.index'
 import { Route as CompanySplatRouteImport } from './routes/company.$'
+import { Route as Eea54IndexRouteImport } from './routes/eea54.index'
 import { Route as PoliciesGenderDiversityInclusionRouteImport } from './routes/policies.gender-diversity-inclusion'
 import { Route as PoliciesPrivacyRouteImport } from './routes/policies.privacy'
 import { Route as PoliciesRefundsRouteImport } from './routes/policies.refunds'
@@ -78,6 +79,9 @@ import { Route as AuthenticatedAcademyProgrammesRouteImport } from './routes/_au
 import { Route as AuthenticatedAcademySkillsPassportRouteImport } from './routes/_authenticated/academy.skills-passport'
 import { Route as AuthenticatedAcademySupportRouteImport } from './routes/_authenticated/academy.support'
 import { Route as ApiPublicLeadAlertRouteImport } from './routes/api/public/lead-alert'
+import { Route as Eea54CategorySlugRouteImport } from './routes/eea54.category.$slug'
+import { Route as Eea54ProductSlugRouteImport } from './routes/eea54.product.$slug'
+import { Route as Eea54StoreSlugRouteImport } from './routes/eea54.store.$slug'
 import { Route as TrainingCertificationProfessionalCertificationsIndexRouteImport } from './routes/training-certification/professional-certifications/index'
 import { Route as TrainingCertificationProfessionalCertificationsCodeRouteImport } from './routes/training-certification/professional-certifications/$code'
 import { Route as TrainingCertificationProfessionalCertificationsWaitlistRouteImport } from './routes/training-certification/professional-certifications/waitlist'
@@ -305,6 +309,11 @@ const CompanySplatRoute = CompanySplatRouteImport.update({
   path: '/company/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Eea54IndexRoute = Eea54IndexRouteImport.update({
+  id: '/eea54/',
+  path: '/eea54/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PoliciesGenderDiversityInclusionRoute =
   PoliciesGenderDiversityInclusionRouteImport.update({
     id: '/policies/gender-diversity-inclusion',
@@ -445,6 +454,21 @@ const ApiPublicLeadAlertRoute = ApiPublicLeadAlertRouteImport.update({
   path: '/api/public/lead-alert',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Eea54CategorySlugRoute = Eea54CategorySlugRouteImport.update({
+  id: '/eea54/category/$slug',
+  path: '/eea54/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Eea54ProductSlugRoute = Eea54ProductSlugRouteImport.update({
+  id: '/eea54/product/$slug',
+  path: '/eea54/product/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Eea54StoreSlugRoute = Eea54StoreSlugRouteImport.update({
+  id: '/eea54/store/$slug',
+  path: '/eea54/store/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainingCertificationProfessionalCertificationsIndexRoute =
   TrainingCertificationProfessionalCertificationsIndexRouteImport.update({
     id: '/training-certification/professional-certifications/',
@@ -542,6 +566,7 @@ export interface FileRoutesByFullPath {
   '/training-certification/waitlist': typeof TrainingCertificationWaitlistRoute
   '/academy/': typeof AcademyIndexRoute
   '/company/': typeof CompanyIndexRoute
+  '/eea54/': typeof Eea54IndexRoute
   '/sophia/': typeof SophiaIndexRoute
   '/training-certification/': typeof TrainingCertificationIndexRoute
   '/academy/applications': typeof AuthenticatedAcademyApplicationsRoute
@@ -555,6 +580,9 @@ export interface FileRoutesByFullPath {
   '/academy/skills-passport': typeof AuthenticatedAcademySkillsPassportRoute
   '/academy/support': typeof AuthenticatedAcademySupportRoute
   '/api/public/lead-alert': typeof ApiPublicLeadAlertRoute
+  '/eea54/category/$slug': typeof Eea54CategorySlugRoute
+  '/eea54/product/$slug': typeof Eea54ProductSlugRoute
+  '/eea54/store/$slug': typeof Eea54StoreSlugRoute
   '/training-certification/professional-certifications/$code': typeof TrainingCertificationProfessionalCertificationsCodeRoute
   '/training-certification/professional-certifications/waitlist': typeof TrainingCertificationProfessionalCertificationsWaitlistRoute
   '/training-certification/programmes/$slug': typeof TrainingCertificationProgrammesSlugRoute
@@ -619,6 +647,7 @@ export interface FileRoutesByTo {
   '/training-certification/waitlist': typeof TrainingCertificationWaitlistRoute
   '/academy': typeof AcademyIndexRoute
   '/company': typeof CompanyIndexRoute
+  '/eea54': typeof Eea54IndexRoute
   '/sophia': typeof SophiaIndexRoute
   '/training-certification': typeof TrainingCertificationIndexRoute
   '/academy/applications': typeof AuthenticatedAcademyApplicationsRoute
@@ -632,6 +661,9 @@ export interface FileRoutesByTo {
   '/academy/skills-passport': typeof AuthenticatedAcademySkillsPassportRoute
   '/academy/support': typeof AuthenticatedAcademySupportRoute
   '/api/public/lead-alert': typeof ApiPublicLeadAlertRoute
+  '/eea54/category/$slug': typeof Eea54CategorySlugRoute
+  '/eea54/product/$slug': typeof Eea54ProductSlugRoute
+  '/eea54/store/$slug': typeof Eea54StoreSlugRoute
   '/training-certification/professional-certifications/$code': typeof TrainingCertificationProfessionalCertificationsCodeRoute
   '/training-certification/professional-certifications/waitlist': typeof TrainingCertificationProfessionalCertificationsWaitlistRoute
   '/training-certification/programmes/$slug': typeof TrainingCertificationProgrammesSlugRoute
@@ -698,6 +730,7 @@ export interface FileRoutesById {
   '/training-certification/waitlist': typeof TrainingCertificationWaitlistRoute
   '/academy/': typeof AcademyIndexRoute
   '/company/': typeof CompanyIndexRoute
+  '/eea54/': typeof Eea54IndexRoute
   '/sophia/': typeof SophiaIndexRoute
   '/training-certification/': typeof TrainingCertificationIndexRoute
   '/_authenticated/academy/applications': typeof AuthenticatedAcademyApplicationsRoute
@@ -711,6 +744,9 @@ export interface FileRoutesById {
   '/_authenticated/academy/skills-passport': typeof AuthenticatedAcademySkillsPassportRoute
   '/_authenticated/academy/support': typeof AuthenticatedAcademySupportRoute
   '/api/public/lead-alert': typeof ApiPublicLeadAlertRoute
+  '/eea54/category/$slug': typeof Eea54CategorySlugRoute
+  '/eea54/product/$slug': typeof Eea54ProductSlugRoute
+  '/eea54/store/$slug': typeof Eea54StoreSlugRoute
   '/training-certification/professional-certifications/$code': typeof TrainingCertificationProfessionalCertificationsCodeRoute
   '/training-certification/professional-certifications/waitlist': typeof TrainingCertificationProfessionalCertificationsWaitlistRoute
   '/training-certification/programmes/$slug': typeof TrainingCertificationProgrammesSlugRoute
@@ -777,6 +813,7 @@ export interface FileRouteTypes {
     | '/training-certification/waitlist'
     | '/academy/'
     | '/company/'
+    | '/eea54/'
     | '/sophia/'
     | '/training-certification/'
     | '/academy/applications'
@@ -790,6 +827,9 @@ export interface FileRouteTypes {
     | '/academy/skills-passport'
     | '/academy/support'
     | '/api/public/lead-alert'
+    | '/eea54/category/$slug'
+    | '/eea54/product/$slug'
+    | '/eea54/store/$slug'
     | '/training-certification/professional-certifications/$code'
     | '/training-certification/professional-certifications/waitlist'
     | '/training-certification/programmes/$slug'
@@ -854,6 +894,7 @@ export interface FileRouteTypes {
     | '/training-certification/waitlist'
     | '/academy'
     | '/company'
+    | '/eea54'
     | '/sophia'
     | '/training-certification'
     | '/academy/applications'
@@ -867,6 +908,9 @@ export interface FileRouteTypes {
     | '/academy/skills-passport'
     | '/academy/support'
     | '/api/public/lead-alert'
+    | '/eea54/category/$slug'
+    | '/eea54/product/$slug'
+    | '/eea54/store/$slug'
     | '/training-certification/professional-certifications/$code'
     | '/training-certification/professional-certifications/waitlist'
     | '/training-certification/programmes/$slug'
@@ -932,6 +976,7 @@ export interface FileRouteTypes {
     | '/training-certification/waitlist'
     | '/academy/'
     | '/company/'
+    | '/eea54/'
     | '/sophia/'
     | '/training-certification/'
     | '/_authenticated/academy/applications'
@@ -945,6 +990,9 @@ export interface FileRouteTypes {
     | '/_authenticated/academy/skills-passport'
     | '/_authenticated/academy/support'
     | '/api/public/lead-alert'
+    | '/eea54/category/$slug'
+    | '/eea54/product/$slug'
+    | '/eea54/store/$slug'
     | '/training-certification/professional-certifications/$code'
     | '/training-certification/professional-certifications/waitlist'
     | '/training-certification/programmes/$slug'
@@ -1009,9 +1057,13 @@ export interface RootRouteChildren {
   TrainingCertificationWaitlistRoute: typeof TrainingCertificationWaitlistRoute
   AcademyIndexRoute: typeof AcademyIndexRoute
   CompanyIndexRoute: typeof CompanyIndexRoute
+  Eea54IndexRoute: typeof Eea54IndexRoute
   SophiaIndexRoute: typeof SophiaIndexRoute
   TrainingCertificationIndexRoute: typeof TrainingCertificationIndexRoute
   ApiPublicLeadAlertRoute: typeof ApiPublicLeadAlertRoute
+  Eea54CategorySlugRoute: typeof Eea54CategorySlugRoute
+  Eea54ProductSlugRoute: typeof Eea54ProductSlugRoute
+  Eea54StoreSlugRoute: typeof Eea54StoreSlugRoute
   TrainingCertificationProfessionalCertificationsCodeRoute: typeof TrainingCertificationProfessionalCertificationsCodeRoute
   TrainingCertificationProfessionalCertificationsWaitlistRoute: typeof TrainingCertificationProfessionalCertificationsWaitlistRoute
   TrainingCertificationProgrammesSlugRoute: typeof TrainingCertificationProgrammesSlugRoute
@@ -1331,6 +1383,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanySplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/eea54/': {
+      id: '/eea54/'
+      path: '/eea54'
+      fullPath: '/eea54/'
+      preLoaderRoute: typeof Eea54IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/policies/gender-diversity-inclusion': {
       id: '/policies/gender-diversity-inclusion'
       path: '/policies/gender-diversity-inclusion'
@@ -1506,6 +1565,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLeadAlertRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/eea54/category/$slug': {
+      id: '/eea54/category/$slug'
+      path: '/eea54/category/$slug'
+      fullPath: '/eea54/category/$slug'
+      preLoaderRoute: typeof Eea54CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eea54/product/$slug': {
+      id: '/eea54/product/$slug'
+      path: '/eea54/product/$slug'
+      fullPath: '/eea54/product/$slug'
+      preLoaderRoute: typeof Eea54ProductSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eea54/store/$slug': {
+      id: '/eea54/store/$slug'
+      path: '/eea54/store/$slug'
+      fullPath: '/eea54/store/$slug'
+      preLoaderRoute: typeof Eea54StoreSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/training-certification/professional-certifications/': {
       id: '/training-certification/professional-certifications/'
       path: '/training-certification/professional-certifications'
@@ -1648,9 +1728,13 @@ const rootRouteChildren: RootRouteChildren = {
   TrainingCertificationWaitlistRoute: TrainingCertificationWaitlistRoute,
   AcademyIndexRoute: AcademyIndexRoute,
   CompanyIndexRoute: CompanyIndexRoute,
+  Eea54IndexRoute: Eea54IndexRoute,
   SophiaIndexRoute: SophiaIndexRoute,
   TrainingCertificationIndexRoute: TrainingCertificationIndexRoute,
   ApiPublicLeadAlertRoute: ApiPublicLeadAlertRoute,
+  Eea54CategorySlugRoute: Eea54CategorySlugRoute,
+  Eea54ProductSlugRoute: Eea54ProductSlugRoute,
+  Eea54StoreSlugRoute: Eea54StoreSlugRoute,
   TrainingCertificationProfessionalCertificationsCodeRoute:
     TrainingCertificationProfessionalCertificationsCodeRoute,
   TrainingCertificationProfessionalCertificationsWaitlistRoute:

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PILLARS, localHref, pillarsForPage } from "./pillars";
+import { PILLARS, isPillarKey, localHref, pillarsForPage, pillarsForRequestType } from "./pillars";
 
 const body = readFileSync(new URL("./body.html", import.meta.url), "utf8");
 const header = body.slice(body.indexOf('<nav class="main"'), body.indexOf("</nav>"));
@@ -34,5 +34,24 @@ describe("six business pillars", () => {
   it("points every enquiry at a form anchor that exists", () => {
     for (const page of ["get-electricity", "pay-bills", "energy-saving-equipment", "power-as-a-service", "get-fuel", "cng", "ev", "energy-ecommerce"])
       for (const { enquiry } of pillarsForPage(page)) expect(body).toContain(`id="${enquiry.href.split("#")[1]}"`);
+  });
+});
+
+describe("requests grouped by pillar in the account area", () => {
+  it("files each request type under its own service", () => {
+    expect(pillarsForRequestType("fuel")).toEqual(["fuel"]);
+    expect(pillarsForRequestType("cngbook")).toEqual(["fuel"]);
+    expect(pillarsForRequestType("bills")).toEqual(["electricity"]);
+    expect(pillarsForRequestType("eea")).toEqual(["eea54"]);
+    expect(pillarsForRequestType("academy-waitlist")).toEqual(["academy"]);
+    expect(pillarsForRequestType("ev")).toEqual(["auto", "emobility"]);
+  });
+  it("leaves general enquiries outside the six services", () => {
+    expect(pillarsForRequestType("contact")).toEqual([]);
+    expect(pillarsForRequestType("careers")).toEqual([]);
+  });
+  it("accepts only real pillar keys from the address bar", () => {
+    expect(isPillarKey("fuel")).toBe(true);
+    expect(isPillarKey("admin")).toBe(false);
   });
 });
