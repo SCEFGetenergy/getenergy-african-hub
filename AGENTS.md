@@ -39,5 +39,5 @@
 - The EV24 proposal is a data-driven React deck in src/components/ev24 on the existing /solutions/clean-mobility route; keep its non-binding status and independent EEA54/EV24 roles explicit. Why: preserve the interactive narrative without implying ownership or a signed partnership.
 - Vehicle showrooms reuse BB_BRANDS and bindBillboard; validate model handoffs through vehicle-selection and preserve visitor-edited form values. Why: one catalogue and safe quote prefill without changing submission flows.
 - The six business pillars, their enquiry paths and page ownership live in src/legacy/pillars.ts; the header gives each pillar its own menu and legacy.ts renders the service-page pillar strip from it. Planned offerings are text only, never links. Why: one source for enquiry routing and no proposed service presented as available.
-- EEA54 catalogue: src/lib/eea54.ts; /energy-ecommerce is the front page, /eea54/* React routes hold category, product and store pages, all handing off to the EEA54 form via ?need=. Samples never carry prices. Why: one catalogue and enquiry path.
-- Service portal sections are generated in legacy.ts from pillars.ts and the header menu; pillars.ts maps request types for the account filter. Why: one source for services and routing.
+- EEA54 catalogue: src/lib/eea54.ts; /eea54/* React routes hand off to the EEA54 form via ?need=; samples never carry prices. Why: one catalogue and enquiry path.
+- Service portal sections come from pillars.ts in legacy.ts; pillars.ts maps request types for the account filter. Why: one source.
