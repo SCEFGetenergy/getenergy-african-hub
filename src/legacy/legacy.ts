@@ -1,6 +1,7 @@
 // @ts-nocheck
 import chargingVideo from "../assets/ev-charging.mp4.asset.json";
 import interiorVideo from "../assets/ev-interior.mp4.asset.json";
+import { pillarsForPage, localHref } from "./pillars";
 import { catalogueModels, vehicleQuoteSelection, canPrefillVehicle } from "./vehicle-selection";
 import chargingPoster from "../assets/ev-charging-poster.jpg.asset.json";
 import interiorPoster from "../assets/ev-interior-poster.jpg.asset.json";
@@ -217,10 +218,16 @@ export function initLegacy(api){
     var pg=pages.filter(function(p){return p.dataset.page===name})[0]||(name===null?null:pages.filter(function(p){return p.dataset.page==="notfound"})[0]);
     pages.forEach(function(p){p.classList.toggle("on",p===pg)});
     links.forEach(function(a){var n=a.getAttribute("href").replace(/^\/?/,"")||"home";if(pg&&n===pg.dataset.page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-    var solT=document.querySelector(".solutions-nav[data-mega=solutions] .mega-trigger"),solP=[].slice.call(document.querySelectorAll("#mega-solutions .mega-item")).map(function(a){return a.getAttribute("href").split("#")[0]});
-    if(solT){if(solP.indexOf(location.pathname)>=0||/^\/solutions\//.test(location.pathname))solT.setAttribute("aria-current","page");else solT.removeAttribute("aria-current")}
-    var academy=document.querySelector(".academy-nav .mega-trigger");
-    if(academy){if(/^\/(training-certification|academy)(\/|$)/.test(location.pathname))academy.setAttribute("aria-current","page");else academy.removeAttribute("aria-current")}
+    // A pillar is current when one of its links matches this page; a link with a hash wins when the hash matches too.
+    var navs=megas().map(function(li){var hs=[].slice.call(li.querySelectorAll(".mega-item")).map(function(a){return a.getAttribute("href")}),path=location.pathname,full=path+location.hash;
+      var exact=hs.indexOf(full)>=0&&!!location.hash,loose=hs.some(function(h){return h.split("#")[0].split("?")[0]===path})||(li.dataset.mega==="academy"&&/^\/(training-certification|academy)(\/|$)/.test(path));
+      return {t:li.querySelector(".mega-trigger"),exact:exact,loose:loose}});
+    var anyExact=navs.some(function(x){return x.exact});
+    navs.forEach(function(x){if(!x.t)return;if(anyExact?x.exact:x.loose)x.t.setAttribute("aria-current","page");else x.t.removeAttribute("aria-current")});
+    if(pg&&!pg.querySelector(".pillar-bar")){var pps=pillarsForPage(pg.dataset.page);if(pps.length){var bar=document.createElement("aside");bar.className="pillar-bar";bar.setAttribute("aria-label","Business pillar");var wrap=document.createElement("div");wrap.className="wrap";
+      pps.forEach(function(pp){var row=document.createElement("div");row.className="pillar-row";var b=document.createElement("b");b.textContent=pp.pillar.name;var sp=document.createElement("span");sp.textContent=pp.pillar.summary;var a=document.createElement("a");a.className="btn green";a.href=localHref(pp.enquiry.href,"/"+pg.dataset.page);a.textContent=pp.enquiry.label+" \u2192";row.appendChild(b);row.appendChild(sp);row.appendChild(a);wrap.appendChild(row)});
+      var all=document.createElement("a");all.className="pillar-all";all.href="/our-services";all.textContent="All six pillars \u2192";wrap.lastChild.appendChild(all);bar.appendChild(wrap);
+      var hero=pg.querySelector(".phero,.page-head");if(hero)hero.insertAdjacentElement("afterend",bar);else pg.insertBefore(bar,pg.firstChild)}}
     if(location.pathname==="/training-certification"&&/^#(programmes|pathways)$/.test(location.hash)){var anchor=document.getElementById(location.hash.slice(1));if(anchor)requestAnimationFrame(function(){anchor.scrollIntoView()})}
     if(pg&&location.hash){var el=document.getElementById(location.hash.slice(1));if(el){el.scrollIntoView();return}}
   }

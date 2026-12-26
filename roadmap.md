@@ -1,5 +1,13 @@
 # Roadmap
 
+## Six-pillar restructure (GET Electricity, GET Academy, GET Auto, EEA54.AFRICA, GET Fuel, GET E-Mobility)
+- [x] Each pillar on the top navigation bar with its services and enquiry button; company links in one menu
+- [x] Homepage, services overview, footer, contact choices and service-page enquiry strips aligned; submissions and references unchanged
+- [x] Planned offerings labelled; EEA54 kept as a separate marketplace
+- [x] Verified 1440/1280/1024/390/360, tests and build; not published
+- [ ] Confirm EEA54.AFRICA's legal relationship with GETS — waiting on management
+- [ ] Pillar strip on Academy and /solutions pages, and pillar grouping in SOPHIA's reviewed answers — not done in this pass
+
 ## Interactive Vehicle Showroom
 - [x] Add homepage promotion, improve the existing showroom and selected-model quote handoff, add Clean Mobility link
 - [x] Verify anchors, brand/model switching, editable prefill, desktop/mobile layout and tests; no live enquiry or publishing
