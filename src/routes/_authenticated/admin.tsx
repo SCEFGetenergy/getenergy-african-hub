@@ -17,6 +17,7 @@ import { visibleSections } from "@/lib/adminAccess";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Chats, useChatDesk } from "@/components/admin/Chats";
 import { IntakeDesk } from "@/components/admin/IntakeDesk";
+import { ExamDesk } from "@/components/admin/ExamDesk";
 import { KnowledgeBaseAdmin, UnansweredAdmin, IntakeAnswersAdmin } from '@/components/admin/SophiaAdmin';
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -77,6 +78,7 @@ function AdminPage() {
     (a.admin || a.edit_content) && { v: 'knowledge', l: 'Knowledge base', c: <KnowledgeBaseAdmin /> },
     (a.admin || a.edit_content) && { v: 'unanswered', l: 'Unanswered', c: <UnansweredAdmin /> },
     s.has("requests") && { v: "academy-intake", l: "January intake", c: <IntakeDesk /> },
+    s.has("requests") && { v: "academy-exams", l: "Exams", c: <ExamDesk /> },
     (a.admin || a.view_requests) && { v: 'intake-answers', l: 'Intake answers', c: <IntakeAnswersAdmin /> },
     s.has("electricity") && { v: "electricity", l: "Electricity", c: <ElectricityQueue /> },
     a.admin && { v: "token-sales", l: "Token sales", c: <TokenSales /> },

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { examAlert } from "@/lib/email/examAlerts";
 
 // Called by the database after each new lead (notify_new_lead trigger).
 // The caller is verified with a private token stored in the database.
@@ -52,6 +53,26 @@ export const Route = createFileRoute("/api/public/lead-alert")({
             if (result.sent) sent = true; else console.error("Intake payment alert not sent", result.reason);
           } catch (error) {
             console.error("Intake payment alert failure", error instanceof Error ? error.name : "Unknown error");
+          }
+          return Response.json({ status: sent ? "sent" : "failed" }, { status: sent ? 200 : 502 });
+        }
+        if ((table === "academy_exam_entries" || table === "academy_exam_sittings" || table === "academy_exam_reviews") && body?.id) {
+          // Academy exams: someone asked to sit a test, handed in a paper or asked for a review. No candidate answers are emailed.
+          const { data: found } = await supabaseAdmin.from(table).select("id").eq("id", body.id).maybeSingle();
+          if (!found) return new Response("Not found", { status: 404 });
+          if (table === "academy_exam_sittings") {
+            const { data: sitting } = await supabaseAdmin.from("academy_exam_sittings").select("intake_id").eq("id", body.id).maybeSingle();
+            const { data: lead } = sitting?.intake_id ? await supabaseAdmin.from("service_requests").select("is_test").eq("id", sitting.intake_id).maybeSingle() : { data: null };
+            if (lead?.is_test) return Response.json({ skipped: "test" });
+          }
+          const what = examAlert(table);
+          const { notifyOwner } = await import("@lovable.dev/email-js");
+          let sent = false;
+          try {
+            const result = await notifyOwner({ subject: what.subject, text: [what.text, "", "Open the team area and choose Exams."].join("\n") }, { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `${table}-${found.id}` });
+            if (result.sent) sent = true; else console.error("Exam alert not sent", result.reason);
+          } catch (error) {
+            console.error("Exam alert failure", error instanceof Error ? error.name : "Unknown error");
           }
           return Response.json({ status: sent ? "sent" : "failed" }, { status: sent ? 200 : 502 });
         }

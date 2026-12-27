@@ -253,6 +253,13 @@
       "when": 1798388312580,
       "tag": "0035_academy_intake_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1798409612438,
+      "tag": "0036_academy_exams",
+      "breakpoints": true
     }
   ]
 }

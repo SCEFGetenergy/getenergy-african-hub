@@ -50,4 +50,4 @@
 - One typeface, Barlow, self-hosted in public/fonts; the brand is written "GET Energy" in visible text. Why: owner's package.
 - Short courses: src/lib/academy-courses.ts (`short-` keys, also in register_academy_course). Intake facts: src/lib/academy-intake.ts; applications are academy-application requests; payment details only when paymentReady(). Why: one source, no placeholder bank details.
 - The training centre is B18 in visible text; #b16 and B16FloorPlan remain for old links. Why: owner's correction.
-- Academy portal: /academy (src/components/academy/app). Intake applicants use only the academy_intake_* functions (Application ID plus email); team via view_requests; practice answers stay in academy-practice.server.ts. Why: no visitor accounts, no answers in the browser.
+- Academy portal: /academy (src/components/academy/app). Intake applicants use only academy_intake_*/academy_exam_* functions (Application ID plus email); certification candidates sign in; team via view_requests. Exam keys stay in the database (practice: academy-practice.server.ts); a marker cannot approve the same result. Why: no visitor accounts, no answers in the browser, fair results.

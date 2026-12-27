@@ -38,7 +38,7 @@ function Page() {
     <Section>
       <div className="mx-auto max-w-3xl">
         <SectionHeading page eyebrow="GET Academy policies" title="Policies" body={'Fees and refunds, scholarships, conduct and safeguarding, and how we handle your data. Rules marked "proposed" are awaiting final management approval.'} />
-        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href="#fees" className={toc}>Fees and refunds</a><a href="#scholarships" className={toc}>Scholarships</a><a href="#conduct" className={toc}>Code of conduct and safeguarding</a><a href="#privacy" className={toc}>Privacy notice</a></p>
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href="#fees" className={toc}>Fees and refunds</a><a href="#scholarships" className={toc}>Scholarships</a><a href="#exams" className={toc}>Exam rules</a><a href="#conduct" className={toc}>Code of conduct and safeguarding</a><a href="#privacy" className={toc}>Privacy notice</a></p>
 
         <h2 id="fees" className={`${h2} mt-10`}>Fees and refund policy</h2>
         <Table min="min-w-[560px]" head={["Fee", "Amount", "Refundable?"]} rows={[
@@ -63,6 +63,18 @@ function Page() {
           ["Commitment to attend", "15", "Group confirmed, attendance pledge, any clash explained"],
         ]} />
         <p className={p}>Steps: shortlisting → exam invitation → exam → ranking → award emails within 5 working days. Ties go to the higher exam score, then the earlier application. Staff never mark someone they know. You may ask for a review within 5 working days of your result. A scholarship does not guarantee a job, internship or referral. You can choose direct payment at any time and skip the exam.</p>
+
+        <h2 id="exams" className={`${h2} mt-12`}>Exam rules: eligibility, marking and review</h2>
+        <p className={p}>Exams are taken in the <Link to="/academy" search={{ tab: "exams" }} className={toc}>GET Academy portal</Link>. These rules are proposed and apply to the scholarship exam and the certification knowledge tests.</p>
+        <ul className={list}>
+          <li><strong>Scholarship exam:</strong> only shortlisted scholarship applicants who are invited, whose exam fee is confirmed, may sit it. One attempt.</li>
+          <li><strong>Certification tests:</strong> you need a GET Academy account and must ask to sit a test. The Academy team checks that you have an accepted place on the course or approved prior learning. Up to 2 attempts; the pass mark is 70%.</li>
+          <li><strong>During the exam:</strong> the clock cannot be paused. Answers are saved as you go and the paper is handed in automatically when time ends. Work alone, without notes, websites or other help.</li>
+          <li><strong>Marking:</strong> multiple-choice questions are marked automatically. Written answers are marked by a team member against a marking guide, without your name.</li>
+          <li><strong>Approval:</strong> you see a result only after a second team member, who did not mark your paper, approves it.</li>
+          <li><strong>Review:</strong> you may ask for a review within 5 working days of your result. The team replies in the portal and either confirms the result or sends the paper back to be marked again.</li>
+          <li><strong>What a pass means:</strong> a passed knowledge test is recorded on your account. It is not a certificate on its own; certificates are not issued on this site yet.</li>
+        </ul>
 
         <h2 id="conduct" className={`${h2} mt-12`}>Learner code of conduct and safeguarding</h2>
         <h3 className={h3}>Learners agree to</h3>

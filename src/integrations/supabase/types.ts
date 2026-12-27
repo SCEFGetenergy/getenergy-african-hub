@@ -57,8 +57,291 @@ export type Database = {
         }
         Relationships: []
       }
+      academy_exam_entries: {
+        Row: {
+          basis: string
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          email: string | null
+          full_name: string
+          id: string
+          paper_id: string
+          statement: string
+          status: string
+          team_note: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          basis: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          email?: string | null
+          full_name: string
+          id?: string
+          paper_id: string
+          statement?: string
+          status?: string
+          team_note?: string | null
+          user_id: string
+        }
+        Update: {
+          basis?: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          email?: string | null
+          full_name?: string
+          id?: string
+          paper_id?: string
+          statement?: string
+          status?: string
+          team_note?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academy_exam_entries_paper_id_fkey"
+            columns: ["paper_id"]
+            isOneToOne: false
+            referencedRelation: "academy_exam_papers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      academy_exam_papers: {
+        Row: {
+          id: string
+          is_open: boolean
+          kind: string
+          max_attempts: number
+          minutes: number
+          objective_count: number
+          pass_mark: number
+          sort: number
+          title: string
+          written_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          is_open?: boolean
+          kind: string
+          max_attempts?: number
+          minutes: number
+          objective_count: number
+          pass_mark: number
+          sort?: number
+          title: string
+          written_count?: number
+        }
+        Update: {
+          id?: string
+          is_open?: boolean
+          kind?: string
+          max_attempts?: number
+          minutes?: number
+          objective_count?: number
+          pass_mark?: number
+          sort?: number
+          title?: string
+          written_count?: number
+        }
+        Relationships: []
+      }
+      academy_exam_questions: {
+        Row: {
+          active: boolean
+          answer: string | null
+          guide: string | null
+          id: string
+          kind: string
+          marks: number
+          model_answer: string | null
+          options: Json | null
+          paper_id: string
+          prompt: string
+          topic: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          answer?: string | null
+          guide?: string | null
+          id: string
+          kind: string
+          marks?: number
+          model_answer?: string | null
+          options?: Json | null
+          paper_id: string
+          prompt: string
+          topic?: string | null
+        }
+        Update: {
+          active?: boolean
+          answer?: string | null
+          guide?: string | null
+          id?: string
+          kind?: string
+          marks?: number
+          model_answer?: string | null
+          options?: Json | null
+          paper_id?: string
+          prompt?: string
+          topic?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academy_exam_questions_paper_id_fkey"
+            columns: ["paper_id"]
+            isOneToOne: false
+            referencedRelation: "academy_exam_papers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      academy_exam_reviews: {
+        Row: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          id: string
+          reason: string
+          reply: string | null
+          sitting_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          reason: string
+          reply?: string | null
+          sitting_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          reason?: string
+          reply?: string | null
+          sitting_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academy_exam_reviews_sitting_id_fkey"
+            columns: ["sitting_id"]
+            isOneToOne: true
+            referencedRelation: "academy_exam_sittings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      academy_exam_sittings: {
+        Row: {
+          answers: NonNullable<Json>
+          approved_at: string | null
+          approved_by: string | null
+          attempt: number
+          deadline: string
+          entry_id: string | null
+          id: string
+          intake_id: string | null
+          marked_at: string | null
+          marked_by: string | null
+          objective_marks: number | null
+          objective_total: number | null
+          paper_id: string
+          questions: NonNullable<Json>
+          score: number | null
+          started_at: string
+          status: string
+          submitted_at: string | null
+          written_marks: Json | null
+          written_score: number | null
+          written_total: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          approved_at?: string | null
+          approved_by?: string | null
+          attempt?: number
+          deadline: string
+          entry_id?: string | null
+          id?: string
+          intake_id?: string | null
+          marked_at?: string | null
+          marked_by?: string | null
+          objective_marks?: number | null
+          objective_total?: number | null
+          paper_id: string
+          questions: NonNullable<Json>
+          score?: number | null
+          started_at?: string
+          status?: string
+          submitted_at?: string | null
+          written_marks?: Json | null
+          written_score?: number | null
+          written_total?: number | null
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          approved_at?: string | null
+          approved_by?: string | null
+          attempt?: number
+          deadline?: string
+          entry_id?: string | null
+          id?: string
+          intake_id?: string | null
+          marked_at?: string | null
+          marked_by?: string | null
+          objective_marks?: number | null
+          objective_total?: number | null
+          paper_id?: string
+          questions?: NonNullable<Json>
+          score?: number | null
+          started_at?: string
+          status?: string
+          submitted_at?: string | null
+          written_marks?: Json | null
+          written_score?: number | null
+          written_total?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academy_exam_sittings_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "academy_exam_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "academy_exam_sittings_intake_id_fkey"
+            columns: ["intake_id"]
+            isOneToOne: false
+            referencedRelation: "academy_intake"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "academy_exam_sittings_paper_id_fkey"
+            columns: ["paper_id"]
+            isOneToOne: false
+            referencedRelation: "academy_exam_papers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       academy_intake: {
         Row: {
+          commitment_score: number | null
           created_at: string
           group_assigned: string | null
           id: string
@@ -71,6 +354,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          commitment_score?: number | null
           created_at?: string
           group_assigned?: string | null
           id: string
@@ -82,6 +366,7 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
+          commitment_score?: number | null
           created_at?: string
           group_assigned?: string | null
           id?: string
@@ -98,6 +383,36 @@ export type Database = {
             columns: ["id"]
             isOneToOne: true
             referencedRelation: "service_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      academy_intake_need_marks: {
+        Row: {
+          created_at: string
+          intake_id: string
+          marker: string
+          marks: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          intake_id: string
+          marker: string
+          marks: number
+        }
+        Update: {
+          created_at?: string
+          intake_id?: string
+          marker?: string
+          marks?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academy_intake_need_marks_intake_id_fkey"
+            columns: ["intake_id"]
+            isOneToOne: false
+            referencedRelation: "academy_intake"
             referencedColumns: ["id"]
           },
         ]
@@ -2054,6 +2369,60 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      academy_exam_approve: { Args: { p_sitting: string }; Returns: Json }
+      academy_exam_ask_review: {
+        Args: {
+          p_email?: string
+          p_reason: string
+          p_reference?: string
+          p_sitting: string
+        }
+        Returns: Json
+      }
+      academy_exam_close_review: {
+        Args: { p_remark: boolean; p_reply: string; p_review: string }
+        Returns: Json
+      }
+      academy_exam_decide_entry: {
+        Args: { p_eligible: boolean; p_entry: string; p_note?: string }
+        Returns: Json
+      }
+      academy_exam_expire: {
+        Args: { p_intake: string; p_user: string }
+        Returns: undefined
+      }
+      academy_exam_finalise: { Args: { p_sitting: string }; Returns: undefined }
+      academy_exam_mark: {
+        Args: { p_marks: Json; p_sitting: string }
+        Returns: Json
+      }
+      academy_exam_overview: {
+        Args: { p_email?: string; p_reference?: string }
+        Returns: Json
+      }
+      academy_exam_request: {
+        Args: {
+          p_basis: string
+          p_full_name: string
+          p_paper: string
+          p_statement: string
+        }
+        Returns: Json
+      }
+      academy_exam_save: {
+        Args: {
+          p_answers: Json
+          p_email?: string
+          p_final: boolean
+          p_reference?: string
+          p_sitting: string
+        }
+        Returns: Json
+      }
+      academy_exam_start: {
+        Args: { p_email?: string; p_paper: string; p_reference?: string }
+        Returns: Json
+      }
       academy_intake_accept: {
         Args: { p_email: string; p_reference: string }
         Returns: Json
@@ -2061,6 +2430,10 @@ export type Database = {
       academy_intake_lookup: {
         Args: { p_email: string; p_reference: string }
         Returns: string
+      }
+      academy_intake_mark_need: {
+        Args: { p_intake: string; p_marks: number }
+        Returns: Json
       }
       academy_intake_report_payment: {
         Args: {

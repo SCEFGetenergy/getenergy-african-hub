@@ -94,7 +94,7 @@ export function PortalApp({ tab }: { tab: PortalTab }) {
         <main className="flex-1 px-4 py-4 pb-8">
           {tab === "home" ? <HomeTab my={my} /> : null}
           {tab === "apply" ? <ApplyTab my={my} /> : null}
-          {tab === "exams" ? <ExamsTab /> : null}
+          {tab === "exams" ? <ExamsTab my={my} /> : null}
           {tab === "help" ? <HelpTab /> : null}
         </main>
       </div>
