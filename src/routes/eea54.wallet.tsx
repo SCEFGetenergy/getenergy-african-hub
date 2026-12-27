@@ -33,16 +33,20 @@ const STEPS: [string, string][] = [
 ];
 
 type Side = "buyer" | "seller";
+type Total = { name: string; detail: string; amount: string | null };
+type SampleRow = { date: string; payment: string; order: string; amount: string; state: string };
 
-const VIEW: Record<Side, { tab: string; title: string; empty: string; totals: [string, string][] }> = {
+const SAMPLE_BADGE = "inline-flex w-fit rounded-full border border-border bg-background px-2 py-0.5 text-xs font-semibold uppercase leading-5 tracking-wide text-foreground";
+
+const VIEW: Record<Side, { tab: string; title: string; empty: string; totals: Total[] }> = {
   buyer: {
     tab: "Buying",
     title: "What you bought",
     empty: "Nothing yet. Orders you pay for online will show here.",
     totals: [
-      ["Held by the bank", "Money you paid for orders not yet delivered."],
-      ["Refunds on the way", "Refunds the bank is sending back to you."],
-      ["Refunded to you", "Refunds the bank has confirmed."],
+      { name: "Held by the bank", detail: "Money you paid for orders not yet delivered.", amount: null },
+      { name: "Refunds on the way", detail: "Refunds the bank is sending back to you.", amount: null },
+      { name: "Refunded to you", detail: "Refunds the bank has confirmed.", amount: null },
     ],
   },
   seller: {
@@ -50,13 +54,30 @@ const VIEW: Record<Side, { tab: string; title: string; empty: string; totals: [s
     title: "What you sold",
     empty: "No online sales yet.",
     totals: [
-      ["Held by the bank", "Money buyers paid for orders you have not yet delivered."],
-      ["Payments on the way", "Payments the bank is sending to you."],
-      ["Paid to you", "Payments the bank has confirmed."],
-      ["EEA54 fees", "Marketplace fees taken from your sales."],
+      { name: "Held by the bank", detail: "Money buyers paid for orders you have not yet delivered.", amount: "₦90,000" },
+      { name: "Payments on the way", detail: "Payments the bank is sending to you.", amount: "₦232,593" },
+      { name: "Paid to you", detail: "Payments the bank has confirmed.", amount: "₦149" },
+      { name: "EEA54 fees", detail: "Marketplace fees taken from your sales.", amount: "₦11" },
     ],
   },
 };
+
+const SAMPLE_ROWS: SampleRow[] = [
+  { date: "27 Dec 2026", payment: "Buyer paid", order: "EEA54-ORD-MY610J90MZL", amount: "₦90,000", state: "Held by the bank" },
+  { date: "27 Dec 2026", payment: "Payment to you", order: "EEA54-ORD-MY610J76EYF", amount: "₦232,500", state: "Sent to the bank" },
+  { date: "27 Dec 2026", payment: "EEA54 fee", order: "EEA54-ORD-MY610J76EYF", amount: "₦17,500", state: "Sent to the bank" },
+  { date: "27 Dec 2026", payment: "Buyer paid", order: "EEA54-ORD-MY610J76EYF", amount: "₦250,000", state: "Instructions sent" },
+  { date: "27 Dec 2026", payment: "Payment to you", order: "EEA54-ORD-MY610J5DALD", amount: "₦93", state: "Waiting to be sent" },
+  { date: "27 Dec 2026", payment: "EEA54 fee", order: "EEA54-ORD-MY610J5DALD", amount: "₦7", state: "Waiting to be sent" },
+  { date: "27 Dec 2026", payment: "Buyer paid", order: "EEA54-ORD-MY610J5DALD", amount: "₦100", state: "Instructions sent" },
+  { date: "27 Dec 2026", payment: "Buyer paid", order: "EEA54-ORD-MY610J2PG48", amount: "₦50", state: "Settled" },
+  { date: "27 Dec 2026", payment: "Payment to you", order: "EEA54-ORD-MY610IY45I0", amount: "₦56", state: "Confirmed by the bank" },
+  { date: "27 Dec 2026", payment: "EEA54 fee", order: "EEA54-ORD-MY610IY45I0", amount: "₦4", state: "Confirmed by the bank" },
+  { date: "27 Dec 2026", payment: "Buyer paid", order: "EEA54-ORD-MY610IY45I0", amount: "₦100", state: "Settled" },
+  { date: "27 Dec 2026", payment: "EEA54 fee", order: "EEA54-ORD-MY610IRRKK5", amount: "₦7", state: "Confirmed by the bank" },
+  { date: "27 Dec 2026", payment: "Payment to you", order: "EEA54-ORD-MY610IRRKK5", amount: "₦93", state: "Confirmed by the bank" },
+  { date: "27 Dec 2026", payment: "Buyer paid", order: "EEA54-ORD-MY610IRRKK5", amount: "₦100", state: "Settled" },
+];
 
 const COLUMNS = ["Date", "Payment", "Order", "Amount", "Where it is"];
 
@@ -75,7 +96,10 @@ function WalletPage() {
 
         <section aria-labelledby="wallet-report" className="mt-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="wallet-report" className="m-0! text-2xl font-bold">{view.title}</h2>
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 id="wallet-report" className="m-0! text-2xl font-bold">{view.title}</h2>
+              {side === "seller" ? <span className={SAMPLE_BADGE}>Sample</span> : null}
+            </div>
             <div className="flex flex-wrap items-end gap-3">
               <div role="group" aria-label="Report" className="flex rounded-md border border-border p-1">
                 {(["buyer", "seller"] as const).map((s) => (
@@ -98,10 +122,16 @@ function WalletPage() {
           </div>
 
           <dl className="mt-6 grid gap-x-8 gap-y-5 border-y border-border py-6 sm:grid-cols-2 lg:grid-cols-4">
-            {view.totals.map(([name, detail]) => (
+            {view.totals.map(({ name, detail, amount }) => (
               <div key={name}>
-                <dt className="font-semibold">{name}</dt>
-                <dd className="m-0! mt-1! text-sm text-muted-foreground">{detail}</dd>
+                <dt className="flex flex-wrap items-center gap-2 font-semibold">
+                  {name}
+                  {amount ? <span className={SAMPLE_BADGE}>Sample</span> : null}
+                </dt>
+                <dd className="m-0! mt-1! text-sm text-muted-foreground">
+                  {amount ? <span className="mb-1 block text-2xl font-extrabold text-foreground">{amount}</span> : null}
+                  {detail}
+                </dd>
               </div>
             ))}
           </dl>
@@ -114,13 +144,29 @@ function WalletPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-border">
-                  <td colSpan={COLUMNS.length} className="py-6 text-muted-foreground">{view.empty}</td>
-                </tr>
+                {side === "seller" ? SAMPLE_ROWS.map((row) => (
+                  <tr key={`${row.order}-${row.payment}`} className="border-b border-border">
+                    <td className="whitespace-nowrap py-3 pr-2 sm:pr-4">{row.date}</td>
+                    <td className="py-3 pr-2 sm:pr-4">
+                      <span className="flex flex-wrap items-center gap-2"><span className={SAMPLE_BADGE}>Sample</span>{row.payment}</span>
+                    </td>
+                    <td className="py-3 pr-2 font-semibold sm:pr-4">{row.order}</td>
+                    <td className="whitespace-nowrap py-3 pr-2 font-semibold sm:pr-4">{row.amount}</td>
+                    <td className="py-3">{row.state}</td>
+                  </tr>
+                )) : (
+                  <tr className="border-b border-border">
+                    <td colSpan={COLUMNS.length} className="py-6 text-muted-foreground">{view.empty}</td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">Amounts appear here only after online payment opens. Your monthly report can then be downloaded.</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            {side === "seller"
+              ? "Every amount and row above is a sample from the supplied design. No real orders, payments or bank instructions exist; online payment is not open."
+              : "Amounts appear here only after online payment opens. Your monthly report can then be downloaded."}
+          </p>
         </section>
 
         <h2 className="mt-12! text-2xl font-bold">How it works</h2>
