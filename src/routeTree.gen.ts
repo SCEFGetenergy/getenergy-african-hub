@@ -58,6 +58,7 @@ import { Route as AutoIdRouteImport } from './routes/auto.$id'
 import { Route as AutoAboutRouteImport } from './routes/auto.about'
 import { Route as AutoBrandsRouteImport } from './routes/auto.brands'
 import { Route as AutoChargersRouteImport } from './routes/auto.chargers'
+import { Route as AutoHybridsRouteImport } from './routes/auto.hybrids'
 import { Route as AutoPortalRouteImport } from './routes/auto.portal'
 import { Route as AutoTestDriveRouteImport } from './routes/auto.test-drive'
 import { Route as AutoTrucksRouteImport } from './routes/auto.trucks'
@@ -346,6 +347,11 @@ const AutoChargersRoute = AutoChargersRouteImport.update({
   path: '/auto/chargers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutoHybridsRoute = AutoHybridsRouteImport.update({
+  id: '/auto/hybrids',
+  path: '/auto/hybrids',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AutoPortalRoute = AutoPortalRouteImport.update({
   id: '/auto/portal',
   path: '/auto/portal',
@@ -629,6 +635,7 @@ export interface FileRoutesByFullPath {
   '/auto/about': typeof AutoAboutRoute
   '/auto/brands': typeof AutoBrandsRoute
   '/auto/chargers': typeof AutoChargersRoute
+  '/auto/hybrids': typeof AutoHybridsRoute
   '/auto/portal': typeof AutoPortalRoute
   '/auto/test-drive': typeof AutoTestDriveRoute
   '/auto/trucks': typeof AutoTrucksRoute
@@ -722,6 +729,7 @@ export interface FileRoutesByTo {
   '/auto/about': typeof AutoAboutRoute
   '/auto/brands': typeof AutoBrandsRoute
   '/auto/chargers': typeof AutoChargersRoute
+  '/auto/hybrids': typeof AutoHybridsRoute
   '/auto/portal': typeof AutoPortalRoute
   '/auto/test-drive': typeof AutoTestDriveRoute
   '/auto/trucks': typeof AutoTrucksRoute
@@ -817,6 +825,7 @@ export interface FileRoutesById {
   '/auto/about': typeof AutoAboutRoute
   '/auto/brands': typeof AutoBrandsRoute
   '/auto/chargers': typeof AutoChargersRoute
+  '/auto/hybrids': typeof AutoHybridsRoute
   '/auto/portal': typeof AutoPortalRoute
   '/auto/test-drive': typeof AutoTestDriveRoute
   '/auto/trucks': typeof AutoTrucksRoute
@@ -912,6 +921,7 @@ export interface FileRouteTypes {
     | '/auto/about'
     | '/auto/brands'
     | '/auto/chargers'
+    | '/auto/hybrids'
     | '/auto/portal'
     | '/auto/test-drive'
     | '/auto/trucks'
@@ -1005,6 +1015,7 @@ export interface FileRouteTypes {
     | '/auto/about'
     | '/auto/brands'
     | '/auto/chargers'
+    | '/auto/hybrids'
     | '/auto/portal'
     | '/auto/test-drive'
     | '/auto/trucks'
@@ -1099,6 +1110,7 @@ export interface FileRouteTypes {
     | '/auto/about'
     | '/auto/brands'
     | '/auto/chargers'
+    | '/auto/hybrids'
     | '/auto/portal'
     | '/auto/test-drive'
     | '/auto/trucks'
@@ -1192,6 +1204,7 @@ export interface RootRouteChildren {
   AutoAboutRoute: typeof AutoAboutRoute
   AutoBrandsRoute: typeof AutoBrandsRoute
   AutoChargersRoute: typeof AutoChargersRoute
+  AutoHybridsRoute: typeof AutoHybridsRoute
   AutoPortalRoute: typeof AutoPortalRoute
   AutoTestDriveRoute: typeof AutoTestDriveRoute
   AutoTrucksRoute: typeof AutoTrucksRoute
@@ -1572,6 +1585,13 @@ declare module '@tanstack/react-router' {
       path: '/auto/chargers'
       fullPath: '/auto/chargers'
       preLoaderRoute: typeof AutoChargersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto/hybrids': {
+      id: '/auto/hybrids'
+      path: '/auto/hybrids'
+      fullPath: '/auto/hybrids'
+      preLoaderRoute: typeof AutoHybridsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auto/portal': {
@@ -1959,6 +1979,7 @@ const rootRouteChildren: RootRouteChildren = {
   AutoAboutRoute: AutoAboutRoute,
   AutoBrandsRoute: AutoBrandsRoute,
   AutoChargersRoute: AutoChargersRoute,
+  AutoHybridsRoute: AutoHybridsRoute,
   AutoPortalRoute: AutoPortalRoute,
   AutoTestDriveRoute: AutoTestDriveRoute,
   AutoTrucksRoute: AutoTrucksRoute,

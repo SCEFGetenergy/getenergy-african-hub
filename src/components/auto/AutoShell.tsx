@@ -18,7 +18,7 @@ export const AutoLogo = ({ className }: { className?: string }) => (
   <span className={cn("inline-flex w-40 flex-col", className)}><img src="/__l5e/assets-v1/c8ca6c38-f42e-425e-b454-c0cf213760fb/get-auto-logo.png" alt="GET AUTO" width={898} height={158} className="h-auto w-full" /><span className="mt-1 text-center text-[10.5px] leading-tight font-medium whitespace-nowrap text-primary">Get Energy Trading Services</span></span>
 );
 
-const NAV = [["/auto", "BAIC"], ["/auto/trucks", "SHACMAN trucks"], ["/auto/brands", "Other brands"], ["/auto/chargers", "Chargers"], ["/auto/test-drive", "Test drive"], ["/auto/about", "About"], ["/auto/portal", "My portal"]] as const;
+const NAV = [["/auto", "BAIC"], ["/auto/trucks", "SHACMAN trucks"], ["/auto/brands", "Other brands"], ["/auto/hybrids", "Hybrids"], ["/auto/chargers", "Chargers"], ["/auto/test-drive", "Test drive"], ["/auto/about", "About"], ["/auto/portal", "My portal"]] as const;
 
 export function AutoShell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname }).replace(/(.)\/$/, "$1");
