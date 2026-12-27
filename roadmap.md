@@ -166,3 +166,8 @@
 - [ ] Scholarship series, certification tests, question bank, marking, moderation, certificates
 - [ ] EEA54 codebase and GFA Wallet picture sent with the portal request: owner asked what to do with them
 - [ ] Installable GET Academy phone app
+
+## EEA54 package and GFA Wallet — 27 December 2026
+- [x] Ten EEA54 categories with "what you can ask for" and "what to check before you pay"; GFA Wallet coming-soon page at /eea54/wallet.
+- [ ] Not brought in from the EEA54 codebase: seller stores and sign-up, cart and checkout, wallet reports, expo, jobs, market pages, country pages. They need the owner's decision on whether they belong on this site or on eea54.africa.
+- [ ] EEA54 menu button wording ("Explore EEA54" vs marketplace and trading) waits on the owner's answer.

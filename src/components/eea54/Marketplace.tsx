@@ -62,7 +62,8 @@ export function MarketplaceFooter({ children }: { children?: ReactNode }) {
     <Section tone="surface">
       {children}
       <p className="text-sm text-muted-foreground">
-        EEA54.Africa is a separate marketplace that GET Energy takes part in. It is in pilot development and takes no payment yet: agree price and payment with the seller, in writing.
+        EEA54.Africa is a separate marketplace that GET Energy takes part in. It is in pilot development and takes no payment yet: agree price and payment with the seller, in writing.{" "}
+        <a className="underline" href="/eea54/wallet">GFA Wallet is coming soon</a>.
       </p>
       <p className="mt-2 text-sm text-muted-foreground">{EEA_SAMPLE_NOTE}</p>
       <p className="mt-2 text-sm text-muted-foreground">

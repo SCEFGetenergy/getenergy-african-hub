@@ -6,19 +6,43 @@ export type EeaProduct = {
   summary: string; specs: string[][]; sample: boolean; model?: string; warranty?: string; origin?: string;
   price?: EeaPrice; note?: string;
 };
-export type EeaCategory = { slug: string; label: string; blurb: string };
+export type EeaCategory = { slug: string; label: string; blurb: string; /** What buyers can find or ask for. */ groups: [string, string][]; /** What to check before paying. */ checks: [string, string][] };
 export type EeaStore = { slug: string; name: string; tagline: string; country: string; sample: boolean };
 
 export const EEA_HELP = { phone: "+234 805 667 7770", tel: "+2348056677770", email: "energyecommerceafrica@gmail.com" };
 export const EEA_SAMPLE_NOTE = "Product listings and some company profiles are samples. No partnership, endorsement or financial service is implied.";
 
 export const EEA_CATEGORIES: EeaCategory[] = [
-  { slug: "solar-batteries", label: "Solar and batteries", blurb: "Panels, inverters, batteries and mounting." },
-  { slug: "vehicles", label: "Cars, trucks and fleets", blurb: "Electric and hybrid cars, CNG and LNG trucks." },
-  { slug: "ev-charging", label: "EV charging", blurb: "Chargers for home, work and the road." },
-  { slug: "fuel-gas", label: "Fuel, gas and lubricants", blurb: "Diesel supply and CNG conversion kits." },
-  { slug: "generators", label: "Generators and backup", blurb: "Backup power for homes and businesses." },
-  { slug: "meters", label: "Meters and smart control", blurb: "Prepaid and smart meters." },
+  { slug: "solar-batteries", label: "Solar and batteries", blurb: "Keep the lights on, day and night. Panels, inverters, batteries and mounting.",
+    groups: [["Solar and renewable systems", "Panels, inverters, batteries, pumps, lighting and complete systems"], ["Solar with battery storage", "Systems for homes, shops and estates"], ["Energy storage", "From one battery to large site storage"], ["Inverters and power conversion", "Solar, hybrid and backup inverters"], ["Mini-grids", "Shared power for communities and business parks"]],
+    checks: [["Size it first", "List what you want to run and for how many hours."], ["Battery type and cycles", "Ask for usable kWh and the number of cycles in the warranty."], ["Who installs it", "Get the installer’s name, earthing and surge protection in the quote."], ["Warranty in Nigeria", "Ask who repairs it locally and how long it takes."]] },
+  { slug: "vehicles", label: "Cars, trucks and fleets", blurb: "One car or a hundred. Electric and hybrid cars, CNG and LNG trucks.",
+    groups: [["Electric cars", "For private buyers"], ["Hybrid cars", "Standard and plug-in"], ["Company fleets", "Electric and hybrid, to buy or lease"], ["EV and CNG trucks", "Delivery, logistics and haulage"], ["CNG vehicles and conversion kits", "Kits, fitting and conversion centres"], ["Vehicle batteries and accessories", "Batteries, chargers, testers and jump starters"]],
+    checks: [["Route and distance", "Match the range or tank to your daily km, with a margin."], ["Total price", "Vehicle, shipping, duty and papers in one figure."], ["Parts and service", "Ask who services it near you before you pay."], ["Whose figures are they?", "Ask if range and fuel use come from the maker, the seller or a test."]] },
+  { slug: "ev-charging", label: "EV charging", blurb: "Charge at home, at work or on the road.",
+    groups: [["Home charging", "One car, overnight"], ["Workplace and hotel charging", "AC points for long stays"], ["Fast charging", "DC units for highways and hubs"], ["Fleet and depot charging", "Sized to your routes and shifts"], ["Solar-supported charging", "With battery storage for weak grid areas"]],
+    checks: [["The plug", "Type 2 and CCS2 on European models, GB/T on many Chinese models. Check your car."], ["Your power supply", "A site check shows what your supply can carry."], ["SON certificate", "Ask for it before you buy a charger in Nigeria."], ["Safe fitting", "Dedicated circuit, earthing and a qualified electrician."]] },
+  { slug: "fuel-gas", label: "Fuel, gas and lubricants", blurb: "From a cooking gas refill to a tanker load. Diesel supply and CNG conversion kits.",
+    groups: [["CNG, LPG, LNG and alternative fuels", "Conversion, storage, dispensing and safety"], ["CNG supply", "Gas supply and refuelling"], ["Oil, gas and petroleum equipment", "Storage, pumps, valves and pipeline safety"], ["Fuel saving and monitoring", "Meters and tracking with proof of results"], ["Clean cooking", "LPG, induction and efficient stoves"]],
+    checks: [["Quality paper", "Ask for the certificate of analysis with bulk diesel."], ["Measured delivery", "Agree how litres are metered at your tank."], ["Certified cylinders", "Check the standard, test date and fitting centre for CNG."], ["Delivery terms", "Minimum order, truck access and payment in writing."]] },
+  { slug: "generators", label: "Generators and backup", blurb: "Power that starts when the grid stops.",
+    groups: [["Generators", "Diesel, petrol, gas and hybrid, with controls"], ["Portable power", "Mini UPS, power stations and lanterns"], ["Battery backup and inverters", "For homes, shops and offices"], ["Data-centre power", "UPS, cooling, power distribution and monitoring"]],
+    checks: [["Load, not only kVA", "List what must start together. Motors need more to start."], ["Fuel use", "Ask for litres an hour at half and three-quarter load."], ["Automatic changeover", "Ask if the ATS panel is included."], ["Service plan", "First service date, parts and response time."]] },
+  { slug: "meters", label: "Meters and smart control", blurb: "Measure it. Control it. Bill it. Prepaid and smart meters.",
+    groups: [["Electricity, water and gas meters", "Prepaid and smart"], ["Vending and tokens", "Prepaid electricity sales"], ["Smart and digital energy", "Sensors, control, billing and reports"], ["Remote monitoring", "See use and faults from your phone"]],
+    checks: [["Approved type", "Ask for the meter standard and local approval."], ["Vending fees", "Who runs vending, and what does each sale cost?"], ["SON certificate", "Ask for it before meters are installed in Nigeria."], ["Data and access", "Who can see and export your readings?"]] },
+  { slug: "lights-appliances", label: "Lights and appliances", blurb: "Use less. Pay less.",
+    groups: [["Efficient lighting", "LED, smart, street and industrial"], ["Efficient appliances", "Cooling, refrigeration and fans"], ["Clean cooking and kitchens", "Efficient stoves, induction and commercial kitchens"], ["Building systems", "Air conditioning, controls and pumps"]],
+    checks: [["Watts and light", "Compare lumens, not only watts."], ["Real energy use", "Ask for kWh a year, or a test report."], ["Voltage range", "Check it can handle your supply."], ["Payback", "Ask how many months of savings cover the price."]] },
+  { slug: "factory-farm-telecom", label: "Factory, farm and telecom", blurb: "Big sites. Big savings.",
+    groups: [["Industrial energy efficiency", "Heat recovery, steam and compressed air"], ["Electrical efficiency", "Motors, drives, transformers and power quality"], ["Agricultural energy", "Irrigation, drying, cooling and processing"], ["Telecom energy", "Tower solar, DC power and monitoring"], ["Safety and testing", "Test tools, PPE, gas detection and fire protection"], ["Consumables and maintenance", "Oils, filters, cables and parts"]],
+    checks: [["Measure first", "An energy audit shows where the biggest saving is."], ["Proof of savings", "Ask how the saving will be measured."], ["Downtime", "Agree when work happens and how long you stop."], ["Spare parts", "Get a parts list with prices."]] },
+  { slug: "installers-services", label: "Installers and services", blurb: "Find someone to fit it, fix it or move it.",
+    groups: [["Solar and inverter installation", "Design, fitting and testing"], ["Electrical installation", "Wiring, boards and earthing"], ["Generator service and repair", "Routine service and overhauls"], ["Metering", "Installation and vending"], ["Energy audits and consulting", "Find waste. Plan the fix."], ["Facility energy management", "For estates and industrial parks"]],
+    checks: [["Who is coming?", "Names, qualifications and past work."], ["Scope in writing", "What is included, and what costs extra."], ["Test and handover", "Ask for test results and photos."], ["Workmanship warranty", "How long, and what it covers."]] },
+  { slug: "training-jobs", label: "Training and jobs", blurb: "Learn it. Work in it.",
+    groups: [["Solar and storage", "Design, installation and operation"], ["EV and mobility", "Vehicles, charging and high-voltage safety"], ["CNG", "Gas safety, conversion and refuelling"], ["Metering and grid", "Installation, distribution and protection"], ["Health and safety", "Site and energy operations"], ["Energy business", "Pricing, proposals and project finance"]],
+    checks: [["Who issues the certificate?", "Ask for the awarding body before you pay."], ["Hands-on hours", "Technical skills need practical sessions."], ["Total cost", "Fees, exam, tools and travel."], ["After the course", "Ask what support you get to find work."]] },
 ];
 
 export const EEA_PRODUCTS: EeaProduct[] = [

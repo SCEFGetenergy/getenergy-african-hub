@@ -25,7 +25,11 @@ describe("EEA54 marketplace catalogue", () => {
       expect(EEA_CATEGORIES.some((c) => c.slug === p.category)).toBe(true);
       expect(EEA_STORES.some((s) => s.slug === p.supplierSlug)).toBe(true);
     }
-    for (const c of EEA_CATEGORIES) expect(productsInCategory(c.slug).length).toBeGreaterThan(0);
+    for (const slug of ["solar-batteries", "vehicles", "ev-charging", "fuel-gas", "generators", "meters"]) expect(productsInCategory(slug).length).toBeGreaterThan(0);
+  });
+  it("gives each of the ten categories its groups and buyer checks", () => {
+    expect(EEA_CATEGORIES).toHaveLength(10);
+    for (const c of EEA_CATEGORIES) { expect(c.groups.length).toBeGreaterThan(0); expect(c.checks).toHaveLength(4); }
   });
   it("sends quote requests to the existing EEA54 form", () => {
     expect(eeaQuoteHref("BAIC X55 Apex")).toBe("/energy-ecommerce?need=BAIC%20X55%20Apex#early-access");

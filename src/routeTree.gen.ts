@@ -67,6 +67,7 @@ import { Route as CompanySplatRouteImport } from './routes/company.$'
 import { Route as DamilolaIndexRouteImport } from './routes/damilola.index'
 import { Route as DamilolaThreadIdRouteImport } from './routes/damilola.$threadId'
 import { Route as Eea54IndexRouteImport } from './routes/eea54.index'
+import { Route as Eea54WalletRouteImport } from './routes/eea54.wallet'
 import { Route as PoliciesGenderDiversityInclusionRouteImport } from './routes/policies.gender-diversity-inclusion'
 import { Route as PoliciesPrivacyRouteImport } from './routes/policies.privacy'
 import { Route as PoliciesRefundsRouteImport } from './routes/policies.refunds'
@@ -401,6 +402,11 @@ const Eea54IndexRoute = Eea54IndexRouteImport.update({
   path: '/eea54/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Eea54WalletRoute = Eea54WalletRouteImport.update({
+  id: '/eea54/wallet',
+  path: '/eea54/wallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PoliciesGenderDiversityInclusionRoute =
   PoliciesGenderDiversityInclusionRouteImport.update({
     id: '/policies/gender-diversity-inclusion',
@@ -704,6 +710,7 @@ export interface FileRoutesByFullPath {
   '/auto/trucks': typeof AutoTrucksRoute
   '/company/$': typeof CompanySplatRoute
   '/damilola/$threadId': typeof DamilolaThreadIdRoute
+  '/eea54/wallet': typeof Eea54WalletRoute
   '/policies/gender-diversity-inclusion': typeof PoliciesGenderDiversityInclusionRoute
   '/policies/privacy': typeof PoliciesPrivacyRoute
   '/policies/refunds': typeof PoliciesRefundsRoute
@@ -807,6 +814,7 @@ export interface FileRoutesByTo {
   '/auto/trucks': typeof AutoTrucksRoute
   '/company/$': typeof CompanySplatRoute
   '/damilola/$threadId': typeof DamilolaThreadIdRoute
+  '/eea54/wallet': typeof Eea54WalletRoute
   '/policies/gender-diversity-inclusion': typeof PoliciesGenderDiversityInclusionRoute
   '/policies/privacy': typeof PoliciesPrivacyRoute
   '/policies/refunds': typeof PoliciesRefundsRoute
@@ -912,6 +920,7 @@ export interface FileRoutesById {
   '/auto/trucks': typeof AutoTrucksRoute
   '/company/$': typeof CompanySplatRoute
   '/damilola/$threadId': typeof DamilolaThreadIdRoute
+  '/eea54/wallet': typeof Eea54WalletRoute
   '/policies/gender-diversity-inclusion': typeof PoliciesGenderDiversityInclusionRoute
   '/policies/privacy': typeof PoliciesPrivacyRoute
   '/policies/refunds': typeof PoliciesRefundsRoute
@@ -1017,6 +1026,7 @@ export interface FileRouteTypes {
     | '/auto/trucks'
     | '/company/$'
     | '/damilola/$threadId'
+    | '/eea54/wallet'
     | '/policies/gender-diversity-inclusion'
     | '/policies/privacy'
     | '/policies/refunds'
@@ -1120,6 +1130,7 @@ export interface FileRouteTypes {
     | '/auto/trucks'
     | '/company/$'
     | '/damilola/$threadId'
+    | '/eea54/wallet'
     | '/policies/gender-diversity-inclusion'
     | '/policies/privacy'
     | '/policies/refunds'
@@ -1224,6 +1235,7 @@ export interface FileRouteTypes {
     | '/auto/trucks'
     | '/company/$'
     | '/damilola/$threadId'
+    | '/eea54/wallet'
     | '/policies/gender-diversity-inclusion'
     | '/policies/privacy'
     | '/policies/refunds'
@@ -1327,6 +1339,7 @@ export interface RootRouteChildren {
   AutoTrucksRoute: typeof AutoTrucksRoute
   CompanySplatRoute: typeof CompanySplatRoute
   DamilolaThreadIdRoute: typeof DamilolaThreadIdRoute
+  Eea54WalletRoute: typeof Eea54WalletRoute
   PoliciesGenderDiversityInclusionRoute: typeof PoliciesGenderDiversityInclusionRoute
   PoliciesPrivacyRoute: typeof PoliciesPrivacyRoute
   PoliciesRefundsRoute: typeof PoliciesRefundsRoute
@@ -1776,6 +1789,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Eea54IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/eea54/wallet': {
+      id: '/eea54/wallet'
+      path: '/eea54/wallet'
+      fullPath: '/eea54/wallet'
+      preLoaderRoute: typeof Eea54WalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/policies/gender-diversity-inclusion': {
       id: '/policies/gender-diversity-inclusion'
       path: '/policies/gender-diversity-inclusion'
@@ -2174,6 +2194,7 @@ const rootRouteChildren: RootRouteChildren = {
   AutoTrucksRoute: AutoTrucksRoute,
   CompanySplatRoute: CompanySplatRoute,
   DamilolaThreadIdRoute: DamilolaThreadIdRoute,
+  Eea54WalletRoute: Eea54WalletRoute,
   PoliciesGenderDiversityInclusionRoute: PoliciesGenderDiversityInclusionRoute,
   PoliciesPrivacyRoute: PoliciesPrivacyRoute,
   PoliciesRefundsRoute: PoliciesRefundsRoute,

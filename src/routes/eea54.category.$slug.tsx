@@ -39,9 +39,41 @@ function CategoryPage() {
         <Crumbs items={[{ label: category.label }]} />
       </PageHero>
       <Section>
-        <p className="mb-6 text-muted-foreground">Most listings are samples for now. Ask for a quote to get a real price.</p>
-        <ProductGrid products={products} />
+        {products.length > 0 ? (
+          <>
+            <p className="mb-6 text-muted-foreground">Most listings are samples for now. Ask for a quote to get a real price.</p>
+            <ProductGrid products={products} />
+          </>
+        ) : (
+          <p className="max-w-2xl text-lg text-muted-foreground">Nothing is listed here yet. Tell us what you need and we will ask sellers for a written quote.</p>
+        )}
         <a href={eeaQuoteHref(category.label)} className={`${quoteButton} mt-8`}>Ask for quotes in this category →</a>
+      </Section>
+      <Section tone="surface">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <h2 className="text-xl font-bold">What you can ask for</h2>
+            <ul className="mt-4 divide-y divide-border border-y border-border">
+              {category.groups.map(([name, detail]) => (
+                <li key={name} className="py-3">
+                  <a href={eeaQuoteHref(name)} className="font-semibold text-primary hover:underline">{name}</a>
+                  <p className="text-sm text-muted-foreground">{detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-xl font-bold">What to check before you pay</h2>
+            <ol className="mt-4 space-y-4">
+              {category.checks.map(([name, detail], i) => (
+                <li key={name} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2">
+                  <span aria-hidden className="text-2xl font-bold leading-none text-brand-green">{i + 1}</span>
+                  <div><h3 className="font-semibold">{name}</h3><p className="text-sm text-muted-foreground">{detail}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </Section>
       <MarketplaceFooter>
         <h2 className="text-xl font-bold">More categories</h2>
