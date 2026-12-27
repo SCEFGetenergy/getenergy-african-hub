@@ -16,6 +16,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminSetupRouteImport } from './routes/admin-setup'
 import { Route as AnswersRouteImport } from './routes/answers'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as ChatRouteImport } from './routes/chat'
 import { Route as CngRouteImport } from './routes/cng'
 import { Route as CngConversionRouteImport } from './routes/cng-conversion'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -62,6 +63,8 @@ import { Route as AutoTestDriveRouteImport } from './routes/auto.test-drive'
 import { Route as AutoTrucksRouteImport } from './routes/auto.trucks'
 import { Route as CompanyIndexRouteImport } from './routes/company.index'
 import { Route as CompanySplatRouteImport } from './routes/company.$'
+import { Route as DamilolaIndexRouteImport } from './routes/damilola.index'
+import { Route as DamilolaThreadIdRouteImport } from './routes/damilola.$threadId'
 import { Route as Eea54IndexRouteImport } from './routes/eea54.index'
 import { Route as PoliciesGenderDiversityInclusionRouteImport } from './routes/policies.gender-diversity-inclusion'
 import { Route as PoliciesPrivacyRouteImport } from './routes/policies.privacy'
@@ -131,6 +134,11 @@ const AnswersRoute = AnswersRouteImport.update({
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CngRoute = CngRouteImport.update({
@@ -363,6 +371,16 @@ const CompanySplatRoute = CompanySplatRouteImport.update({
   path: '/company/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DamilolaIndexRoute = DamilolaIndexRouteImport.update({
+  id: '/damilola/',
+  path: '/damilola/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DamilolaThreadIdRoute = DamilolaThreadIdRouteImport.update({
+  id: '/damilola/$threadId',
+  path: '/damilola/$threadId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Eea54IndexRoute = Eea54IndexRouteImport.update({
   id: '/eea54/',
   path: '/eea54/',
@@ -571,6 +589,7 @@ export interface FileRoutesByFullPath {
   '/admin-setup': typeof AdminSetupRoute
   '/answers': typeof AnswersRoute
   '/careers': typeof CareersRoute
+  '/chat': typeof ChatRoute
   '/cng': typeof CngRoute
   '/cng-conversion': typeof CngConversionRoute
   '/contact': typeof ContactRoute
@@ -614,6 +633,7 @@ export interface FileRoutesByFullPath {
   '/auto/test-drive': typeof AutoTestDriveRoute
   '/auto/trucks': typeof AutoTrucksRoute
   '/company/$': typeof CompanySplatRoute
+  '/damilola/$threadId': typeof DamilolaThreadIdRoute
   '/policies/gender-diversity-inclusion': typeof PoliciesGenderDiversityInclusionRoute
   '/policies/privacy': typeof PoliciesPrivacyRoute
   '/policies/refunds': typeof PoliciesRefundsRoute
@@ -629,6 +649,7 @@ export interface FileRoutesByFullPath {
   '/academy/': typeof AcademyIndexRoute
   '/auto/': typeof AutoIndexRoute
   '/company/': typeof CompanyIndexRoute
+  '/damilola/': typeof DamilolaIndexRoute
   '/eea54/': typeof Eea54IndexRoute
   '/sophia/': typeof SophiaIndexRoute
   '/training-certification/': typeof TrainingCertificationIndexRoute
@@ -661,6 +682,7 @@ export interface FileRoutesByTo {
   '/admin-setup': typeof AdminSetupRoute
   '/answers': typeof AnswersRoute
   '/careers': typeof CareersRoute
+  '/chat': typeof ChatRoute
   '/cng': typeof CngRoute
   '/cng-conversion': typeof CngConversionRoute
   '/contact': typeof ContactRoute
@@ -704,6 +726,7 @@ export interface FileRoutesByTo {
   '/auto/test-drive': typeof AutoTestDriveRoute
   '/auto/trucks': typeof AutoTrucksRoute
   '/company/$': typeof CompanySplatRoute
+  '/damilola/$threadId': typeof DamilolaThreadIdRoute
   '/policies/gender-diversity-inclusion': typeof PoliciesGenderDiversityInclusionRoute
   '/policies/privacy': typeof PoliciesPrivacyRoute
   '/policies/refunds': typeof PoliciesRefundsRoute
@@ -719,6 +742,7 @@ export interface FileRoutesByTo {
   '/academy': typeof AcademyIndexRoute
   '/auto': typeof AutoIndexRoute
   '/company': typeof CompanyIndexRoute
+  '/damilola': typeof DamilolaIndexRoute
   '/eea54': typeof Eea54IndexRoute
   '/sophia': typeof SophiaIndexRoute
   '/training-certification': typeof TrainingCertificationIndexRoute
@@ -753,6 +777,7 @@ export interface FileRoutesById {
   '/admin-setup': typeof AdminSetupRoute
   '/answers': typeof AnswersRoute
   '/careers': typeof CareersRoute
+  '/chat': typeof ChatRoute
   '/cng': typeof CngRoute
   '/cng-conversion': typeof CngConversionRoute
   '/contact': typeof ContactRoute
@@ -796,6 +821,7 @@ export interface FileRoutesById {
   '/auto/test-drive': typeof AutoTestDriveRoute
   '/auto/trucks': typeof AutoTrucksRoute
   '/company/$': typeof CompanySplatRoute
+  '/damilola/$threadId': typeof DamilolaThreadIdRoute
   '/policies/gender-diversity-inclusion': typeof PoliciesGenderDiversityInclusionRoute
   '/policies/privacy': typeof PoliciesPrivacyRoute
   '/policies/refunds': typeof PoliciesRefundsRoute
@@ -811,6 +837,7 @@ export interface FileRoutesById {
   '/academy/': typeof AcademyIndexRoute
   '/auto/': typeof AutoIndexRoute
   '/company/': typeof CompanyIndexRoute
+  '/damilola/': typeof DamilolaIndexRoute
   '/eea54/': typeof Eea54IndexRoute
   '/sophia/': typeof SophiaIndexRoute
   '/training-certification/': typeof TrainingCertificationIndexRoute
@@ -845,6 +872,7 @@ export interface FileRouteTypes {
     | '/admin-setup'
     | '/answers'
     | '/careers'
+    | '/chat'
     | '/cng'
     | '/cng-conversion'
     | '/contact'
@@ -888,6 +916,7 @@ export interface FileRouteTypes {
     | '/auto/test-drive'
     | '/auto/trucks'
     | '/company/$'
+    | '/damilola/$threadId'
     | '/policies/gender-diversity-inclusion'
     | '/policies/privacy'
     | '/policies/refunds'
@@ -903,6 +932,7 @@ export interface FileRouteTypes {
     | '/academy/'
     | '/auto/'
     | '/company/'
+    | '/damilola/'
     | '/eea54/'
     | '/sophia/'
     | '/training-certification/'
@@ -935,6 +965,7 @@ export interface FileRouteTypes {
     | '/admin-setup'
     | '/answers'
     | '/careers'
+    | '/chat'
     | '/cng'
     | '/cng-conversion'
     | '/contact'
@@ -978,6 +1009,7 @@ export interface FileRouteTypes {
     | '/auto/test-drive'
     | '/auto/trucks'
     | '/company/$'
+    | '/damilola/$threadId'
     | '/policies/gender-diversity-inclusion'
     | '/policies/privacy'
     | '/policies/refunds'
@@ -993,6 +1025,7 @@ export interface FileRouteTypes {
     | '/academy'
     | '/auto'
     | '/company'
+    | '/damilola'
     | '/eea54'
     | '/sophia'
     | '/training-certification'
@@ -1026,6 +1059,7 @@ export interface FileRouteTypes {
     | '/admin-setup'
     | '/answers'
     | '/careers'
+    | '/chat'
     | '/cng'
     | '/cng-conversion'
     | '/contact'
@@ -1069,6 +1103,7 @@ export interface FileRouteTypes {
     | '/auto/test-drive'
     | '/auto/trucks'
     | '/company/$'
+    | '/damilola/$threadId'
     | '/policies/gender-diversity-inclusion'
     | '/policies/privacy'
     | '/policies/refunds'
@@ -1084,6 +1119,7 @@ export interface FileRouteTypes {
     | '/academy/'
     | '/auto/'
     | '/company/'
+    | '/damilola/'
     | '/eea54/'
     | '/sophia/'
     | '/training-certification/'
@@ -1118,6 +1154,7 @@ export interface RootRouteChildren {
   AdminSetupRoute: typeof AdminSetupRoute
   AnswersRoute: typeof AnswersRoute
   CareersRoute: typeof CareersRoute
+  ChatRoute: typeof ChatRoute
   CngRoute: typeof CngRoute
   CngConversionRoute: typeof CngConversionRoute
   ContactRoute: typeof ContactRoute
@@ -1159,6 +1196,7 @@ export interface RootRouteChildren {
   AutoTestDriveRoute: typeof AutoTestDriveRoute
   AutoTrucksRoute: typeof AutoTrucksRoute
   CompanySplatRoute: typeof CompanySplatRoute
+  DamilolaThreadIdRoute: typeof DamilolaThreadIdRoute
   PoliciesGenderDiversityInclusionRoute: typeof PoliciesGenderDiversityInclusionRoute
   PoliciesPrivacyRoute: typeof PoliciesPrivacyRoute
   PoliciesRefundsRoute: typeof PoliciesRefundsRoute
@@ -1174,6 +1212,7 @@ export interface RootRouteChildren {
   AcademyIndexRoute: typeof AcademyIndexRoute
   AutoIndexRoute: typeof AutoIndexRoute
   CompanyIndexRoute: typeof CompanyIndexRoute
+  DamilolaIndexRoute: typeof DamilolaIndexRoute
   Eea54IndexRoute: typeof Eea54IndexRoute
   SophiaIndexRoute: typeof SophiaIndexRoute
   TrainingCertificationIndexRoute: typeof TrainingCertificationIndexRoute
@@ -1239,6 +1278,13 @@ declare module '@tanstack/react-router' {
       path: '/careers'
       fullPath: '/careers'
       preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cng': {
@@ -1563,6 +1609,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanySplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/damilola/': {
+      id: '/damilola/'
+      path: '/damilola'
+      fullPath: '/damilola/'
+      preLoaderRoute: typeof DamilolaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/damilola/$threadId': {
+      id: '/damilola/$threadId'
+      path: '/damilola/$threadId'
+      fullPath: '/damilola/$threadId'
+      preLoaderRoute: typeof DamilolaThreadIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/eea54/': {
       id: '/eea54/'
       path: '/eea54'
@@ -1861,6 +1921,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSetupRoute: AdminSetupRoute,
   AnswersRoute: AnswersRoute,
   CareersRoute: CareersRoute,
+  ChatRoute: ChatRoute,
   CngRoute: CngRoute,
   CngConversionRoute: CngConversionRoute,
   ContactRoute: ContactRoute,
@@ -1902,6 +1963,7 @@ const rootRouteChildren: RootRouteChildren = {
   AutoTestDriveRoute: AutoTestDriveRoute,
   AutoTrucksRoute: AutoTrucksRoute,
   CompanySplatRoute: CompanySplatRoute,
+  DamilolaThreadIdRoute: DamilolaThreadIdRoute,
   PoliciesGenderDiversityInclusionRoute: PoliciesGenderDiversityInclusionRoute,
   PoliciesPrivacyRoute: PoliciesPrivacyRoute,
   PoliciesRefundsRoute: PoliciesRefundsRoute,
@@ -1917,6 +1979,7 @@ const rootRouteChildren: RootRouteChildren = {
   AcademyIndexRoute: AcademyIndexRoute,
   AutoIndexRoute: AutoIndexRoute,
   CompanyIndexRoute: CompanyIndexRoute,
+  DamilolaIndexRoute: DamilolaIndexRoute,
   Eea54IndexRoute: Eea54IndexRoute,
   SophiaIndexRoute: SophiaIndexRoute,
   TrainingCertificationIndexRoute: TrainingCertificationIndexRoute,

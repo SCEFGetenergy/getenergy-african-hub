@@ -6,6 +6,12 @@ describe('request-answer route ownership', () => {
     expect(isReactPage('/r/GE-2611-01096')).toBe(true);
     expect(isReactPage('/r/GETELEC-20261128-1234')).toBe(true);
   });
+  it('renders the assistant and live chat through the React outlet', () => {
+    expect(isReactPage('/damilola')).toBe(true);
+    expect(isReactPage('/damilola/abc')).toBe(true);
+    expect(isReactPage('/chat')).toBe(true);
+    expect(isReactPage('/chatter')).toBe(false);
+  });
   it('does not consume unrelated legacy or unknown routes', () => {
     expect(isReactPage('/register')).toBe(false);
     expect(isReactPage('/renewables-bess')).toBe(false);

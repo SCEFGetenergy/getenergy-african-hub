@@ -83,7 +83,7 @@ export function ProgrammeCard({ p, large }: { p: Programme; large?: boolean }) {
           </Link>
         </Button>
         <Button asChild size="sm" variant="ghost" className="min-h-11">
-          <Link to="/sophia">Ask SOPHIA</Link>
+          <Link to="/damilola">Ask Damilola</Link>
         </Button>
       </div>
     </article>
@@ -163,8 +163,8 @@ export function Catalogue() {
       {list.length === 0 ? (
         <p className="mt-6 rounded-lg border border-border bg-surface p-6 text-center text-sm text-muted-foreground">
           No programme matches yet. Try another word, or{" "}
-          <Link to="/sophia" className="font-medium text-primary underline">
-            ask SOPHIA
+          <Link to="/damilola" className="font-medium text-primary underline">
+            ask Damilola
           </Link>{" "}
           to recommend one.
         </p>

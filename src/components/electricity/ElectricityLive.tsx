@@ -33,7 +33,7 @@ function applySwaps() {
   }
   // The preparing-platform disclaimer no longer applies once live.
   root.querySelectorAll<HTMLElement>("[data-page='get-electricity'] p.status").forEach((p) => {
-    if (p.textContent?.includes("is preparing its online electricity token vending")) p.textContent = "GetEnergy sells electricity tokens through its licensed vending partner. GetEnergy is not an electricity distribution company (DISCO).";
+    if (p.textContent?.includes("is preparing its online electricity token vending")) p.textContent = "GET Energy sells electricity tokens through its licensed vending partner. GET Energy is not an electricity distribution company (DISCO).";
   });
 }
 

@@ -17,6 +17,7 @@ export function SendPanel({ kind, subject, reference, lines, onEdit, onSaved }: 
   useEffect(() => {
     if (started.current) return;
     started.current = true;
+    if (saved) return;
     box.current?.scrollIntoView({ block: "center" });
     void saveRequest({ kind, subject, lines }).then((res) => {
       if ("reference" in res) { setSaved(res.reference); setState("saved"); done.current?.(res.reference); }

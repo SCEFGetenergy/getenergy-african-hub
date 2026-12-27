@@ -48,7 +48,7 @@ function Corporate() {
   return (
     <Section tone="surface">
       <div className="mx-auto max-w-3xl">
-        <SectionHeading eyebrow="GET Energy Academy" title="Train your team" body="Tell us about your organisation and training needs. You'll receive a request reference immediately and our training team will follow up." />
+        <SectionHeading page eyebrow="GET Energy Academy" title="Train your team" body="Tell us about your organisation and training needs. You'll receive a request reference immediately and our training team will follow up." />
         <div className="mt-8">
           <AcademyForm kind="corporate" fields={FIELDS} submitLabel="Request corporate training" initial={p ? { programmes: p.title } : {}} />
         </div>

@@ -50,7 +50,7 @@ export const FLEET_FORM: CMForm = {
 };
 
 export const HOST_FORM: CMForm = {
-  requestType: "host-site", serviceName: "Host a Charging or Refuelling Facility", title: "Host a GETENERGY Charging or Refuelling Facility", submitLabel: "Submit potential location",
+  requestType: "host-site", serviceName: "Host a Charging or Refuelling Facility", title: "Host a GET Energy Charging or Refuelling Facility", submitLabel: "Submit potential location",
   fields: [C("company_name", "Owner / Organisation", "text", true), C("contact_name", "Contact person", "text", true), C("contact_email", "Email", "email", true), C("contact_phone", "Phone", "tel", true),
     C("address", "Property address", "text", true), C("location", "State", "text", true),
     C("ptype", "Property type", "select", true, ["Petrol station", "Hotel", "Mall", "University", "Hospital", "Transport terminal", "Industrial estate", "Fleet depot", "Government institution", "Commercial property", "Other"]),
@@ -80,10 +80,10 @@ const GENERAL_FORM = (serviceName: string, requestType: string, title: string): 
 export const CLEAN_MOBILITY_PAGES: CMPage[] = [
   {
     slug: "cng-refuelling", nav: "CNG Refuelling",
-    title: "CNG Refuelling Nigeria | CNG Station Infrastructure | GETENERGY",
-    description: "GETENERGY is developing CNG refuelling infrastructure in Nigeria for cars, buses, trucks and fleets — stations, integrated refuelling units and fleet supply. Proposed and under development.",
+    title: "CNG Refuelling Nigeria | CNG Station Infrastructure | GET Energy",
+    description: "GET Energy is developing CNG refuelling infrastructure in Nigeria for cars, buses, trucks and fleets — stations, integrated refuelling units and fleet supply. Proposed and under development.",
     h1: "CNG Refuelling Infrastructure & Services",
-    intro: "GETENERGY is developing CNG refuelling infrastructure to serve private vehicles, taxis, ride-hailing vehicles, tricycles/kekes where technically applicable, buses, trucks, logistics, corporate and institutional fleets, and commercial transport operators.",
+    intro: "GET Energy is developing CNG refuelling infrastructure to serve private vehicles, taxis, ride-hailing vehicles, tricycles/kekes where technically applicable, buses, trucks, logistics, corporate and institutional fleets, and commercial transport operators.",
     status: "In development",
     sections: [
       { title: "CNG Refuelling Stations", body: "Planned refuelling stations on high-demand transport corridors." },
@@ -94,17 +94,17 @@ export const CLEAN_MOBILITY_PAGES: CMPage[] = [
       { title: "CNG Infrastructure Development", body: "Site evaluation, design, approvals coordination and build." },
       { title: "CNG Station Operations", body: "Operating, safety and maintenance models for refuelling sites." },
       { title: "CNG Logistics & Cascade Supply", body: "Transport of compressed gas to daughter and fleet sites." },
-      { title: "Integrated Refuelling Units (IRU)", body: "GETENERGY is evaluating modular integrated refuelling technologies suitable for different vehicle categories and demand levels.",
+      { title: "Integrated Refuelling Units (IRU)", body: "GET Energy is evaluating modular integrated refuelling technologies suitable for different vehicle categories and demand levels.",
         items: ["IRU-1000 class — approximately 1,000 Sm³/hour compression capacity", "IRU-2000 class — approximately 2,000 Sm³/hour compression capacity, able to serve NGV1 (cars and lighter vehicles) and NGV2 (buses, trucks and heavy commercial vehicles)"] },
     ],
-    cards: { heading: "GETENERGY CNG Refuelling Hub Network — planned concept", items: ["CNG Cars & Light Vehicles", "CNG Buses", "CNG Trucks", "Commercial Fleets", "Corporate Fleets", "Transport Operators"] },
-    notice: "Any CAM InfraCo IRU arrangement is proposed and under evaluation, subject to commercial agreement, regulatory approval and site approval. GETENERGY does not own CAM InfraCo equipment and no IRU has been allocated. No refuelling site has been approved yet; any site named in future will be labelled “Proposed / Subject to Government, Regulatory and Commercial Approvals.”",
+    cards: { heading: "GET Energy CNG Refuelling Hub Network — planned concept", items: ["CNG Cars & Light Vehicles", "CNG Buses", "CNG Trucks", "Commercial Fleets", "Corporate Fleets", "Transport Operators"] },
+    notice: "Any CAM InfraCo IRU arrangement is proposed and under evaluation, subject to commercial agreement, regulatory approval and site approval. GET Energy does not own CAM InfraCo equipment and no IRU has been allocated. No refuelling site has been approved yet; any site named in future will be labelled “Proposed / Subject to Government, Regulatory and Commercial Approvals.”",
     cta: { label: "Enquire about CNG supply", href: "#enquire" },
     form: GENERAL_FORM("CNG Refuelling Services", "cng-refuelling", "CNG refuelling enquiry"),
   },
   {
     slug: "cng-conversion", nav: "CNG Conversion",
-    title: "CNG Vehicle Conversion Nigeria | CNG Conversion Lagos | GETENERGY",
+    title: "CNG Vehicle Conversion Nigeria | CNG Conversion Lagos | GET Energy",
     description: "CNG vehicle conversion in Nigeria: suitability assessment, approved conversion kits, cylinder installation, safety and leak testing, and fleet conversion programmes. Request an assessment.",
     h1: "CNG Vehicle Conversion Services",
     intro: "Suitable petrol vehicles can be converted to run on compressed natural gas, usually in an approved bi-fuel configuration that keeps petrol as a backup — where technically appropriate. Every vehicle is assessed first.",
@@ -116,7 +116,7 @@ export const CLEAN_MOBILITY_PAGES: CMPage[] = [
   },
   {
     slug: "cng-maintenance", nav: "CNG Maintenance",
-    title: "CNG Maintenance Nigeria | CNG Vehicle Diagnostics | GETENERGY",
+    title: "CNG Maintenance Nigeria | CNG Vehicle Diagnostics | GET Energy",
     description: "CNG vehicle maintenance and diagnostics in Nigeria: leak detection, regulator and injector checks, cylinder inspection, preventive and fleet maintenance. Book a technical assessment.",
     h1: "CNG Vehicle Maintenance & Technical Services",
     intro: "Technical services that keep CNG and bi-fuel vehicles safe and efficient — for individual owners and for fleets.",
@@ -130,17 +130,17 @@ export const CLEAN_MOBILITY_PAGES: CMPage[] = [
   },
   {
     slug: "ev-charging", nav: "EV Charging",
-    title: "EV Charging Nigeria | EV Charging Stations Lagos | GETENERGY",
-    description: "GETENERGY is developing EV charging infrastructure in Nigeria: AC destination charging, DC fast charging, fleet EV charging and solar-assisted charging. Become a charging location partner.",
+    title: "EV Charging Nigeria | EV Charging Stations Lagos | GET Energy",
+    description: "GET Energy is developing EV charging infrastructure in Nigeria: AC destination charging, DC fast charging, fleet EV charging and solar-assisted charging. Become a charging location partner.",
     h1: "EV Charging Infrastructure & Services",
-    intro: "GETENERGY is developing EV charging solutions for Nigeria and the wider African market.",
+    intro: "GET Energy is developing EV charging solutions for Nigeria and the wider African market.",
     status: "In development",
     sections: [
       { title: "AC charging", items: ["Homes", "Workplaces", "Hotels", "Malls", "Offices", "Residential estates", "Destination charging"] },
       { title: "DC fast charging", items: ["Highways", "Commercial charging hubs", "Fleet depots", "Transport terminals", "Petrol/service-station conversions", "High-utilisation locations"] },
       { title: "Fleet charging", items: ["Logistics fleets", "Ride-hailing", "Buses", "Corporate fleets", "Delivery vehicles", "Government/institutional fleets"] },
       { title: "Solar-assisted EV charging", items: ["Solar PV", "Battery energy storage", "Grid electricity", "Energy management systems", "Charging infrastructure"] },
-      { title: "GETENERGY EV Charging Network", body: "GETENERGY’s strategic development programme targets up to 400 potential charging locations, subject to site acquisition, host partnerships, financing, technical feasibility and regulatory approvals. This is a strategic target — these stations do not exist yet." },
+      { title: "GET Energy EV Charging Network", body: "GET Energy’s strategic development programme targets up to 400 potential charging locations, subject to site acquisition, host partnerships, financing, technical feasibility and regulatory approvals. This is a strategic target — these stations do not exist yet." },
     ],
     cards: { heading: "Potential host locations", items: ["Fuel/service stations", "Shopping centres", "Hotels", "Hospitals", "Universities", "Airports", "Highways", "Transport terminals", "Corporate premises", "Residential estates", "Fleet depots", "Commercial properties"] },
     cta: { label: "Become a Charging Location Partner", href: "#enquire" },
@@ -148,7 +148,7 @@ export const CLEAN_MOBILITY_PAGES: CMPage[] = [
   },
   {
     slug: "ev-hybrid-services", nav: "EV & Hybrid Services",
-    title: "EV Maintenance Nigeria | Hybrid Vehicle Maintenance | GETENERGY",
+    title: "EV Maintenance Nigeria | Hybrid Vehicle Maintenance | GET Energy",
     description: "EV and hybrid vehicle technical services in Nigeria: diagnostics, high-voltage inspection, battery health, charging-system repair and fleet maintenance. In development.",
     h1: "EV & Hybrid Vehicle Technical Services",
     intro: "Technical services for electric and hybrid vehicles and the chargers that support them.",
@@ -157,13 +157,13 @@ export const CLEAN_MOBILITY_PAGES: CMPage[] = [
       { title: "Service areas", items: ["EV diagnostics", "Hybrid diagnostics", "High-voltage system inspection", "Battery health assessment", "Battery diagnostics", "Charging-system diagnostics", "Power electronics", "Electric motor diagnostics", "Thermal-management systems", "EV preventive maintenance", "Hybrid maintenance", "Charging-port repair", "Vehicle software diagnostics", "Fleet maintenance", "EV charger technical support"] },
       { title: "Future development (not yet available)", items: ["Battery module diagnostics", "Battery balancing", "Battery refurbishment", "Battery second-life applications"] },
     ],
-    notice: "GETENERGY does not currently offer battery remanufacturing; future battery services will be announced only once commissioned.",
+    notice: "GET Energy does not currently offer battery remanufacturing; future battery services will be announced only once commissioned.",
     cta: { label: "Request technical support", href: "#enquire" },
     form: EVH_FORM,
   },
   {
     slug: "fleet-energy-transition", nav: "Fleet Energy Transition",
-    title: "CNG Fleet Conversion & Fleet EV Charging Nigeria | GETENERGY",
+    title: "CNG Fleet Conversion & Fleet EV Charging Nigeria | GET Energy",
     description: "Fleet energy transition for Nigerian transport, logistics, ride-hailing, bus and government fleets: energy audit, CNG/EV suitability, infrastructure, training and maintenance.",
     h1: "Fleet Energy Transition Solutions",
     intro: "A structured path for fleets moving to CNG, EV or a mix — for transport and logistics companies, corporate, ride-hailing, government, bus, delivery and industrial fleets.",
@@ -175,13 +175,13 @@ export const CLEAN_MOBILITY_PAGES: CMPage[] = [
   },
   {
     slug: "clean-mobility-infrastructure", nav: "Clean Mobility Infrastructure",
-    title: "Clean Mobility Infrastructure Nigeria | CNG + EV Hubs | GETENERGY",
-    description: "GETENERGY's strategy for integrated clean-mobility hubs combining CNG refuelling, EV charging, solar, battery storage, technical services and training. Proposed concept.",
+    title: "Clean Mobility Infrastructure Nigeria | CNG + EV Hubs | GET Energy",
+    description: "GET Energy's strategy for integrated clean-mobility hubs combining CNG refuelling, EV charging, solar, battery storage, technical services and training. Proposed concept.",
     h1: "Clean Mobility Infrastructure Development",
-    intro: "GETENERGY's strategy is to develop integrated mobility-energy hubs that bring fuel, charging, power and services together on one site.",
+    intro: "GET Energy's strategy is to develop integrated mobility-energy hubs that bring fuel, charging, power and services together on one site.",
     status: "Proposed",
     sections: [
-      { title: "GETENERGY Clean Mobility Hub — illustrative model", body: "CNG + EV + SOLAR + BATTERY + TECHNICAL SERVICES + TRAINING" },
+      { title: "GET Energy Clean Mobility Hub — illustrative model", body: "CNG + EV + SOLAR + BATTERY + TECHNICAL SERVICES + TRAINING" },
       { title: "Potential hub components", items: ["CNG refuelling", "EV charging", "Solar PV", "Battery energy storage", "Energy management", "CNG vehicle conversion", "CNG vehicle maintenance", "EV/hybrid maintenance", "Fleet services", "Technical training", "Customer facilities", "Smart payments", "Energy monitoring"] },
     ],
     notice: "This is an illustrative model. Actual components depend on site requirements, technical feasibility, approvals and the commercial model. No hub is operating yet.",
@@ -192,7 +192,7 @@ export const CLEAN_MOBILITY_PAGES: CMPage[] = [
 
 export const TRAINING_LINK = "/training-certification";
 
-export const CERT_LANGUAGE = "GETENERGY training programmes may include proprietary GETENERGY certificates of completion and, where applicable, certification delivered in collaboration with approved or recognised industry, technical, OEM, training or awarding partners.";
+export const CERT_LANGUAGE = "GET Energy training programmes may include proprietary GET Energy certificates of completion and, where applicable, certification delivered in collaboration with approved or recognised industry, technical, OEM, training or awarding partners.";
 
 export const PILLARS = [
   { title: "CNG Mobility & Technical Services", items: ["CNG refuelling", "CNG vehicle conversion", "CNG maintenance", "CNG diagnostics", "CNG fleet conversion", "Technical support", "CNG vehicle inspection support", "Spare parts and after-sales support"] },

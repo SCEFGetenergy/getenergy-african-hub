@@ -144,3 +144,10 @@
 - [x] Verified 1440/1280/1024/390/360 navigation and research views, provider links, existing signed-out account flow; 271 tests passed and preview build OK
 - [x] Keep the current six units; place GETS Trading as the seventh navigation item immediately before Company (owner follow-up)
 - [ ] Live data, broker connection, AI research, calendar and account-linked alerts/watchlists/journal — owner confirmed providers not chosen; waiting for selection and integration credentials
+
+## Owner's second package (27 Dec 2026)
+- [x] Page text, "GET Energy" spelling, Barlow-only typeface and service-page layout from the package
+- [x] SOPHIA renamed Damilola at /damilola with AI answers kept (owner's choice)
+- [x] Live chat for visitors, team inbox and owner alert email; verified with a test chat, then removed
+- [ ] Installable Damilola phone app with offline copy — not built; needs the owner's go-ahead because it changes how the site is cached
+- [ ] "Save course" button from the package — not built

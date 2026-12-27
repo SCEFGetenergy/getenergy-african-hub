@@ -91,7 +91,7 @@ export function HomeElectricity({ pathname }: { pathname: string }) {
     {hosts.header && createPortal(<Button asChild className="electricity-action"><a href={electricityDestination(cfg)} onClick={() => track("electricity_header_click", cfg.live)}><span className="electricity-desktop-label">{copy.label}</span><span className="electricity-mobile-label">{cfg.live ? "Buy electricity" : "Get token"}</span><ArrowRight aria-hidden="true" /></a></Button>, hosts.header)}
     {home && hosts.hero && createPortal(<Hero cfg={cfg} />, hosts.hero)}
     {home && hosts.banner && createPortal(<section className="electricity-repeat"><div className="electricity-wrap"><p>{copy.banner}</p>{action("electricity_banner_click")}</div></section>, hosts.banner)}
-    {home && hosts.final && createPortal(<section className="electricity-final"><div className="electricity-wrap"><p className="electricity-eyebrow">GETENERGY · ELECTRICITY SERVICES</p><h2>Your next token starts here.</h2><p>{cfg.live ? "Choose your electricity company and start with your meter details." : "Send your meter details. Our team will contact you to complete your request."}</p>{action("electricity_bottom_click", true)}<a className="electricity-diesel" href="/get-fuel#fuel-form">Need diesel for a business? Request a diesel quote <ArrowRight aria-hidden="true" /></a></div></section>, hosts.final)}
+    {home && hosts.final && createPortal(<section className="electricity-final"><div className="electricity-wrap"><p className="electricity-eyebrow">GET Energy · ELECTRICITY SERVICES</p><h2>Your next token starts here.</h2><p>{cfg.live ? "Choose your electricity company and start with your meter details." : "Send your meter details. Our team will contact you to complete your request."}</p>{action("electricity_bottom_click", true)}<a className="electricity-diesel" href="/get-fuel#fuel-form">Need diesel for a business? Request a diesel quote <ArrowRight aria-hidden="true" /></a></div></section>, hosts.final)}
     {home && <div className={`electricity-sticky${sticky ? " is-visible" : ""}`} aria-hidden={!sticky} inert={!sticky}>{action("electricity_mobile_bar_click")}</div>}
   </>;
 }
@@ -107,9 +107,9 @@ function Hero({ cfg }: { cfg: ElectricityConfig }) {
   };
   const unconfirmed = cfg.live && value.serviceId && !canPurchase(cfg, value.serviceId);
   return <section className="electricity-hero"><div className="electricity-wrap electricity-hero-grid">
-    <div className="electricity-hero-copy"><p className="electricity-eyebrow"><Zap size={16} aria-hidden="true" /> GETENERGY · ELECTRICITY FOR EVERY DAY</p><h1>{copy.headline}</h1><p className="electricity-support">{copy.support}</p><p className="electricity-availability"><span aria-hidden="true" />{cfg.live ? "Online purchase for confirmed electricity companies" : "Online payment launching soon · No payment taken"}</p></div>
+    <div className="electricity-hero-copy"><p className="electricity-eyebrow"><Zap size={16} aria-hidden="true" /> GET Energy · ELECTRICITY FOR EVERY DAY</p><h1>{copy.headline}</h1><p className="electricity-support">{copy.support}</p><p className="electricity-availability"><span aria-hidden="true" />{cfg.live ? "Online purchase for confirmed electricity companies" : "Online payment launching soon · No payment taken"}</p></div>
     <div className="electricity-start-area">
-      <div className="electricity-ticket" aria-hidden="true"><Zap /><span>GETENERGY</span><span>PREPAID ELECTRICITY</span><div className="electricity-ticket-perforation" /><div className="electricity-ticket-bars" /></div>
+      <div className="electricity-ticket" aria-hidden="true"><Zap /><span>GET Energy</span><span>PREPAID ELECTRICITY</span><div className="electricity-ticket-perforation" /><div className="electricity-ticket-bars" /></div>
       <form id="home-quick-start" className="electricity-panel" noValidate onSubmit={(e) => {
         e.preventDefault(); const message = validateQuickStart(value); setError(message);
         if (message) return;

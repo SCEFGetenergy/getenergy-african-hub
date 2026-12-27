@@ -4,11 +4,11 @@ import { PageHero, Section } from "@/components/site/ui-bits";
 export const Route = createFileRoute("/policies/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Purchase — Electricity Tokens | GetEnergy" },
-      { name: "description", content: "Terms for buying electricity tokens and paying electricity bills through GetEnergy." },
-      { property: "og:title", content: "Terms of Purchase — Electricity Tokens | GetEnergy" },
+      { title: "Terms of Purchase — Electricity Tokens | GET Energy" },
+      { name: "description", content: "Terms for buying electricity tokens and paying electricity bills through GET Energy." },
+      { property: "og:title", content: "Terms of Purchase — Electricity Tokens | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/policies/terms" },
-      { property: "og:description", content: "Terms for buying electricity tokens and paying electricity bills through GetEnergy." },
+      { property: "og:description", content: "Terms for buying electricity tokens and paying electricity bills through GET Energy." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -24,7 +24,7 @@ function TermsPage() {
       <Section>
         <article className="mx-auto max-w-3xl space-y-4 text-foreground [&_h2]:text-xl [&_h2]:font-bold">
           <h2>1. Who we are</h2>
-          <p>GET Energy Trading Services Ltd (“GetEnergy”) sells electricity tokens and accepts electricity bill payments through a licensed vending partner. GetEnergy is not an electricity distribution company (DISCO).</p>
+          <p>GET Energy Trading Services Ltd (“GET Energy”) sells electricity tokens and accepts electricity bill payments through a licensed vending partner. GET Energy is not an electricity distribution company (DISCO).</p>
           <h2>2. Your details</h2>
           <p>You are responsible for choosing the correct DISCO, meter type and meter number. We show the customer name returned by the DISCO so you can confirm it before you pay.</p>
           <h2>3. Minimum amounts</h2>

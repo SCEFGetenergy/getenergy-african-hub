@@ -12,7 +12,7 @@ export const Route = createFileRoute("/eea54/product/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Listing not found | EEA54 marketplace" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.product.name} | EEA54 marketplace | GetEnergy`;
+    const title = `${loaderData.product.name} | EEA54 marketplace | GET Energy`;
     const description = `${loaderData.product.summary} ${loaderData.product.sample ? "Sample listing: ask for a quote to get a real price." : "Price, stock and delivery confirmed by written quotation."}`;
     const url = `https://getenergy.ng/eea54/product/${params.slug}`;
     return {

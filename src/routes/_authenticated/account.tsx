@@ -16,9 +16,9 @@ export const Route = createFileRoute("/_authenticated/account")({
   validateSearch: (s: Record<string, unknown>): { service?: PillarKey } => (isPillarKey(s["service"]) ? { service: s["service"] } : {}),
   head: () => ({
     meta: [
-      { title: "My Account | GetEnergy Dashboard" },
-      { name: "description", content: "View your GetEnergy profile and track the status of your service requests." },
-      { property: "og:title", content: "My Account | GetEnergy" },
+      { title: "My Account | GET Energy Dashboard" },
+      { name: "description", content: "View your GET Energy profile and track the status of your service requests." },
+      { property: "og:title", content: "My Account | GET Energy" },
       { property: "og:description", content: "Your profile and submitted energy service requests." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -218,6 +218,20 @@
       "when": 1798367925449,
       "tag": "0030_allow_auto_and_trading_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1798371348658,
+      "tag": "0031_live_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1798371610192,
+      "tag": "0032_live_chat_policy_speed",
+      "breakpoints": true
     }
   ]
 }

@@ -54,19 +54,22 @@ export function SectionHeading({
   body,
   invert,
   align = "left",
+  page,
 }: {
   eyebrow?: string | undefined;
   title: string;
   body?: string | undefined;
   invert?: boolean | undefined;
   align?: "left" | "center" | undefined;
+  /** The main heading of its page. */ page?: boolean;
 }) {
+  const H = page ? "h1" : "h2";
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
       {eyebrow ? <Eyebrow invert={invert}>{eyebrow}</Eyebrow> : null}
-      <h2 className={cn("mt-2 text-2xl font-bold sm:text-3xl md:text-4xl", invert && "text-primary-foreground")}>
+      <H className={cn("mt-2 text-2xl font-bold sm:text-3xl md:text-4xl", invert && "text-primary-foreground")}>
         {title}
-      </h2>
+      </H>
       {body ? (
         <p className={cn("mt-4 text-base leading-relaxed", invert ? "text-primary-foreground/80" : "text-muted-foreground")}>
           {body}

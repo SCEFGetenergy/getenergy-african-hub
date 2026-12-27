@@ -155,7 +155,7 @@ export function AcademyForm({
         <div className="mt-5 flex flex-wrap gap-2">
           {requiresAccount ? <Button asChild className="min-h-11"><Link to="/academy/applications">View my applications</Link></Button> : null}
           <Button asChild variant={requiresAccount ? "outline" : "default"} className="min-h-11">
-            <Link to="/sophia">Ask SOPHIA</Link>
+            <Link to="/damilola">Ask Damilola</Link>
           </Button>
           <Button asChild variant="outline" className="min-h-11">
             <a href={whatsappFor(programmeTitle || undefined)} target="_blank" rel="noreferrer">

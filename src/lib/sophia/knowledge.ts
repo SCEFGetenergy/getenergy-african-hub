@@ -1,4 +1,4 @@
-// SOPHIA knowledge base: questions and answers SOPHIA searches before answering, also shown on /answers.
+// Damilola knowledge base: questions and answers Damilola searches before answering, also shown on /answers.
 // Keep answers honest: say what is operating, what is in development, and never invent prices,
 // stock, dates, partners or accreditations. Academy fees are PROPOSED and must say "to be confirmed".
 
@@ -347,7 +347,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
   {
     id: "acad-choose", topic: "academy",
     question: "I don't know which course to take. Can you advise me?",
-    answer: "Yes. Tell us your goal (a technical job, career growth, starting an energy business, becoming a technician, management skills or entering the green economy) and your background, and SOPHIA or the team will suggest two to four suitable programmes.",
+    answer: "Yes. Tell us your goal (a technical job, career growth, starting an energy business, becoming a technician, management skills or entering the green economy) and your background, and Damilola or the team will suggest two to four suitable programmes.",
     keywords: ["advise", "which course", "recommend", "career", "confused", "help me choose"],
     link: ACADEMY_LINK,
   },

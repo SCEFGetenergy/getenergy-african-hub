@@ -1,6 +1,6 @@
 export const BRAND = {
   legalName: "GET Energy Trading Services Ltd",
-  name: "GetEnergy",
+  name: "GET Energy",
   parent: "Pancokrato Integrated Services (PKIS)",
   tagline: "Energy for Today. Cleaner Opportunities for Tomorrow.",
   primaryCta: "Request an Energy Solution",
@@ -131,7 +131,7 @@ export const GREEN_CATEGORIES = [
 
 export const FAQS = [
   {
-    q: "What does GetEnergy actually do today?",
+    q: "What does GET Energy actually do today?",
     a: "Our proven operating history is commercial diesel supply and community electricity vending, delivered from 2023 through August 2026. Today we are also running a business process engineering and digital transformation phase, and we accept requests across all eleven service areas so each one can be assessed, quoted and delivered with the right partners.",
   },
   {
@@ -139,8 +139,8 @@ export const FAQS = [
     a: "Operating: diesel supply and electricity vending. Doing now: business process engineering and digital transformation. Building: CNG services and conversion, EV and hybrid mobility, charging and battery solutions, smart metering at scale, and the Energy E-Commerce Africa (EEA54) marketplace. Planned: wider renewables, BESS and distributed power portfolios.",
   },
   {
-    q: "Did GetEnergy manufacture electricity meters?",
-    a: "No. GetEnergy attempted electricity-meter manufacturing through a technology partnership, and that effort did not progress into an actual manufacturing operation. We report it as a business-learning experience rather than an achievement.",
+    q: "Did GET Energy manufacture electricity meters?",
+    a: "No. GET Energy attempted electricity-meter manufacturing through a technology partnership, and that effort did not progress into an actual manufacturing operation. We report it as a business-learning experience rather than an achievement.",
   },
   {
     q: "Can I buy an electricity token or pay a bill online right now?",
@@ -522,7 +522,7 @@ export const SERVICES: Service[] = [
       "Product and equipment listings",
       "Vetted supplier and OEM onboarding",
       "Energy professional directory",
-      "Shared technology with GetEnergy services",
+      "Shared technology with GET Energy services",
       "Launching progressively — no transactions yet",
     ],
     formTitle: "Register for the EEA54 marketplace pilot",

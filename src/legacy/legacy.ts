@@ -6,7 +6,7 @@ import { catalogueModels, vehicleQuoteSelection, canPrefillVehicle } from "./veh
 import chargingPoster from "../assets/ev-charging-poster.jpg.asset.json";
 import interiorPoster from "../assets/ev-interior-poster.jpg.asset.json";
 import mercedesArtwork from "../assets/vehicles/mercedes-vehicle-showcase.png.asset.json";
-/* Ported verbatim from the supplied GetEnergy site script; only routing and form submission are wired to the app. */
+/* Ported verbatim from the supplied GET Energy site script; only routing and form submission are wired to the app. */
 
 /* Developer settings: switch on once a licensed payment provider, a token/VTU
    aggregator and customer accounts are connected, then implement startPayment(). */
@@ -46,11 +46,11 @@ function bindBillboard(root) {
   root.dataset.bound="1";
   var page=root.closest("[data-page]"),isEV=page&&page.dataset.page==="ev";
   var names=["EV & Hybrid Vehicles","Other Vehicles"],id="bb-"+(isEV?"ev":"home");
-  root.innerHTML='<div class="bb-stage"><div class="bb-screen"><div class="bb-top"><i aria-hidden="true"></i><span>NOW SHOWING</span><b></b></div><div class="bb-content" aria-live="polite" aria-atomic="true"></div><span class="bb-sweep" aria-hidden="true"></span></div><div class="bb-posts" aria-hidden="true"><i></i><i></i></div></div><div class="bb-list"><div class="bb-tabs" role="tablist" aria-label="Vehicle types">'+names.map(function(n,i){return '<button type="button" role="tab" id="'+id+'-tab-'+i+'" aria-controls="'+id+'-panel-'+i+'" data-bb-tab="'+i+'">'+n+'</button>'}).join("")+'</div>'+names.map(function(n,i){return '<div role="tabpanel" id="'+id+'-panel-'+i+'" aria-labelledby="'+id+'-tab-'+i+'"><div class="bb-grid">'+BB_BRANDS.filter(function(b){return b[6]===i}).map(function(b){return '<button class="btn bb-brand" type="button" data-bb-brand="'+b[0]+'" aria-pressed="false">'+b[1]+'</button>'}).join("")+'</div>'+(i?'<p class="bb-other">Petrol and diesel vehicles we can help source — plus CNG conversion and fleet support. <a href="/cng-conversion">CNG conversion →</a></p>':'')+'</div>'}).join("")+'</div><p class="bb-disclaimer">Brand names are trademarks of their owners and describe vehicles GetEnergy can help source through partners. GetEnergy is not an authorised dealer for these brands unless stated. Availability, price and delivery are confirmed in a written quotation.</p>';
+  root.innerHTML='<div class="bb-stage"><div class="bb-screen"><div class="bb-top"><i aria-hidden="true"></i><span>NOW SHOWING</span><b></b></div><div class="bb-content" aria-live="polite" aria-atomic="true"></div><span class="bb-sweep" aria-hidden="true"></span></div><div class="bb-posts" aria-hidden="true"><i></i><i></i></div></div><div class="bb-list"><div class="bb-tabs" role="tablist" aria-label="Vehicle types">'+names.map(function(n,i){return '<button type="button" role="tab" id="'+id+'-tab-'+i+'" aria-controls="'+id+'-panel-'+i+'" data-bb-tab="'+i+'">'+n+'</button>'}).join("")+'</div>'+names.map(function(n,i){return '<div role="tabpanel" id="'+id+'-panel-'+i+'" aria-labelledby="'+id+'-tab-'+i+'"><div class="bb-grid">'+BB_BRANDS.filter(function(b){return b[6]===i}).map(function(b){return '<button class="btn bb-brand" type="button" data-bb-brand="'+b[0]+'" aria-pressed="false">'+b[1]+'</button>'}).join("")+'</div>'+(i?'<p class="bb-other">Petrol and diesel vehicles we can help source — plus CNG conversion and fleet support. <a href="/cng-conversion">CNG conversion →</a></p>':'')+'</div>'}).join("")+'</div><p class="bb-disclaimer">Brand names are trademarks of their owners and describe vehicles GET Energy can help source through partners. GET Energy is not an authorised dealer for these brands unless stated. Availability, price and delivery are confirmed in a written quotation.</p>';
   if(!isEV){
     root.querySelector(".bb-posts").remove();
     var other=root.querySelector(".bb-other");if(other)other.remove();
-    root.querySelector(".bb-disclaimer").textContent="Brands are trademarks of their owners. GetEnergy sources through partners and is not an authorised dealer unless stated. Price, availability and delivery confirmed by written quotation.";
+    root.querySelector(".bb-disclaimer").textContent="Brands are trademarks of their owners. GET Energy sources through partners and is not an authorised dealer unless stated. Price, availability and delivery confirmed by written quotation.";
     var actions=document.createElement("div");actions.className="bb-home-actions";
     actions.innerHTML='<a class="btn green" data-bb-home-quote>Request a Vehicle Quote →</a><a class="btn outline" href="/auto">See GET AUTO cars and prices →</a><p class="bb-home-note">Vehicles are sourced through partners. Availability, pricing and delivery are confirmed by written quotation.</p>';
     root.insertBefore(actions,root.querySelector(".bb-disclaimer"));
@@ -205,7 +205,7 @@ export function initLegacy(api){
       .concat(D.comm.map(function(r){return "<span><b>"+esc(r.m)+"</b>"+esc(r.v)+" "+chg(r.ch)+"</span>"}))
       .concat(D.stocks.map(function(r){return "<span><b>"+esc(r.c)+"</b>"+esc(r.v)+" "+chg(r.ch)+"</span>"}));
     document.getElementById("desk-ticker").innerHTML=tick.join("");
-    document.getElementById("desk-foot").innerHTML=D.live?"Updated daily by the GetEnergy AI desk from licensed news, price and market data feeds.":
+    document.getElementById("desk-foot").innerHTML=D.live?"Updated daily by the GET Energy AI desk from licensed news, price and market data feeds.":
       "Preview: news items are real recent stories linked to their sources. Prices, markets and stocks appear when the Energy Desk backend and its data feeds are switched on.";
   }
 
@@ -224,18 +224,14 @@ export function initLegacy(api){
       return {t:li.querySelector(".mega-trigger"),exact:exact,loose:loose}});
     var anyExact=navs.some(function(x){return x.exact});
     navs.forEach(function(x){if(!x.t)return;if(anyExact?x.exact:x.loose)x.t.setAttribute("aria-current","page");else x.t.removeAttribute("aria-current")});
-    if(pg&&!pg.querySelector(".pillar-bar")){var pps=pillarsForPage(pg.dataset.page);if(pps.length){var bar=document.createElement("aside");bar.className="pillar-bar";bar.setAttribute("aria-label","Business pillar");var wrap=document.createElement("div");wrap.className="wrap";
-      pps.forEach(function(pp){var row=document.createElement("div");row.className="pillar-row";var b=document.createElement("b");b.textContent=pp.pillar.name;var sp=document.createElement("span");sp.textContent=pp.pillar.summary;var a=document.createElement("a");a.className="btn green";a.href=localHref(pp.enquiry.href,"/"+pg.dataset.page);a.textContent=pp.enquiry.label+" \u2192";row.appendChild(b);row.appendChild(sp);row.appendChild(a);wrap.appendChild(row)});
-      var all=document.createElement("a");all.className="pillar-all";all.href="/our-services";all.textContent="All six businesses \u2192";wrap.lastChild.appendChild(all);bar.appendChild(wrap);
-      var hero=pg.querySelector(".phero,.page-head");if(hero)hero.insertAdjacentElement("afterend",bar);else pg.insertBefore(bar,pg.firstChild);
-      if(pg.dataset.page!=="energy-ecommerce"){var portal=document.createElement("section");portal.className="block alt svc-portal";var pw=document.createElement("div");pw.className="wrap";
-        pps.forEach(function(pp){var key=pp.pillar.key;var head=document.createElement("div");head.className="head";var h=document.createElement("h2");h.textContent=pp.pillar.name;var l=document.createElement("p");l.className="lede";l.textContent=pp.pillar.summary;head.appendChild(h);head.appendChild(l);
+    if(pg&&!pg.querySelector(".svc-portal")){var pps=pillarsForPage(pg.dataset.page);if(pps.length){if(pg.dataset.page!=="energy-ecommerce"){var portal=document.createElement("section");portal.className="block alt svc-portal";var pw=document.createElement("div");pw.className="wrap";
+        pps.forEach(function(pp){var key=pp.pillar.key;var head=document.createElement("div");head.className="head";var h=document.createElement("h2");h.textContent="More from "+pp.pillar.name;var l=document.createElement("p");l.className="lede";l.textContent=pp.pillar.summary;head.appendChild(h);head.appendChild(l);
           var top=document.createElement("div");top.className="mk-top";var ul=document.createElement("ul");ul.className="mk-cards three";
           [].forEach.call(document.querySelectorAll("#mega-"+key+" .mega-item"),function(mi){var t=mi.querySelector(".mega-t"),d=mi.querySelector(".mega-d"),chip=mi.querySelector(".mega-chip");if(!t)return;var name=t.firstChild?t.firstChild.textContent:t.textContent;var li=document.createElement("li");li.className="mk-card";var pb=document.createElement("p");pb.className="mk-brand";var s1=document.createElement("span");s1.textContent=pp.pillar.name;pb.appendChild(s1);if(chip){var tg=document.createElement("span");tg.className="mk-tag";tg.textContent=chip.textContent;pb.appendChild(tg)}var h3=document.createElement("h3");var a=document.createElement("a");a.href=localHref(mi.getAttribute("href"),"/"+pg.dataset.page);a.textContent=name;h3.appendChild(a);var ps=document.createElement("p");ps.className="mk-sum";ps.textContent=d?d.textContent:"";li.appendChild(pb);li.appendChild(h3);li.appendChild(ps);ul.appendChild(li)});
           var side=document.createElement("aside");side.className="mk-quote";var sh=document.createElement("h3");sh.textContent="Send a request";var sp2=document.createElement("p");sp2.textContent="Fill in the form and our team will contact you. Every request gets a reference.";var qb=document.createElement("a");qb.className="btn light";qb.href=localHref(pp.enquiry.href,"/"+pg.dataset.page);qb.textContent=pp.enquiry.label+" \u2192";var tr=document.createElement("a");tr.className="svc-track";tr.href="/account?service="+key;tr.textContent="Track my requests \u2192";side.appendChild(sh);side.appendChild(sp2);side.appendChild(qb);side.appendChild(tr);
           top.appendChild(ul);top.appendChild(side);pw.appendChild(head);pw.appendChild(top);
           if(pp.pillar.planned.length){var pl=document.createElement("p");pl.className="pillar-plan";pl.textContent="Planned, not yet available: "+pp.pillar.planned.join("; ")+".";pw.appendChild(pl)}});
-        portal.appendChild(pw);var first=pg.querySelector(":scope > section.block");if(first)pg.insertBefore(portal,first);else pg.appendChild(portal)}}}
+        portal.appendChild(pw);pg.appendChild(portal)}}}
     if(location.pathname==="/training-certification"&&/^#(programmes|pathways)$/.test(location.hash)){var anchor=document.getElementById(location.hash.slice(1));if(anchor)requestAnimationFrame(function(){anchor.scrollIntoView()})}
     if(pg&&location.hash){var el=document.getElementById(location.hash.slice(1));if(el){el.scrollIntoView();return}}
   }
@@ -288,7 +284,7 @@ export function initLegacy(api){
     });return lines;
   }
   var KINDS={
-    electricity:{title:"Your request has been received",to:"support",subject:"Electricity token request",pay:true,note:"A GetEnergy representative will contact you. No payment has been taken and no token has been issued."},
+    electricity:{title:"Your request has been received",to:"support",subject:"Electricity token request",pay:true,note:"A GET Energy representative will contact you. No payment has been taken and no token has been issued."},
     equipment:{title:"Your equipment enquiry is recorded",to:"sales",subject:"Energy-saving equipment enquiry",note:"This is an enquiry, not an order. Our team will confirm available products, price, delivery, installation and warranty options before any purchase."},
     bills:{title:"Review your bill payment",to:"support",subject:"Bill payment request",pay:true,note:"Online bill payment is launching soon. Send this request to our team and we will contact you to complete it."},
     fuel:{title:"Your fuel quote request is ready",to:"sales",subject:"Fuel quote request",note:"Your request has been recorded. Our team will review your volume and location before quoting; you can also send a copy by email."},

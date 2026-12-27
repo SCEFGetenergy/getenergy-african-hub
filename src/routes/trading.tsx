@@ -11,9 +11,9 @@ export const Route = createFileRoute("/trading")({
   }),
   head: () => ({
     meta: [
-      { title: "GETS Trading | Market Research & Planning Tools | GetEnergy" },
+      { title: "GETS Trading | Market Research & Planning Tools | GET Energy" },
       { name: "description", content: "Follow forex, energy, clean technology and commodities with a watchlist, price plans, trading journal and risk calculator. For research and learning only." },
-      { property: "og:title", content: "GETS Trading | GetEnergy" },
+      { property: "og:title", content: "GETS Trading | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/trading" },
     ],
     links: [{ rel: "canonical", href: "https://getenergy.ng/trading" }],

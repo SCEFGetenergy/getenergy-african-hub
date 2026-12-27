@@ -4,11 +4,11 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/partners")({
   head: () => ({
     meta: [
-      { title: "Funders & Strategic Partners | GetEnergy" },
-      { name: "description", content: "For DFIs, climate funds, development partners, manufacturers, OEMs, investors and technology companies exploring GetEnergy's project pipeline." },
-      { property: "og:title", content: "Funders & Strategic Partners | GetEnergy" },
+      { title: "Funders & Strategic Partners | GET Energy" },
+      { name: "description", content: "For DFIs, climate funds, development partners, manufacturers, OEMs, investors and technology companies exploring GET Energy's project pipeline." },
+      { property: "og:title", content: "Funders & Strategic Partners | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/partners" },
-      { property: "og:description", content: "For DFIs, climate funds, development partners, manufacturers, OEMs, investors and technology companies exploring GetEnergy's project pipeline." },
+      { property: "og:description", content: "For DFIs, climate funds, development partners, manufacturers, OEMs, investors and technology companies exploring GET Energy's project pipeline." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

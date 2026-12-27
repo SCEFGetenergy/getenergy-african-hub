@@ -4,11 +4,11 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/technology")({
   head: () => ({
     meta: [
-      { title: "Technology | GetEnergy" },
-      { name: "description", content: "The systems connecting customers, energy assets, suppliers and payments across GetEnergy and Energy E-Commerce Africa (EEA54)." },
-      { property: "og:title", content: "Technology | GetEnergy" },
+      { title: "Technology | GET Energy" },
+      { name: "description", content: "The systems connecting customers, energy assets, suppliers and payments across GET Energy and Energy E-Commerce Africa (EEA54)." },
+      { property: "og:title", content: "Technology | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/technology" },
-      { property: "og:description", content: "The systems connecting customers, energy assets, suppliers and payments across GetEnergy and Energy E-Commerce Africa (EEA54)." },
+      { property: "og:description", content: "The systems connecting customers, energy assets, suppliers and payments across GET Energy and Energy E-Commerce Africa (EEA54)." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

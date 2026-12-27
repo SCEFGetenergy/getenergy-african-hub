@@ -72,7 +72,7 @@ export function CertificationCard({ c, compact = false }: { c: Certification; co
                   <Link to="/training-certification/professional-certifications/waitlist" search={{ certification: c.code }}>Join waiting list</Link>
                 </Button>
                 <Button asChild size="sm" variant="ghost" className="min-h-11">
-                  <Link to="/sophia">Ask SOPHIA <ExternalLink className="size-3.5" /></Link>
+                  <Link to="/damilola">Ask Damilola <ExternalLink className="size-3.5" /></Link>
                 </Button>
               </>
             )}

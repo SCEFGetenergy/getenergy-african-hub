@@ -4,13 +4,13 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/invest")({
   head: () => ({
     meta: [
-      { title: "Invest in GET Energy — CNG, EV, Solar & Skills | GetEnergy" },
+      { title: "Invest in GET Energy — CNG, EV, Solar & Skills | GET Energy" },
       {
         name: "description",
         content:
           "Investment opportunities in CNG infrastructure, EV & hybrid mobility, solar, BESS, mini-grids, refuelling stations and green skills across Nigeria and Africa.",
       },
-      { property: "og:title", content: "Invest in GET Energy — CNG, EV, Solar & Skills | GetEnergy" },
+      { property: "og:title", content: "Invest in GET Energy — CNG, EV, Solar & Skills | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/invest" },
       {
         property: "og:description",

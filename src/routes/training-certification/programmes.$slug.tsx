@@ -90,7 +90,7 @@ function ProgrammePage() {
             <Button asChild size="lg" className="min-h-12 bg-brand-green text-brand-green-foreground hover:bg-brand-green/90">
               <Link to="/training-certification/waitlist" search={{ programme: p.slug }}>Join waiting list</Link>
             </Button>
-            <Button asChild size="lg" variant="secondary" className="min-h-12"><Link to="/sophia">Ask SOPHIA</Link></Button>
+            <Button asChild size="lg" variant="secondary" className="min-h-12"><Link to="/damilola">Ask Damilola</Link></Button>
             <Button asChild size="lg" variant="outline" className="min-h-12 border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
               <a href={whatsappFor(p.title)} target="_blank" rel="noreferrer">WhatsApp</a>
             </Button>

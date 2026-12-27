@@ -9,7 +9,7 @@ vi.mock("@/integrations/supabase/client.server", () => ({
     rpc: async (_: string, a: { p_token: string }) => ({ data: a.p_token === "good" }),
     from: () => ({ update: (v: unknown) => { fixture.updates.push(v); return { eq: async () => ({ error: null }) }; }, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: {
       reference: "GE-TEST-1", request_type: "contact", service_name: "Contact", contact_name: "Ada",
-      contact_email: fixture.email, email: fixture.email, request_reference: fixture.table === "electricity_token_requests" ? "GETELEC-TEST-1" : undefined, is_test: fixture.test, details: {}, id: "1", question: "Do you sell LPG?", page: "/faq", status: "new", visitor_email: null, answer_entry_id: null } }) }) }) }),
+      contact_email: fixture.email, email: fixture.email, request_reference: fixture.table === "electricity_token_requests" ? "GETELEC-TEST-1" : undefined, is_test: fixture.test, details: {}, id: "1", question: "Do you sell LPG?", page: "/faq", status: "new", visitor_email: null, answer_entry_id: null, name: "Ada", contact: "0803 000 0000", topic: "Diesel or gas", last_text: "Do you deliver to Ikeja?" } }) }) }) }),
   },
 }));
 
@@ -35,7 +35,7 @@ describe("lead alert email", () => {
   it("includes the request reference, follow-up details and visitor reply-to", async () => {
     await call();
     expect(notifyOwner).toHaveBeenCalledWith(
-      expect.objectContaining({ subject: "New GetEnergy request GE-TEST-1", text: expect.stringContaining("Name: Ada"), replyTo: "ada@example.com" }),
+      expect.objectContaining({ subject: "New GET Energy request GE-TEST-1", text: expect.stringContaining("Name: Ada"), replyTo: "ada@example.com" }),
       expect.objectContaining({ idempotencyKey: "lead-owner-service_requests-1" }),
     );
   });
@@ -64,7 +64,7 @@ describe("lead alert email", () => {
     fixture.table = "electricity_token_requests";
     await call();
     expect(notifyOwner).toHaveBeenCalledWith(
-      expect.objectContaining({ subject: "New GetEnergy request GETELEC-TEST-1" }),
+      expect.objectContaining({ subject: "New GET Energy request GETELEC-TEST-1" }),
       expect.objectContaining({ idempotencyKey: "lead-owner-electricity_token_requests-1" }),
     );
   });
@@ -128,16 +128,26 @@ describe("lead alert email", () => {
     expect(f).toHaveBeenCalledTimes(1);
   });
 
-  it("alerts the owner about a question SOPHIA could not answer without a Resend key", async () => {
+  it("alerts the owner about a question Damilola could not answer without a Resend key", async () => {
     fixture.table = "unanswered_questions"; fixture.updates = [];
     const f = vi.fn(); vi.stubGlobal("fetch", f);
     const r = await call();
     expect(r.status).toBe(200);
     expect(notifyOwner).toHaveBeenCalledWith(
-      expect.objectContaining({ subject: "SOPHIA couldn't answer: Do you sell LPG?", text: expect.stringContaining("Page: /faq") }),
+      expect.objectContaining({ subject: "Damilola couldn't answer: Do you sell LPG?", text: expect.stringContaining("Page: /faq") }),
       expect.objectContaining({ idempotencyKey: "sophia-unknown-1" }),
     );
     expect(f).not.toHaveBeenCalled();
     expect(fixture.updates).toEqual([{ alert_status: "sent", alert_provider_status: null }]);
+  });
+
+  it("alerts the owner when a visitor starts a live chat", async () => {
+    fixture.table = "chat_rooms";
+    const r = await call();
+    expect(r.status).toBe(200);
+    expect(notifyOwner).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: "New live chat from Ada", text: expect.stringContaining("Do you deliver to Ikeja?") }),
+      expect.objectContaining({ idempotencyKey: "chat-started-1" }),
+    );
   });
 });

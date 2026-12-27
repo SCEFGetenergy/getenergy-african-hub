@@ -88,7 +88,7 @@ function CertPage() {
               Apply for certification — opens with first cohort
             </Button>
             <Button asChild size="lg" variant="outline" className="min-h-12 border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
-              <Link to="/sophia">Ask SOPHIA</Link>
+              <Link to="/damilola">Ask Damilola</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="min-h-12 border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
               <Link to="/training-certification/corporate">Corporate cohort enquiry</Link>

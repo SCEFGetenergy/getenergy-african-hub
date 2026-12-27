@@ -28,7 +28,7 @@ function Cpd() {
   return (
     <>
       <Section tone="surface">
-        <SectionHeading eyebrow="Continuing professional development" title="Keep your certification current" body="Every GETS professional certification is valid for 24 months. Certified professionals will maintain their CPD record in their account, showing:" />
+        <SectionHeading page eyebrow="Continuing professional development" title="Keep your certification current" body="Every GETS professional certification is valid for 24 months. Certified professionals will maintain their CPD record in their account, showing:" />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {TRACKED.map((t) => <li key={t} className="rounded-xl border border-border bg-card p-4 text-sm font-medium">{t}</li>)}
         </ul>

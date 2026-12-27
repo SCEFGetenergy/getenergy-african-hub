@@ -48,7 +48,7 @@ const ACADEMY_SHOWCASES = [
   { src: showcaseOilGas.url, alt: "GET Energy Academy promotional banner for Oil, Gas & CNG Academy: technicians with gas safety equipment in front of a pumpjack, petroleum tanks, a CNG cylinder rack and a gas-to-power plant" },
 ];
 
-const TITLE = "GET Academy — B16 Training Centre & Green Skills | GetEnergy";
+const TITLE = "GET Academy — B16 Training Centre & Green Skills | GET Energy";
 const DESC =
   "74 training, career-pathway and professional certification products: solar, BESS, mini-grid, EV, CNG, HSE, smart energy, green economy and project finance. Join a waiting list.";
 
@@ -324,7 +324,7 @@ function AcademyPage() {
         </div>
       </Section>
 
-      {/* PORTAL + WALLET + SOPHIA */}
+      {/* PORTAL + WALLET + Damilola */}
       <Section>
         <div className="grid gap-5 lg:grid-cols-3">
           <div className="rounded-2xl bg-brand-deep p-6 text-brand-foreground lg:col-span-2">
@@ -349,11 +349,11 @@ function AcademyPage() {
             <Lightbulb className="size-8 shrink-0 text-brand-green" />
             <div>
               <h2 className="text-xl font-bold text-brand-deep">Not Sure Which Programme Is Right for You?</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Ask SOPHIA to recommend a training programme, career pathway or professional certification based on your goals and experience.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Ask Damilola to recommend a training programme, career pathway or professional certification based on your goals and experience.</p>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap gap-2 md:mt-0">
-            <Button asChild className="min-h-11"><Link to="/sophia">Ask SOPHIA</Link></Button>
+            <Button asChild className="min-h-11"><Link to="/damilola">Ask Damilola</Link></Button>
             <Button asChild variant="outline" className="min-h-11"><a href={whatsappFor()} target="_blank" rel="noreferrer"><MessageCircle className="size-4" /> WhatsApp</a></Button>
           </div>
         </div>

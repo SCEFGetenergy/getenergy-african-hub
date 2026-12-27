@@ -88,7 +88,7 @@ export function RequestsInbox() {
   return (
     <section>
       <h2 className="text-xl font-bold">All service requests</h2>
-      <p className="mt-1 text-xs text-muted-foreground">Every enquiry from every form on the site (diesel, CNG, contact, investment, equipment, SOPHIA, Academy…). Test entries are hidden. Electricity token requests have their own queue under Electricity.</p>
+      <p className="mt-1 text-xs text-muted-foreground">Every enquiry from every form on the site (diesel, CNG, contact, investment, equipment, Damilola, Academy…). Test entries are hidden. Electricity token requests have their own queue under Electricity.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <select aria-label="Request type" value={type} onChange={(e) => setType(e.target.value)} className={sel}>
           <option value="all">All types</option>

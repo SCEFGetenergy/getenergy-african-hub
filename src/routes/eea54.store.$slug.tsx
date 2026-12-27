@@ -11,7 +11,7 @@ export const Route = createFileRoute("/eea54/store/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Listing not found | EEA54 marketplace" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.store.name} store | EEA54 marketplace | GetEnergy`;
+    const title = `${loaderData.store.name} store | EEA54 marketplace | GET Energy`;
     const description = `${loaderData.store.name}${loaderData.store.sample ? " (sample store)" : ""} on the EEA54.Africa marketplace. See its listings and ask for a written quote.`;
     const url = `https://getenergy.ng/eea54/store/${params.slug}`;
     return {

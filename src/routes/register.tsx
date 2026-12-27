@@ -4,9 +4,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/register")({
   head: () => ({
     meta: [
-      { title: "Create account | GetEnergy" },
+      { title: "Create account | GET Energy" },
       { name: "description", content: "The link may be old or mistyped. Go to the homepage or choose a service." },
-      { property: "og:title", content: "Create account | GetEnergy" },
+      { property: "og:title", content: "Create account | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/register" },
       { property: "og:description", content: "The link may be old or mistyped. Go to the homepage or choose a service." },
       { property: "og:type", content: "website" },

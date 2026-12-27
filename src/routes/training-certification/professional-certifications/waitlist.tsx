@@ -50,7 +50,7 @@ function CertWaitlist() {
   return (
     <Section tone="surface">
       <div className="mx-auto max-w-3xl">
-        <SectionHeading
+        <SectionHeading page
           eyebrow="GETS Professional Certifications"
           title={c ? `Join the waiting list: ${c.code}` : "Join a certification waiting list"}
           body="Fees, entry requirements and cohort dates are not confirmed yet. We'll contact you when they are. You'll receive a request reference immediately."

@@ -66,16 +66,16 @@ export function SophiaChat({ threadId, token, initialMessages }: { threadId: str
           threadId,
           visitorToken: token,
           message: all[all.length - 1],
-          page: document.referrer ? new URL(document.referrer).pathname : "/sophia",
+          page: document.referrer ? new URL(document.referrer).pathname : "/damilola",
         },
       }),
     }),
     onError: (e) => {
       const m = e.message || "";
-      if (m.includes("429") || /too many|limit/i.test(m)) toast.error("SOPHIA is busy right now. Please try again in a moment.");
+      if (m.includes("429") || /too many|limit/i.test(m)) toast.error("Damilola is busy right now. Please try again in a moment.");
       else if (/2,000 characters|turn limit/i.test(m)) toast.error(m);
-      else if (m.includes("402")) toast.error("SOPHIA is temporarily unavailable. Please contact us on WhatsApp +234 818 074 2835 or ccgetenergy@gmail.com.");
-      else toast.error("SOPHIA couldn't reply. Check your connection or contact us on WhatsApp +234 818 074 2835 or ccgetenergy@gmail.com.");
+      else if (m.includes("402")) toast.error("Damilola is temporarily unavailable. Please contact us on WhatsApp +234 818 074 2835 or ccgetenergy@gmail.com.");
+      else toast.error("Damilola couldn't reply. Check your connection or contact us on WhatsApp +234 818 074 2835 or ccgetenergy@gmail.com.");
     },
     onFinish: () => { void refresh(); },
   });
@@ -91,11 +91,11 @@ export function SophiaChat({ threadId, token, initialMessages }: { threadId: str
 
   const newThread = async () => {
     const id = await create({ data: { token } });
-    navigate({ to: "/sophia/$threadId", params: { threadId: id } });
+    navigate({ to: "/damilola/$threadId", params: { threadId: id } });
   };
   const del = async (id: string) => {
     await remove({ data: { token, threadId: id } });
-    if (id === threadId) navigate({ to: "/sophia" });
+    if (id === threadId) navigate({ to: "/damilola" });
     else void refresh();
   };
 
@@ -108,7 +108,7 @@ export function SophiaChat({ threadId, token, initialMessages }: { threadId: str
         <nav aria-label="Your conversations" className="flex flex-col gap-1 overflow-y-auto">
           {threads.map((t) => (
             <div key={t.id} className={`group flex items-center rounded-md ${t.id === threadId ? "bg-secondary" : "hover:bg-secondary/60"}`}>
-              <Link to="/sophia/$threadId" params={{ threadId: t.id }} className="flex min-h-11 flex-1 items-center gap-2 truncate px-2 text-sm text-foreground">
+              <Link to="/damilola/$threadId" params={{ threadId: t.id }} className="flex min-h-11 flex-1 items-center gap-2 truncate px-2 text-sm text-foreground">
                 <MessageCircle className="size-4 shrink-0 text-muted-foreground" />
                 <span className="truncate">{t.title}</span>
               </Link>
@@ -124,7 +124,7 @@ export function SophiaChat({ threadId, token, initialMessages }: { threadId: str
         <header className="flex items-center gap-3 border-b bg-background px-4 py-3">
           <SophiaAvatar className="size-10" />
           <div className="min-w-0 flex-1">
-            <p className="font-semibold leading-tight text-foreground">SOPHIA</p>
+            <p className="font-semibold leading-tight text-foreground">Damilola</p>
             <p className="text-xs text-muted-foreground">GET Energy's Intelligent Energy Assistant</p>
             <p className="text-xs text-muted-foreground">Support: <a href="https://wa.me/2348180742835" target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-2 hover:underline">WhatsApp +234 818 074 2835</a> · <a href="mailto:ccgetenergy@gmail.com" className="text-primary underline-offset-2 hover:underline">ccgetenergy@gmail.com</a></p>
           </div>
@@ -142,12 +142,12 @@ export function SophiaChat({ threadId, token, initialMessages }: { threadId: str
                 <div className="sophia-welcome relative overflow-hidden rounded-md px-4 py-6 sm:px-8">
                   <div className="relative z-10">
                     <p className="text-sm font-semibold uppercase text-primary">GET ENERGY</p>
-                    <h1 className="mt-4 text-4xl font-bold text-primary sm:text-5xl">SOPHIA</h1>
+                    <h1 className="mt-4 text-4xl font-bold text-primary sm:text-5xl">Damilola</h1>
                     <p className="mt-1 max-w-sm text-sm text-muted-foreground sm:text-base">Your GET Energy Intelligent Energy Assistant</p>
                     <div className="mt-6 flex items-start gap-3 sm:gap-4">
                       <SophiaAvatar className="size-10 shrink-0 sm:size-16" />
                       <div className="max-w-lg rounded-md border bg-background p-4 shadow-sm">
-                        <p className="text-sm leading-relaxed text-foreground sm:text-base">Hello, I’m SOPHIA — GET Energy’s Intelligent Energy Assistant. I can help you find the right energy solution, request a quotation, get customer support, explore training programmes or connect you with our team.</p>
+                        <p className="text-sm leading-relaxed text-foreground sm:text-base">Hello, I’m Damilola — GET Energy’s Intelligent Energy Assistant. I can help you find the right energy solution, request a quotation, get customer support, explore training programmes or connect you with our team.</p>
                         <p className="mt-3 font-semibold text-primary">What can I help you with today?</p>
                       </div>
                     </div>
@@ -206,7 +206,7 @@ export function SophiaChat({ threadId, token, initialMessages }: { threadId: str
               </Message>
             ))}
             {status === "submitted" && (
-              <Message from="assistant"><MessageContent><Shimmer>SOPHIA is thinking…</Shimmer></MessageContent></Message>
+              <Message from="assistant"><MessageContent><Shimmer>Damilola is thinking…</Shimmer></MessageContent></Message>
             )}
           </div>
         </div>
@@ -221,7 +221,7 @@ export function SophiaChat({ threadId, token, initialMessages }: { threadId: str
             />
             <PromptInputFooter>
               <PromptInputTools>
-                <span className="px-2 text-xs text-muted-foreground">SOPHIA is an AI assistant; our team confirms all quotes. Support: ccgetenergy@gmail.com</span>
+                <span className="px-2 text-xs text-muted-foreground">Damilola is an AI assistant; our team confirms all quotes. Support: ccgetenergy@gmail.com</span>
               </PromptInputTools>
               <PromptInputSubmit status={status} onStop={stop} disabled={!busy && !text.trim()} />
             </PromptInputFooter>

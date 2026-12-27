@@ -15,6 +15,7 @@ import { Overview, RequestsInbox, ServiceAvailability, SiteNoticeEditor } from "
 import { PERMISSIONS, TeamPermissions, type PermissionKey } from "@/components/admin/TeamPermissions";
 import { visibleSections } from "@/lib/adminAccess";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Chats, useChatDesk } from "@/components/admin/Chats";
 import { KnowledgeBaseAdmin, UnansweredAdmin, IntakeAnswersAdmin } from '@/components/admin/SophiaAdmin';
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -34,6 +35,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 const STATUSES = ["submitted", "in_review", "contacted", "in_progress", "closed"] as const;
 const LABEL: Record<string, string> = { submitted: "Submitted", in_review: "In review", contacted: "Contacted", in_progress: "In progress", closed: "Closed" };
+
+/** Mounted with the tab list, so visitors see the team as online and the tab shows chats waiting for a reply. */
+function ChatWaiting() { const n = useChatDesk(); return n ? <> ({n})</> : null; }
+function ChatDesk() { return <Chats />; }
 
 function AdminPage() {
   const access = useQuery({
@@ -67,6 +72,7 @@ function AdminPage() {
   const tabs = [
     s.has("overview") && { v: "overview", l: "Overview", c: <><Overview /></> },
     s.has("requests") && { v: "requests", l: "Requests", c: <RequestsInbox /> },
+    s.has("requests") && { v: "chats", l: "Chats", c: <ChatDesk /> },
     (a.admin || a.edit_content) && { v: 'knowledge', l: 'Knowledge base', c: <KnowledgeBaseAdmin /> },
     (a.admin || a.edit_content) && { v: 'unanswered', l: 'Unanswered', c: <UnansweredAdmin /> },
     (a.admin || a.view_requests) && { v: 'intake-answers', l: 'Intake answers', c: <IntakeAnswersAdmin /> },
@@ -84,7 +90,7 @@ function AdminPage() {
       <p className="mt-2 text-sm text-muted-foreground">{a.admin ? "Full administrator access." : "You see only the areas your permissions allow."} Every change is recorded in the audit log.</p>
       <Tabs defaultValue={tabs[0]?.v ?? "overview"} className="mt-6">
         <TabsList className="h-auto flex-wrap justify-start">
-          {tabs.map((t) => <TabsTrigger key={t.v} className={tab} value={t.v}>{t.l}</TabsTrigger>)}
+          {tabs.map((t) => <TabsTrigger key={t.v} className={tab} value={t.v}>{t.l}{t.v === "chats" ? <ChatWaiting /> : null}</TabsTrigger>)}
         </TabsList>
         {tabs.map((t) => <TabsContent key={t.v} value={t.v} className="mt-6 space-y-12">{t.c}</TabsContent>)}
       </Tabs>

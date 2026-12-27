@@ -338,6 +338,107 @@ export type Database = {
         }
         Relationships: []
       }
+      chat_messages: {
+        Row: {
+          body: string
+          client_id: string
+          created_at: string
+          id: number
+          room_id: string
+          sender: string
+          staff_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          client_id: string
+          created_at?: string
+          id?: never
+          room_id: string
+          sender?: string
+          staff_id?: string | null
+        }
+        Update: {
+          body?: string
+          client_id?: string
+          created_at?: string
+          id?: never
+          room_id?: string
+          sender?: string
+          staff_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "chat_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_presence: {
+        Row: {
+          seen_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          seen_at?: string
+          user_id: string
+        }
+        Update: {
+          seen_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      chat_rooms: {
+        Row: {
+          contact: string
+          created_at: string
+          id: string
+          last_from: string
+          last_text: string
+          message_count: number
+          name: string
+          page: string | null
+          secret_hash: string
+          status: string
+          topic: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          contact: string
+          created_at?: string
+          id?: string
+          last_from?: string
+          last_text?: string
+          message_count?: number
+          name: string
+          page?: string | null
+          secret_hash: string
+          status?: string
+          topic: string
+          updated_at?: string
+        }
+        Update: {
+          contact?: string
+          created_at?: string
+          id?: string
+          last_from?: string
+          last_text?: string
+          message_count?: number
+          name?: string
+          page?: string | null
+          secret_hash?: string
+          status?: string
+          topic?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       electricity_agents: {
         Row: {
           business_address: string | null
@@ -1890,6 +1991,33 @@ export type Database = {
       archive_service_request: {
         Args: { p_id: string; p_reason?: string }
         Returns: undefined
+      }
+      chat_online: { Args: Record<PropertyKey, never>; Returns: boolean }
+      chat_read: {
+        Args: { p_after?: number; p_room: string; p_secret: string }
+        Returns: Json
+      }
+      chat_seen: { Args: Record<PropertyKey, never>; Returns: undefined }
+      chat_send: {
+        Args: {
+          p_client_id: string
+          p_message: string
+          p_room: string
+          p_secret: string
+        }
+        Returns: undefined
+      }
+      chat_start: {
+        Args: {
+          p_client_id: string
+          p_contact: string
+          p_message: string
+          p_name: string
+          p_page?: string
+          p_secret: string
+          p_topic: string
+        }
+        Returns: string
       }
       check_lead_alert_token: { Args: { p_token: string }; Returns: boolean }
       claim_first_admin: { Args: { p_code: string }; Returns: string }

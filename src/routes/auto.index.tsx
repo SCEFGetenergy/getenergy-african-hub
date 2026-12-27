@@ -10,7 +10,7 @@ import { useHashScroll } from "@/lib/use-hash-scroll";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/auto/")({
-  head: () => ({ meta: [{ title: "GET AUTO: BAIC, ARCFOX and SHACMAN in Nigeria | GetEnergy" }, { name: "description", content: "Compare BAIC and ARCFOX cars and SHACMAN gas trucks from GET AUTO. See prices, book a test drive and get a written quote." }], links: [{ rel: "canonical", href: "https://getenergy.ng/auto" }] }),
+  head: () => ({ meta: [{ title: "GET AUTO: BAIC, ARCFOX and SHACMAN in Nigeria | GET Energy" }, { name: "description", content: "Compare BAIC and ARCFOX cars and SHACMAN gas trucks from GET AUTO. See prices, book a test drive and get a written quote." }], links: [{ rel: "canonical", href: "https://getenergy.ng/auto" }] }),
   component: AutoHome,
 });
 const RANGE = ["All models", "Electric", "Hybrid", "Petrol or diesel"] as const;

@@ -4,11 +4,11 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "FAQ | GetEnergy" },
-      { name: "description", content: "Answers about GetEnergy services, requests, payments and what happens after you contact us." },
-      { property: "og:title", content: "FAQ | GetEnergy" },
+      { title: "FAQ | GET Energy" },
+      { name: "description", content: "Answers about GET Energy services, requests, payments and what happens after you contact us." },
+      { property: "og:title", content: "FAQ | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/faq" },
-      { property: "og:description", content: "Answers about GetEnergy services, requests, payments and what happens after you contact us." },
+      { property: "og:description", content: "Answers about GET Energy services, requests, payments and what happens after you contact us." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

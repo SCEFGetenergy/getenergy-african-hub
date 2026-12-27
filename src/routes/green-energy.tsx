@@ -4,9 +4,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/green-energy")({
   head: () => ({
     meta: [
-      { title: "Energy Transition | Cleaner Energy Solutions | GetEnergy" },
+      { title: "Energy Transition | Cleaner Energy Solutions | GET Energy" },
       { name: "description", content: "Practical pathways to cleaner energy: a five-stage transition model from reliable supply to renewable and low-carbon energy." },
-      { property: "og:title", content: "Energy Transition | Cleaner Energy Solutions | GetEnergy" },
+      { property: "og:title", content: "Energy Transition | Cleaner Energy Solutions | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/green-energy" },
       { property: "og:description", content: "Practical pathways to cleaner energy: a five-stage transition model from reliable supply to renewable and low-carbon energy." },
       { property: "og:type", content: "website" },

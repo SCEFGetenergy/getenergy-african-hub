@@ -42,7 +42,7 @@ function Verify() {
   return (
     <Section tone="surface">
       <div className="mx-auto max-w-2xl">
-        <SectionHeading eyebrow="Credential verification" title="Verify a GETS credential" body="Enter a credential ID, or scan the QR code on a certificate, to see the holder's name, certification, credential code, issue date, valid-until date, status and professional level." />
+        <SectionHeading page eyebrow="Credential verification" title="Verify a GETS credential" body="Enter a credential ID, or scan the QR code on a certificate, to see the holder's name, certification, credential code, issue date, valid-until date, status and professional level." />
         <form onSubmit={onSubmit} className="mt-8 rounded-2xl border border-border bg-card p-6 card-elevated">
           <Label htmlFor="cred">Credential ID</Label>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">

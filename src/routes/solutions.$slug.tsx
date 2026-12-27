@@ -15,7 +15,7 @@ export const Route = createFileRoute("/solutions/$slug")({
   },
   head: ({ loaderData }) => {
     const page = CLEAN_MOBILITY_PAGES.find((p) => p.slug === loaderData?.slug);
-    if (!page) return { meta: [{ title: "Not found | GETENERGY" }, { name: "robots", content: "noindex" }] };
+    if (!page) return { meta: [{ title: "Not found | GET Energy" }, { name: "robots", content: "noindex" }] };
     return cmHead(page.title, page.description, `/solutions/${page.slug}`);
   },
   component: Page,

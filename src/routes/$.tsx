@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/$")({
   head: () => ({
     meta: [
-      { title: "Page not found | GetEnergy" },
+      { title: "Page not found | GET Energy" },
       { name: "description", content: "This page doesn't exist." },
       { name: "robots", content: "noindex" },
     ],

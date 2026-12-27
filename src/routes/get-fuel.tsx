@@ -4,9 +4,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/get-fuel")({
   head: () => ({
     meta: [
-      { title: "Diesel Supply | GetEnergy" },
-      { name: "description", content: "GetEnergy diesel supply and energy solutions: bulk and multi-location supply planning for construction, retail, healthcare and facilities in Nigeria." },
-      { property: "og:title", content: "Diesel Supply | GetEnergy" },
+      { title: "Diesel Supply | GET Energy" },
+      { name: "description", content: "GET Energy diesel supply and energy solutions: bulk and multi-location supply planning for construction, retail, healthcare and facilities in Nigeria." },
+      { property: "og:title", content: "Diesel Supply | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/get-fuel" },
       { property: "og:description", content: "Reliable diesel supply, coordinated delivery and business continuity for Nigerian organisations." },
       { property: "og:type", content: "website" },

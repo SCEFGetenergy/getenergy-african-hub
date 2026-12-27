@@ -17,7 +17,7 @@ function clientIp(req: Request) {
   return req.headers.get("cf-connecting-ip")?.trim() || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
 }
 
-const systemPrompt = (brief: string) => `You are SOPHIA, GET Energy Trading Services' Intelligent Energy Assistant on the company website.
+const systemPrompt = (brief: string) => `You are Damilola, GET Energy Trading Services' Intelligent Energy Assistant on the company website.
 Follow the full brief below. Key rules that always apply:
 - Professional international English, warm and concise. No slang. Keep replies short; ask at most 2 questions at a time.
 - Be honest about status. Diesel/AGO supply is operating; electricity token vending operates via implementation partners; CNG, EV, solar, BESS, mini-grid, Power-as-a-Service, training programmes and smart metering are in development or planned. Never present plans as achievements. Never quote prices, guarantee availability, savings or delivery times, or claim programmes are scheduled/accredited.
@@ -84,7 +84,7 @@ export const Route = createFileRoute("/api/sophia")({
           .select("message")
           .eq("thread_id", thread.id)
           .order("created_at", { ascending: true });
-        if (histErr) return new Response("SOPHIA couldn't load this conversation.", { status: 500 });
+        if (histErr) return new Response("Damilola couldn't load this conversation.", { status: 500 });
         const history = (stored ?? []).map((r) => r.message as unknown as UIMessage).filter((m) => m.id !== userMessage.id);
         if (history.filter((m) => m.role === "user").length >= MAX_TURNS) {
           return new Response("This conversation has reached its turn limit. Please start a new chat.", { status: 409 });
@@ -196,7 +196,7 @@ export const Route = createFileRoute("/api/sophia")({
                 });
                 const saved = data as { reference?: string; saved?: number } | null;
                 if (error || !saved?.reference) {
-                  console.error("SOPHIA enquiry save failed", error);
+                  console.error("Damilola enquiry save failed", error);
                   return { ok: false, error: "The request could not be saved. Please use WhatsApp or email." };
                 }
                 submitted = true;
@@ -223,13 +223,13 @@ export const Route = createFileRoute("/api/sophia")({
             const { error } = await supabaseAdmin
               .from("sophia_messages")
               .upsert(rows as never, { onConflict: "thread_id,message_id" });
-            if (error) console.error("SOPHIA message save failed", error);
+            if (error) console.error("Damilola message save failed", error);
             const firstUser = finished.find((m) => m.role === "user");
             const text = firstUser?.parts.find((p) => p.type === "text") as { text?: string } | undefined;
             const update: { updated_at: string; title?: string } = { updated_at: new Date().toISOString() };
             if (thread.title === "New conversation" && text?.text) update.title = text.text.slice(0, 60);
             const { error: tErr } = await supabaseAdmin.from("sophia_threads").update(update).eq("id", threadId);
-            if (tErr) console.error("SOPHIA thread update failed", tErr);
+            if (tErr) console.error("Damilola thread update failed", tErr);
           },
         });
         return withRunIdHeader(response, runIdFetch);

@@ -4,9 +4,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/get-electricity")({
   head: () => ({
     meta: [
-      { title: "Get Electricity | Token Vending & Smart Electricity | GetEnergy" },
+      { title: "Get Electricity | Token Vending & Smart Electricity | GET Energy" },
       { name: "description", content: "Request an electricity token and receive a reference. Online payment is launching soon. Explore smart electricity solutions for homes, businesses and communities." },
-      { property: "og:title", content: "Get Electricity | Token Vending & Smart Electricity | GetEnergy" },
+      { property: "og:title", content: "Get Electricity | Token Vending & Smart Electricity | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/get-electricity" },
       { property: "og:description", content: "Request an electricity token and receive a reference. Online payment is launching soon. Explore smart electricity solutions for homes, businesses and communities." },
       { property: "og:type", content: "website" },

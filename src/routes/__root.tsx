@@ -16,8 +16,8 @@ import { LegacySite } from "@/legacy/LegacySite";
 import { SiteNotices } from "@/components/site/SiteNotices";
 import legacyCss from "@/legacy/legacy.css?url";
 import { Toaster } from "@/components/ui/sonner";
-import { SophiaLauncher } from "@/components/sophia/SophiaLauncher";
 import { supabase } from "@/integrations/supabase/client";
+import { ChatLauncher } from "@/components/chat/ChatLauncher";
 
 
 function NotFoundComponent() {
@@ -85,14 +85,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "GetEnergy — Energy for Today. Cleaner Opportunities for Tomorrow." },
+      { title: "GET Energy — Energy for Today. Cleaner Opportunities for Tomorrow." },
       {
         name: "description",
         content:
-          "GET Energy Trading Services Ltd (GetEnergy) is an integrated energy company in Nigeria and Africa: diesel supply, electricity vending, CNG, EV mobility, solar, storage and smart metering.",
+          "GET Energy Trading Services Ltd (GET Energy) is an integrated energy company in Nigeria and Africa: diesel supply, electricity vending, CNG, EV mobility, solar, storage and smart metering.",
       },
       { name: "author", content: "GET Energy Trading Services Ltd" },
-      { property: "og:title", content: "GetEnergy — Integrated Energy for Africa" },
+      { property: "og:title", content: "GET Energy — Integrated Energy for Africa" },
       {
         property: "og:description",
         content: "Reliable energy today, cleaner opportunities for tomorrow. Diesel, electricity, CNG, EV, solar and storage.",
@@ -153,7 +153,7 @@ function RootComponent() {
       <LegacySite>
         <Outlet />
       </LegacySite>
-      <SophiaLauncher />
+      <ChatLauncher />
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );

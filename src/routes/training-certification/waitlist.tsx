@@ -50,7 +50,7 @@ function Waitlist() {
   return (
     <Section tone="surface">
       <div className="mx-auto max-w-3xl">
-        <SectionHeading
+        <SectionHeading page
           eyebrow="GET Energy Academy"
           title={p ? `Join the waiting list: ${p.title}` : "Join a waiting list"}
           body="No cohort dates are confirmed yet. We'll contact you when the start date, venue, final fee, trainer and certification details are confirmed. You'll receive a request reference immediately."

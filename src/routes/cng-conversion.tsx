@@ -4,9 +4,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/cng-conversion")({
   head: () => ({
     meta: [
-      { title: "CNG Conversion | Vehicle Conversion & Assessments | GetEnergy" },
+      { title: "CNG Conversion | Vehicle Conversion & Assessments | GET Energy" },
       { name: "description", content: "Convert cars, buses, trucks and tricycles to CNG with inspection, testing and aftercare. Proposed centres in Lagos, Ibadan and Ilorin are not yet open — register interest for an assessment." },
-      { property: "og:title", content: "CNG Conversion | Vehicle Conversion & Assessments | GetEnergy" },
+      { property: "og:title", content: "CNG Conversion | Vehicle Conversion & Assessments | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/cng-conversion" },
       { property: "og:description", content: "Bi-fuel CNG conversion for vehicles and fleets. Proposed conversion centres are not yet open; request an assessment and receive a reference." },
       { property: "og:type", content: "website" },

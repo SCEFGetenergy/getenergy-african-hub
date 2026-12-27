@@ -4,11 +4,11 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
-      { title: "Industries We Serve | GetEnergy" },
-      { name: "description", content: "Explore twelve sectors GetEnergy serves, from construction and healthcare to manufacturing, fleets and public services, with historical work clearly identified." },
-      { property: "og:title", content: "Industries We Serve | GetEnergy" },
+      { title: "Industries We Serve | GET Energy" },
+      { name: "description", content: "Explore twelve sectors GET Energy serves, from construction and healthcare to manufacturing, fleets and public services, with historical work clearly identified." },
+      { property: "og:title", content: "Industries We Serve | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/industries" },
-      { property: "og:description", content: "Explore twelve sectors GetEnergy serves, from construction and healthcare to manufacturing, fleets and public services, with historical work clearly identified." },
+      { property: "og:description", content: "Explore twelve sectors GET Energy serves, from construction and healthcare to manufacturing, fleets and public services, with historical work clearly identified." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

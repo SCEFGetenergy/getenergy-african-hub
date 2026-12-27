@@ -47,7 +47,7 @@ function Support() {
         <div className="mt-4 flex flex-wrap gap-3">
           <Button className="min-h-11" onClick={send} disabled={busy}>{busy ? "Sending…" : "Send to Academy team"}</Button>
           <Button asChild variant="outline" className="min-h-11"><a href={whatsappFor()} target="_blank" rel="noopener noreferrer">WhatsApp (optional)</a></Button>
-          <Button asChild variant="ghost" className="min-h-11"><Link to="/sophia">Ask SOPHIA</Link></Button>
+          <Button asChild variant="ghost" className="min-h-11"><Link to="/damilola">Ask Damilola</Link></Button>
         </div>
       </Panel>
     </PortalShell>

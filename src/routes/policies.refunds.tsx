@@ -4,11 +4,11 @@ import { PageHero, Section } from "@/components/site/ui-bits";
 export const Route = createFileRoute("/policies/refunds")({
   head: () => ({
     meta: [
-      { title: "Refund Policy — Electricity Tokens | GetEnergy" },
-      { name: "description", content: "How GetEnergy refunds electricity token purchases that fail, are reversed or cannot be completed." },
-      { property: "og:title", content: "Refund Policy — Electricity Tokens | GetEnergy" },
+      { title: "Refund Policy — Electricity Tokens | GET Energy" },
+      { name: "description", content: "How GET Energy refunds electricity token purchases that fail, are reversed or cannot be completed." },
+      { property: "og:title", content: "Refund Policy — Electricity Tokens | GET Energy" },
       { property: "og:url", content: "https://getenergy.ng/policies/refunds" },
-      { property: "og:description", content: "How GetEnergy refunds electricity token purchases that fail, are reversed or cannot be completed." },
+      { property: "og:description", content: "How GET Energy refunds electricity token purchases that fail, are reversed or cannot be completed." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],

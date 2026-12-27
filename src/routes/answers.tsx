@@ -10,7 +10,7 @@ import { getPublishedKnowledge } from '@/lib/sophia/knowledge.functions';
 import type { KnowledgeEntry, KnowledgeTopic } from '@/lib/sophia/types';
 import { createIndex } from '@/lib/sophia/search';
 
-const TITLE = "EV Charging, EV & Hybrid Cars and Academy Answers | GetEnergy";
+const TITLE = "EV Charging, EV & Hybrid Cars and Academy Answers | GET Energy";
 const DESCRIPTION =
   "Search answers about EV charging stations, home chargers, electric and hybrid cars, and GET Energy Academy green-skills training in Nigeria.";
 const knowledgeOptions = queryOptions({ queryKey: ['published-knowledge'], queryFn: () => getPublishedKnowledge(), staleTime: 0 });
@@ -102,7 +102,7 @@ function AnswersPage() {
       <PageHero
         eyebrow="Answers"
         title="Questions about EV charging, electric cars and training?"
-        body="Search common questions about EV charging stations, home chargers, electric and hybrid cars, and GET Energy Academy. Can't find it? Ask SOPHIA."
+        body="Search common questions about EV charging stations, home chargers, electric and hybrid cars, and GET Energy Academy. Can't find it? Ask Damilola."
       >
         <form
           role="search"
@@ -177,7 +177,7 @@ function AnswersPage() {
           ) : (
             <div className="rounded-xl border border-border bg-surface p-6">
               <p className="font-semibold">No answer found for “{query.trim()}”.</p>
-              <p className="mt-1 text-sm text-muted-foreground">Try different words, or ask SOPHIA and she will help or pass you to our team.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Try different words, or ask Damilola for help.</p>
             </div>
           )}
         </div>
@@ -185,11 +185,11 @@ function AnswersPage() {
         <div className="mt-10 flex flex-col items-start gap-3 rounded-xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-semibold">Still have a question?</p>
-            <p className="text-sm text-muted-foreground">SOPHIA can answer follow-ups and send your request to our team. Support: ccgetenergy@gmail.com</p>
+            <p className="text-sm text-muted-foreground">Damilola can answer follow-ups and send your request to our team. Support: ccgetenergy@gmail.com</p>
           </div>
           <Button asChild className="min-h-11">
-            <Link to="/sophia">
-              <MessageCircle className="size-4" /> Ask SOPHIA
+            <Link to="/damilola">
+              <MessageCircle className="size-4" /> Ask Damilola
             </Link>
           </Button>
         </div>

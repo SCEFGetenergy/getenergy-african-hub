@@ -22,7 +22,7 @@ function compose(table: string, row: Lead) {
       ];
   const leadEmail = String((isElec ? row["email"] : row["contact_email"]) ?? "").trim();
   const replyTo = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(leadEmail) ? leadEmail : undefined;
-  return { subject: `New GetEnergy request ${ref}`, text: lines.join("\n"), replyTo };
+  return { subject: `New GET Energy request ${ref}`, text: lines.join("\n"), replyTo };
 }
 
 export const Route = createFileRoute("/api/public/lead-alert")({
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/api/public/lead-alert")({
         if (ok !== true) return new Response("Forbidden", { status: 403 });
         const body = (await request.json().catch(() => null)) as { table?: string; id?: string } | null;
         const table = body?.table;
-        if ((table !== "service_requests" && table !== "electricity_token_requests" && table !== 'unanswered_questions') || !body?.id) {
+        if ((table !== "service_requests" && table !== "electricity_token_requests" && table !== 'unanswered_questions' && table !== "chat_rooms") || !body?.id) {
           return new Response("Bad request", { status: 400 });
         }
         const { data: row } = await supabaseAdmin.from(table).select("*").eq("id", body.id).maybeSingle();
@@ -51,13 +51,13 @@ export const Route = createFileRoute("/api/public/lead-alert")({
             let sent = false;
             try {
               const result = await notifyOwner(
-                { subject: `SOPHIA couldn't answer: ${question.question.slice(0, 60)}`, text: `${question.question}\n\nPage: ${question.page}\nVisitor email: ${question.visitor_email || 'Not supplied'}\nReview in the admin Unanswered tab.` },
+                { subject: `Damilola couldn't answer: ${question.question.slice(0, 60)}`, text: `${question.question}\n\nPage: ${question.page}\nVisitor email: ${question.visitor_email || 'Not supplied'}\nReview in the admin Unanswered tab.` },
                 { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `sophia-unknown-${question.id}` },
               );
               if (result.sent) sent = true;
-              else console.error("SOPHIA owner alert not sent", result.reason);
+              else console.error("Damilola owner alert not sent", result.reason);
             } catch (error) {
-              console.error("SOPHIA owner alert failure", error instanceof Error ? error.name : "Unknown error");
+              console.error("Damilola owner alert failure", error instanceof Error ? error.name : "Unknown error");
             }
             await supabaseAdmin.from('unanswered_questions').update({ alert_status: sent ? 'sent' : 'failed', alert_provider_status: null }).eq('id', question.id);
             return Response.json({ status: sent ? 'sent' : 'failed' }, { status: sent ? 200 : 502 });
@@ -73,10 +73,26 @@ export const Route = createFileRoute("/api/public/lead-alert")({
             if(!answer) return Response.json({status:'skipped'});
           }
           const {sendQuestionNotification} = await import('@/lib/email/sophiaNotifications.server');
-          const response = await sendQuestionNotification(question,answer,{key,ownerFrom:process.env['LEAD_ALERT_FROM'] || 'GetEnergy Website <onboarding@resend.dev>',visitorFrom:process.env['VISITOR_REPLY_FROM']?.trim() || ''});
+          const response = await sendQuestionNotification(question,answer,{key,ownerFrom:process.env['LEAD_ALERT_FROM'] || 'GET Energy Website <onboarding@resend.dev>',visitorFrom:process.env['VISITOR_REPLY_FROM']?.trim() || ''});
           const outcome = await response.clone().json() as {status:string;provider_status?:number};
           await supabaseAdmin.from('unanswered_questions').update(answered ? {reply_status:outcome.status,reply_provider_status:outcome.provider_status??null} : {alert_status:outcome.status,alert_provider_status:outcome.provider_status??null}).eq('id',question.id);
           return response;
+        }
+        if (table === "chat_rooms") {
+          // A visitor started a live chat: tell the owner so somebody can open the team area and reply.
+          const chat = row as { id: string; name: string; contact: string; topic: string; page: string | null; last_text: string };
+          const { notifyOwner } = await import("@lovable.dev/email-js");
+          let sent = false;
+          try {
+            const result = await notifyOwner(
+              { subject: `New live chat from ${chat.name.slice(0, 60)}`, text: [`Name: ${chat.name}`, `Contact: ${chat.contact}`, `Topic: ${chat.topic}`, `Page: ${chat.page || "-"}`, "", chat.last_text, "", "Reply in the team area under Chats."].join("\n") },
+              { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `chat-started-${chat.id}` },
+            );
+            if (result.sent) sent = true; else console.error("Chat alert not sent", result.reason);
+          } catch (error) {
+            console.error("Chat alert failure", error instanceof Error ? error.name : "Unknown error");
+          }
+          return Response.json({ status: sent ? "sent" : "failed" }, { status: sent ? 200 : 502 });
         }
         if (table === "service_requests" && (row as Lead)["is_test"]) return Response.json({ skipped: "test" });
         const email = compose(table, row as Lead);

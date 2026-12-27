@@ -92,7 +92,7 @@ const SLIDES: Slide[] = [
     content: (
       <>
         <div className="ev24-cover-text">
-          <div className="ev24-brand"><img src={LOGO} alt="GetEnergy.ng" /></div>
+          <div className="ev24-brand"><img src={LOGO} alt="GETENERGY.ng" /></div>
           <div className="ev24-eyebrow">Partnership proposal for EV24.africa · For discussion · November 2026</div>
           <h1>Buy the EV. <em>Charge it in Lagos.</em></h1>
           <p className="ev24-tagline">GET Energy × EEA54.Africa × EV24.africa</p>
@@ -338,7 +338,7 @@ const SLIDES: Slide[] = [
     content: (
       <>
         <div className="ev24-cover-text">
-          <div className="ev24-brand"><img src={LOGO} alt="GetEnergy.ng" /></div>
+          <div className="ev24-brand"><img src={LOGO} alt="GETENERGY.ng" /></div>
           <div className="ev24-eyebrow">Next step</div>
           <h1>Every EV24 car, <em>charge-ready</em> in Lagos.</h1>
           <ListItems items={["Agree a call date and the people on each side.", "Exchange charging specs and the draft pilot letter.", "Launch the pilot within 15 days of signing."]} />
@@ -467,7 +467,7 @@ export function Ev24Deck() {
   return (
     <div className="ev24-page">
       <header className="ev24-bar">
-        <div className="ev24-brand"><img src={LOGO} alt="GetEnergy.ng" /></div>
+        <div className="ev24-brand"><img src={LOGO} alt="GETENERGY.ng" /></div>
         <div className="ev24-chapter-name">{CHAPTERS[slide.chapter]}</div>
         <span className="ev24-count">{index + 1} / {EV24_SLIDE_COUNT}</span>
         <button ref={chaptersButtonRef} type="button" className="ev24-button" aria-haspopup="dialog" aria-label="Open chapters" onClick={() => setDrawerOpen(true)}>

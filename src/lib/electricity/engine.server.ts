@@ -38,8 +38,8 @@ export async function getOrderById(id: string) {
 async function notify(order: Order) {
   // Email/SMS providers plug in here. Until configured, receipts are recorded for the team.
   const body = order.meter_type === "prepaid"
-    ? `GetEnergy: token for meter ${maskMeter(order.meter_number)} is ${order.token}. Ref ${order.order_reference}.`
-    : `GetEnergy: payment of N${order.amount_ngn} received for meter ${maskMeter(order.meter_number)}. VTpass ref ${order.vtpass_transaction_id}. Ref ${order.order_reference}.`;
+    ? `GET Energy: token for meter ${maskMeter(order.meter_number)} is ${order.token}. Ref ${order.order_reference}.`
+    : `GET Energy: payment of N${order.amount_ngn} received for meter ${maskMeter(order.meter_number)}. VTpass ref ${order.vtpass_transaction_id}. Ref ${order.order_reference}.`;
   await logEvent(order, "notify", "receipt_queued", { channels: ["email", "phone"], phone: order.phone.replace(/\d(?=\d{3})/g, "*"), length: body.length });
 }
 
