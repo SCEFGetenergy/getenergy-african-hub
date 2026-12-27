@@ -1,13 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const fixture = vi.hoisted(() => ({ email: "ada@example.com" }));
+const fixture = vi.hoisted(() => ({ email: "ada@example.com", token: "good", table: "service_requests", test: false }));
+const notifyOwner = vi.hoisted(() => vi.fn());
+vi.mock("@lovable.dev/email-js", () => ({ notifyOwner }));
 
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     rpc: async (_: string, a: { p_token: string }) => ({ data: a.p_token === "good" }),
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: {
       reference: "GE-TEST-1", request_type: "contact", service_name: "Contact", contact_name: "Ada",
-      contact_email: fixture.email, is_test: false, details: {} } }) }) }) }),
+      contact_email: fixture.email, email: fixture.email, request_reference: fixture.table === "electricity_token_requests" ? "GETELEC-TEST-1" : undefined, is_test: fixture.test, details: {} } }) }) }) }),
   },
 }));
 
@@ -15,37 +17,56 @@ const call = async () => {
   const { Route } = await import("@/routes/api/public/lead-alert");
   const post = (Route.options as any).server.handlers.POST;
   return post({ request: new Request("http://x/api/public/lead-alert", {
-    method: "POST", headers: { "x-alert-token": "good", "content-type": "application/json" },
-    body: JSON.stringify({ table: "service_requests", id: "1" }) }) }) as Promise<Response>;
+    method: "POST", headers: { "x-alert-token": fixture.token, "content-type": "application/json" },
+    body: JSON.stringify({ table: fixture.table, id: "1" }) }) }) as Promise<Response>;
 };
 
 describe("lead alert email", () => {
-  beforeEach(() => { vi.stubEnv("RESEND_API_KEY", ""); vi.stubEnv("VISITOR_REPLY_FROM", ""); fixture.email = "ada@example.com"; });
+  beforeEach(() => { vi.stubEnv("RESEND_API_KEY", ""); vi.stubEnv("VISITOR_REPLY_FROM", ""); fixture.email = "ada@example.com"; fixture.token = "good"; fixture.table = "service_requests"; fixture.test = false; notifyOwner.mockReset(); notifyOwner.mockResolvedValue({ sent: true, id: "email-1" }); });
   afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
-  it("reports email_not_configured without a key", async () => {
+  it("emails the owner without a Resend key", async () => {
     const r = await call();
     expect(r.status).toBe(200);
-    expect((await r.json()).status).toBe("email_not_configured");
+    expect((await r.json()).status).toBe("sent");
+    expect(notifyOwner).toHaveBeenCalledTimes(1);
   });
 
-  it("sends to the staff inbox with reply_to", async () => {
-    process.env["RESEND_API_KEY"] = "re_test";
-    const f = vi.fn(async () => new Response("{}", { status: 200 }));
-    vi.stubGlobal("fetch", f);
-    const r = await call();
-    expect(await r.json()).toEqual({ status: "sent" });
-    const body = JSON.parse((f.mock.calls[0] as any)[1].body);
-    expect(body.to).toEqual(["ccgetenergy@gmail.com"]);
-    expect(body.reply_to).toBe("ada@example.com");
+  it("includes the request reference, follow-up details and visitor reply-to", async () => {
+    await call();
+    expect(notifyOwner).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: "New GetEnergy request GE-TEST-1", text: expect.stringContaining("Name: Ada"), replyTo: "ada@example.com" }),
+      expect.objectContaining({ idempotencyKey: "lead-owner-service_requests-1" }),
+    );
   });
 
-  it("returns 502 failed when Resend rejects", async () => {
-    process.env["RESEND_API_KEY"] = "re_test";
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("bad from", { status: 422 })));
-    const r = await call();
-    expect(r.status).toBe(502);
-    expect((await r.json()).status).toBe("failed");
+  it("reports owner notification failure without deleting the request", async () => {
+    notifyOwner.mockResolvedValue({ sent: false, reason: "rate_limited", message: "Hourly allowance reached" });
+    const response = await call();
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ status: "failed", reason: "rate_limited" });
+  });
+
+  it("uses the same idempotency key when a saved enquiry callback repeats", async () => {
+    await call(); await call();
+    expect(notifyOwner.mock.calls.map(call => call[1].idempotencyKey)).toEqual(["lead-owner-service_requests-1", "lead-owner-service_requests-1"]);
+  });
+
+  it("does not notify for unauthorized callers or test enquiries", async () => {
+    fixture.token = "wrong";
+    expect((await call()).status).toBe(403);
+    fixture.token = "good"; fixture.test = true;
+    expect(await (await call()).json()).toEqual({ skipped: "test" });
+    expect(notifyOwner).not.toHaveBeenCalled();
+  });
+
+  it("notifies for electricity requests with their reference", async () => {
+    fixture.table = "electricity_token_requests";
+    await call();
+    expect(notifyOwner).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: "New GetEnergy request GETELEC-TEST-1" }),
+      expect.objectContaining({ idempotencyKey: "lead-owner-electricity_token_requests-1" }),
+    );
   });
 
   it("skips visitor delivery outside test-mode inbox while preserving the owner alert", async () => {
@@ -54,7 +75,7 @@ describe("lead alert email", () => {
     vi.stubGlobal("fetch", f);
     const log = vi.spyOn(console, "info").mockImplementation(() => {});
     expect(await (await call()).json()).toEqual({ status: "sent" });
-    expect(f).toHaveBeenCalledTimes(1);
+    expect(f).not.toHaveBeenCalled();
     expect(log).toHaveBeenCalledWith("visitor reply skipped: no verified sender");
     log.mockRestore();
   });
@@ -65,8 +86,8 @@ describe("lead alert email", () => {
     const f = vi.fn(async () => new Response("{}", { status: 200 }));
     vi.stubGlobal("fetch", f);
     expect(await (await call()).json()).toEqual({ status: "sent" });
-    expect(f).toHaveBeenCalledTimes(2);
-    const request = (f.mock.calls[1] as any)[1];
+    expect(f).toHaveBeenCalledTimes(1);
+    const request = (f.mock.calls[0] as any)[1];
     const reply = JSON.parse(request.body);
     expect(reply.from).toBe("GET Energy <onboarding@resend.dev>");
     expect(reply.to).toEqual(["ccgetenergy@gmail.com"]);
@@ -83,14 +104,14 @@ describe("lead alert email", () => {
     const f = vi.fn(async () => new Response("{}", { status: 200 }));
     vi.stubGlobal("fetch", f);
     await call();
-    expect(f).toHaveBeenCalledTimes(2);
-    expect(JSON.parse((f.mock.calls[1] as any)[1].body).to).toEqual(["ada@example.com"]);
+    expect(f).toHaveBeenCalledTimes(1);
+    expect(JSON.parse((f.mock.calls[0] as any)[1].body).to).toEqual(["ada@example.com"]);
   });
 
   it.each(["provider", "network"])("visitor %s failure never changes successful owner alert response", async (failure) => {
     fixture.email = "ccgetenergy@gmail.com";
     vi.stubEnv("RESEND_API_KEY", "re_test");
-    const f = vi.fn().mockResolvedValueOnce(new Response("{}", { status: 200 }));
+    const f = vi.fn();
     if (failure === "provider") f.mockResolvedValueOnce(new Response("sender rejected", { status: 403 }));
     else f.mockRejectedValueOnce(new Error("network failure"));
     vi.stubGlobal("fetch", f);
@@ -100,9 +121,10 @@ describe("lead alert email", () => {
   it("visitor reply is attempted even when owner alert fails", async () => {
     fixture.email = "ccgetenergy@gmail.com";
     vi.stubEnv("RESEND_API_KEY", "re_test");
-    const f = vi.fn().mockResolvedValueOnce(new Response("rejected", { status: 422 })).mockResolvedValueOnce(new Response("{}", { status: 200 }));
+    notifyOwner.mockResolvedValue({ sent: false, reason: "request_failed", message: "Unavailable" });
+    const f = vi.fn().mockResolvedValueOnce(new Response("{}", { status: 200 }));
     vi.stubGlobal("fetch", f);
     expect((await call()).status).toBe(502);
-    expect(f).toHaveBeenCalledTimes(2);
+    expect(f).toHaveBeenCalledTimes(1);
   });
 });

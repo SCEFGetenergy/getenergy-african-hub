@@ -2,8 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 
 // Called by the database after each new lead (notify_new_lead trigger).
 // The caller is verified with a private token stored in the database.
-const STAFF_INBOX = "ccgetenergy@gmail.com";
-
 type Lead = Record<string, unknown>;
 
 function compose(table: string, row: Lead) {
@@ -24,7 +22,7 @@ function compose(table: string, row: Lead) {
       ];
   const leadEmail = String((isElec ? row["email"] : row["contact_email"]) ?? "").trim();
   const replyTo = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(leadEmail) ? leadEmail : undefined;
-  return { to: STAFF_INBOX, subject: `New GetEnergy request ${ref}`, text: lines.join("\n"), replyTo };
+  return { subject: `New GetEnergy request ${ref}`, text: lines.join("\n"), replyTo };
 }
 
 export const Route = createFileRoute("/api/public/lead-alert")({
@@ -65,16 +63,25 @@ export const Route = createFileRoute("/api/public/lead-alert")({
         }
         if (table === "service_requests" && (row as Lead)["is_test"]) return Response.json({ skipped: "test" });
         const email = compose(table, row as Lead);
+        const { notifyOwner } = await import("@lovable.dev/email-js");
+        const sendOwner = async () => {
+          const result = await notifyOwner(
+            { subject: email.subject, text: email.text, ...(email.replyTo ? { replyTo: email.replyTo } : {}) },
+            { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `lead-owner-${table}-${body.id}` },
+          );
+          return result.sent
+            ? Response.json({ status: "sent" })
+            : Response.json({ status: "failed", reason: result.reason }, { status: 502 });
+        };
         const key = process.env["RESEND_API_KEY"];
-        if (!key) {
-          console.info("Lead alert pending email setup:", email.subject);
-          return Response.json({ status: "email_not_configured", subject: email.subject });
-        }
+        // Visitor auto-replies retain their existing provider and verified-sender restriction.
+        // Owner notifications need neither a sender domain nor a Resend key.
+        if (!key) return sendOwner();
         const { renderVisitorReply, visitorReplyAllowed, REPLY_INBOX } = await import("@/lib/email/visitorReplies");
         const replySender = process.env["VISITOR_REPLY_FROM"]?.trim();
         let reply = renderVisitorReply(table, row as Lead);
         // Both sends run in this asynchronous database notification, never in the form's submit path.
-        // The owner alert retains its original response semantics even if the visitor send fails.
+        // Visitor delivery never changes the owner notification outcome.
         const sendVisitor = async () => {
           if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(reply.to)) {
             console.info("visitor reply skipped: no visitor email");
@@ -114,29 +121,6 @@ export const Route = createFileRoute("/api/public/lead-alert")({
             console.error("visitor reply network failure", error instanceof Error ? error.name : "Unknown error");
           }
         };
-        const sendOwner = async () => { try {
-          const res = await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-            body: JSON.stringify({
-              from: process.env["LEAD_ALERT_FROM"] || "GetEnergy Website <onboarding@resend.dev>",
-              to: [email.to],
-              subject: email.subject,
-              text: email.text,
-              ...(email.replyTo ? { reply_to: email.replyTo } : {}),
-            }),
-          });
-          if (!res.ok) {
-            const errBody = (await res.text().catch(() => "")).slice(0, 500);
-            console.error(`Lead alert email failed [${res.status}]: ${errBody}`);
-            return Response.json({ status: "failed" }, { status: 502 });
-          }
-          console.info(`Lead alert accepted [${res.status}] ${body.id}`);
-          return Response.json({ status: "sent" });
-        } catch (e) {
-          console.error("Lead alert email error", e);
-          return Response.json({ status: "failed" }, { status: 502 });
-        } };
         const [ownerResponse] = await Promise.all([sendOwner(), sendVisitor()]);
         return ownerResponse;
       },
