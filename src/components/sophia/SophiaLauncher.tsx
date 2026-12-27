@@ -4,7 +4,7 @@ import { SophiaAvatar } from "./SophiaAvatar";
 /** Floating "Ask SOPHIA" button shown on every page except SOPHIA's own pages. */
 export function SophiaLauncher() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  if (pathname.startsWith("/sophia")) return null;
+  if (/^\/(sophia|admin)/.test(pathname)) return null;
   return (
     <Link
       to="/sophia"

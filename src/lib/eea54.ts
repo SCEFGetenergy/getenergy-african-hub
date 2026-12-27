@@ -1,5 +1,5 @@
 // EEA54.Africa marketplace catalogue shown on this site. Source: the owner's EEA54 design export (Dec 2026).
-// Sample listings carry sample: true and never a price; only owner-approved GET Auto prices are present.
+// Sample listings carry sample: true and never a price; only owner-approved GET AUTO prices are present.
 export type EeaPrice = { amount: number; currency: "USD" | "NGN"; unit: string; /** ISO date, or "" when the owner gave none. */ validUntil: string };
 export type EeaProduct = {
   slug: string; name: string; category: string; brand: string; supplier: string; supplierSlug: string; city: string;
@@ -27,7 +27,7 @@ export const EEA_PRODUCTS: EeaProduct[] = [
   "name": "SHACMAN X3000 6×4 2080L CNG Tractor Head",
   "category": "vehicles",
   "brand": "SHACMAN",
-  "supplier": "GET Auto",
+  "supplier": "GET AUTO",
   "supplierSlug": "get-auto",
   "city": "Lagos",
   "summary": "430 HP gas truck head for long haulage. 2,080 litres of CNG. SHACMAN’s example shows about 71% less on fuel than diesel.",
@@ -102,7 +102,7 @@ export const EEA_PRODUCTS: EeaProduct[] = [
   "name": "SHACMAN X3000 6×4 2700L LNG Tractor Head",
   "category": "vehicles",
   "brand": "SHACMAN",
-  "supplier": "GET Auto",
+  "supplier": "GET AUTO",
   "supplierSlug": "get-auto",
   "city": "Lagos",
   "summary": "430 HP gas truck head for long haulage. 2,700 litres of LNG. SHACMAN’s example shows 56% less on fuel than diesel.",
@@ -177,7 +177,7 @@ export const EEA_PRODUCTS: EeaProduct[] = [
   "name": "SHACMAN X3000 6×4 3120L CNG Tractor Head",
   "category": "vehicles",
   "brand": "SHACMAN",
-  "supplier": "GET Auto",
+  "supplier": "GET AUTO",
   "supplierSlug": "get-auto",
   "city": "Lagos",
   "summary": "430 HP gas truck head for long haulage. 3,120 litres of CNG. SHACMAN’s example shows about 71% less on fuel than diesel.",
@@ -244,7 +244,7 @@ export const EEA_PRODUCTS: EeaProduct[] = [
   "name": "SHACMAN X3000 6×4 4160L CNG Tractor Head",
   "category": "vehicles",
   "brand": "SHACMAN",
-  "supplier": "GET Auto",
+  "supplier": "GET AUTO",
   "supplierSlug": "get-auto",
   "city": "Lagos",
   "summary": "430 HP gas truck head for long haulage. 4,160 litres of CNG. SHACMAN’s example shows about 71% less on fuel than diesel.",
@@ -831,7 +831,7 @@ export const EEA_PRODUCTS: EeaProduct[] = [
   "name": "ARCFOX T1 Alpha EV",
   "category": "vehicles",
   "brand": "ARCFOX",
-  "supplier": "GET Auto",
+  "supplier": "GET AUTO",
   "supplierSlug": "get-auto",
   "city": "Lagos",
   "summary": "Your written quote confirms the final price, stock and delivery.",
@@ -850,7 +850,7 @@ export const EEA_PRODUCTS: EeaProduct[] = [
   "name": "BAIC X55 Apex",
   "category": "vehicles",
   "brand": "BAIC",
-  "supplier": "GET Auto",
+  "supplier": "GET AUTO",
   "supplierSlug": "get-auto",
   "city": "Lagos",
   "summary": "Your written quote confirms the final price, stock and delivery.",
@@ -869,7 +869,7 @@ export const EEA_PRODUCTS: EeaProduct[] = [
 export const EEA_STORES: EeaStore[] = [
  {
   "slug": "get-auto",
-  "name": "GET Auto",
+  "name": "GET AUTO",
   "tagline": "Vehicle sales, sourcing and fleet solutions from GET Energy",
   "country": "Nigeria",
   "sample": false

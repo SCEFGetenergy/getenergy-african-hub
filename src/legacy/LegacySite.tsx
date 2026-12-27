@@ -10,6 +10,7 @@ import { ElectricityLive } from "@/components/electricity/ElectricityLive";
 import evChargingVideo from "@/assets/ev-charging.mp4?url";
 import evInteriorVideo from "@/assets/ev-interior.mp4?url";
 import { HomeElectricity } from "@/components/home/HomeElectricity";
+import { HomeAuto } from "@/components/home/HomeAuto";
 import { isReactPage } from './page-routing';
 
 const bodyWithLocalVideos = bodyHtml
@@ -330,6 +331,7 @@ export function LegacySite({ children }: { children: ReactNode }) {
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: footPart }} />
       <ElectricityLive pathname={pathname} />
       <HomeElectricity pathname={pathname} />
+      <HomeAuto pathname={pathname} />
     </>
   );
 }

@@ -52,6 +52,14 @@ import { Route as AcademyLoginRouteImport } from './routes/academy.login'
 import { Route as AcademyRegisterRouteImport } from './routes/academy.register'
 import { Route as AcademyResetPasswordRouteImport } from './routes/academy.reset-password'
 import { Route as ApiSophiaRouteImport } from './routes/api/sophia'
+import { Route as AutoIndexRouteImport } from './routes/auto.index'
+import { Route as AutoIdRouteImport } from './routes/auto.$id'
+import { Route as AutoAboutRouteImport } from './routes/auto.about'
+import { Route as AutoBrandsRouteImport } from './routes/auto.brands'
+import { Route as AutoChargersRouteImport } from './routes/auto.chargers'
+import { Route as AutoPortalRouteImport } from './routes/auto.portal'
+import { Route as AutoTestDriveRouteImport } from './routes/auto.test-drive'
+import { Route as AutoTrucksRouteImport } from './routes/auto.trucks'
 import { Route as CompanyIndexRouteImport } from './routes/company.index'
 import { Route as CompanySplatRouteImport } from './routes/company.$'
 import { Route as Eea54IndexRouteImport } from './routes/eea54.index'
@@ -303,6 +311,46 @@ const AcademyResetPasswordRoute = AcademyResetPasswordRouteImport.update({
 const ApiSophiaRoute = ApiSophiaRouteImport.update({
   id: '/api/sophia',
   path: '/api/sophia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoIndexRoute = AutoIndexRouteImport.update({
+  id: '/auto/',
+  path: '/auto/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoIdRoute = AutoIdRouteImport.update({
+  id: '/auto/$id',
+  path: '/auto/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoAboutRoute = AutoAboutRouteImport.update({
+  id: '/auto/about',
+  path: '/auto/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoBrandsRoute = AutoBrandsRouteImport.update({
+  id: '/auto/brands',
+  path: '/auto/brands',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoChargersRoute = AutoChargersRouteImport.update({
+  id: '/auto/chargers',
+  path: '/auto/chargers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoPortalRoute = AutoPortalRouteImport.update({
+  id: '/auto/portal',
+  path: '/auto/portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoTestDriveRoute = AutoTestDriveRouteImport.update({
+  id: '/auto/test-drive',
+  path: '/auto/test-drive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoTrucksRoute = AutoTrucksRouteImport.update({
+  id: '/auto/trucks',
+  path: '/auto/trucks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompanyIndexRoute = CompanyIndexRouteImport.update({
@@ -558,6 +606,13 @@ export interface FileRoutesByFullPath {
   '/academy/register': typeof AcademyRegisterRoute
   '/academy/reset-password': typeof AcademyResetPasswordRoute
   '/api/sophia': typeof ApiSophiaRoute
+  '/auto/$id': typeof AutoIdRoute
+  '/auto/about': typeof AutoAboutRoute
+  '/auto/brands': typeof AutoBrandsRoute
+  '/auto/chargers': typeof AutoChargersRoute
+  '/auto/portal': typeof AutoPortalRoute
+  '/auto/test-drive': typeof AutoTestDriveRoute
+  '/auto/trucks': typeof AutoTrucksRoute
   '/company/$': typeof CompanySplatRoute
   '/policies/gender-diversity-inclusion': typeof PoliciesGenderDiversityInclusionRoute
   '/policies/privacy': typeof PoliciesPrivacyRoute
@@ -572,6 +627,7 @@ export interface FileRoutesByFullPath {
   '/training-certification/verify': typeof TrainingCertificationVerifyRoute
   '/training-certification/waitlist': typeof TrainingCertificationWaitlistRoute
   '/academy/': typeof AcademyIndexRoute
+  '/auto/': typeof AutoIndexRoute
   '/company/': typeof CompanyIndexRoute
   '/eea54/': typeof Eea54IndexRoute
   '/sophia/': typeof SophiaIndexRoute
@@ -640,6 +696,13 @@ export interface FileRoutesByTo {
   '/academy/register': typeof AcademyRegisterRoute
   '/academy/reset-password': typeof AcademyResetPasswordRoute
   '/api/sophia': typeof ApiSophiaRoute
+  '/auto/$id': typeof AutoIdRoute
+  '/auto/about': typeof AutoAboutRoute
+  '/auto/brands': typeof AutoBrandsRoute
+  '/auto/chargers': typeof AutoChargersRoute
+  '/auto/portal': typeof AutoPortalRoute
+  '/auto/test-drive': typeof AutoTestDriveRoute
+  '/auto/trucks': typeof AutoTrucksRoute
   '/company/$': typeof CompanySplatRoute
   '/policies/gender-diversity-inclusion': typeof PoliciesGenderDiversityInclusionRoute
   '/policies/privacy': typeof PoliciesPrivacyRoute
@@ -654,6 +717,7 @@ export interface FileRoutesByTo {
   '/training-certification/verify': typeof TrainingCertificationVerifyRoute
   '/training-certification/waitlist': typeof TrainingCertificationWaitlistRoute
   '/academy': typeof AcademyIndexRoute
+  '/auto': typeof AutoIndexRoute
   '/company': typeof CompanyIndexRoute
   '/eea54': typeof Eea54IndexRoute
   '/sophia': typeof SophiaIndexRoute
@@ -724,6 +788,13 @@ export interface FileRoutesById {
   '/academy/register': typeof AcademyRegisterRoute
   '/academy/reset-password': typeof AcademyResetPasswordRoute
   '/api/sophia': typeof ApiSophiaRoute
+  '/auto/$id': typeof AutoIdRoute
+  '/auto/about': typeof AutoAboutRoute
+  '/auto/brands': typeof AutoBrandsRoute
+  '/auto/chargers': typeof AutoChargersRoute
+  '/auto/portal': typeof AutoPortalRoute
+  '/auto/test-drive': typeof AutoTestDriveRoute
+  '/auto/trucks': typeof AutoTrucksRoute
   '/company/$': typeof CompanySplatRoute
   '/policies/gender-diversity-inclusion': typeof PoliciesGenderDiversityInclusionRoute
   '/policies/privacy': typeof PoliciesPrivacyRoute
@@ -738,6 +809,7 @@ export interface FileRoutesById {
   '/training-certification/verify': typeof TrainingCertificationVerifyRoute
   '/training-certification/waitlist': typeof TrainingCertificationWaitlistRoute
   '/academy/': typeof AcademyIndexRoute
+  '/auto/': typeof AutoIndexRoute
   '/company/': typeof CompanyIndexRoute
   '/eea54/': typeof Eea54IndexRoute
   '/sophia/': typeof SophiaIndexRoute
@@ -808,6 +880,13 @@ export interface FileRouteTypes {
     | '/academy/register'
     | '/academy/reset-password'
     | '/api/sophia'
+    | '/auto/$id'
+    | '/auto/about'
+    | '/auto/brands'
+    | '/auto/chargers'
+    | '/auto/portal'
+    | '/auto/test-drive'
+    | '/auto/trucks'
     | '/company/$'
     | '/policies/gender-diversity-inclusion'
     | '/policies/privacy'
@@ -822,6 +901,7 @@ export interface FileRouteTypes {
     | '/training-certification/verify'
     | '/training-certification/waitlist'
     | '/academy/'
+    | '/auto/'
     | '/company/'
     | '/eea54/'
     | '/sophia/'
@@ -890,6 +970,13 @@ export interface FileRouteTypes {
     | '/academy/register'
     | '/academy/reset-password'
     | '/api/sophia'
+    | '/auto/$id'
+    | '/auto/about'
+    | '/auto/brands'
+    | '/auto/chargers'
+    | '/auto/portal'
+    | '/auto/test-drive'
+    | '/auto/trucks'
     | '/company/$'
     | '/policies/gender-diversity-inclusion'
     | '/policies/privacy'
@@ -904,6 +991,7 @@ export interface FileRouteTypes {
     | '/training-certification/verify'
     | '/training-certification/waitlist'
     | '/academy'
+    | '/auto'
     | '/company'
     | '/eea54'
     | '/sophia'
@@ -973,6 +1061,13 @@ export interface FileRouteTypes {
     | '/academy/register'
     | '/academy/reset-password'
     | '/api/sophia'
+    | '/auto/$id'
+    | '/auto/about'
+    | '/auto/brands'
+    | '/auto/chargers'
+    | '/auto/portal'
+    | '/auto/test-drive'
+    | '/auto/trucks'
     | '/company/$'
     | '/policies/gender-diversity-inclusion'
     | '/policies/privacy'
@@ -987,6 +1082,7 @@ export interface FileRouteTypes {
     | '/training-certification/verify'
     | '/training-certification/waitlist'
     | '/academy/'
+    | '/auto/'
     | '/company/'
     | '/eea54/'
     | '/sophia/'
@@ -1055,6 +1151,13 @@ export interface RootRouteChildren {
   AcademyRegisterRoute: typeof AcademyRegisterRoute
   AcademyResetPasswordRoute: typeof AcademyResetPasswordRoute
   ApiSophiaRoute: typeof ApiSophiaRoute
+  AutoIdRoute: typeof AutoIdRoute
+  AutoAboutRoute: typeof AutoAboutRoute
+  AutoBrandsRoute: typeof AutoBrandsRoute
+  AutoChargersRoute: typeof AutoChargersRoute
+  AutoPortalRoute: typeof AutoPortalRoute
+  AutoTestDriveRoute: typeof AutoTestDriveRoute
+  AutoTrucksRoute: typeof AutoTrucksRoute
   CompanySplatRoute: typeof CompanySplatRoute
   PoliciesGenderDiversityInclusionRoute: typeof PoliciesGenderDiversityInclusionRoute
   PoliciesPrivacyRoute: typeof PoliciesPrivacyRoute
@@ -1069,6 +1172,7 @@ export interface RootRouteChildren {
   TrainingCertificationVerifyRoute: typeof TrainingCertificationVerifyRoute
   TrainingCertificationWaitlistRoute: typeof TrainingCertificationWaitlistRoute
   AcademyIndexRoute: typeof AcademyIndexRoute
+  AutoIndexRoute: typeof AutoIndexRoute
   CompanyIndexRoute: typeof CompanyIndexRoute
   Eea54IndexRoute: typeof Eea54IndexRoute
   SophiaIndexRoute: typeof SophiaIndexRoute
@@ -1387,6 +1491,62 @@ declare module '@tanstack/react-router' {
       path: '/api/sophia'
       fullPath: '/api/sophia'
       preLoaderRoute: typeof ApiSophiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto/': {
+      id: '/auto/'
+      path: '/auto'
+      fullPath: '/auto/'
+      preLoaderRoute: typeof AutoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto/$id': {
+      id: '/auto/$id'
+      path: '/auto/$id'
+      fullPath: '/auto/$id'
+      preLoaderRoute: typeof AutoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto/about': {
+      id: '/auto/about'
+      path: '/auto/about'
+      fullPath: '/auto/about'
+      preLoaderRoute: typeof AutoAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto/brands': {
+      id: '/auto/brands'
+      path: '/auto/brands'
+      fullPath: '/auto/brands'
+      preLoaderRoute: typeof AutoBrandsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto/chargers': {
+      id: '/auto/chargers'
+      path: '/auto/chargers'
+      fullPath: '/auto/chargers'
+      preLoaderRoute: typeof AutoChargersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto/portal': {
+      id: '/auto/portal'
+      path: '/auto/portal'
+      fullPath: '/auto/portal'
+      preLoaderRoute: typeof AutoPortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto/test-drive': {
+      id: '/auto/test-drive'
+      path: '/auto/test-drive'
+      fullPath: '/auto/test-drive'
+      preLoaderRoute: typeof AutoTestDriveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto/trucks': {
+      id: '/auto/trucks'
+      path: '/auto/trucks'
+      fullPath: '/auto/trucks'
+      preLoaderRoute: typeof AutoTrucksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/company/': {
@@ -1734,6 +1894,13 @@ const rootRouteChildren: RootRouteChildren = {
   AcademyRegisterRoute: AcademyRegisterRoute,
   AcademyResetPasswordRoute: AcademyResetPasswordRoute,
   ApiSophiaRoute: ApiSophiaRoute,
+  AutoIdRoute: AutoIdRoute,
+  AutoAboutRoute: AutoAboutRoute,
+  AutoBrandsRoute: AutoBrandsRoute,
+  AutoChargersRoute: AutoChargersRoute,
+  AutoPortalRoute: AutoPortalRoute,
+  AutoTestDriveRoute: AutoTestDriveRoute,
+  AutoTrucksRoute: AutoTrucksRoute,
   CompanySplatRoute: CompanySplatRoute,
   PoliciesGenderDiversityInclusionRoute: PoliciesGenderDiversityInclusionRoute,
   PoliciesPrivacyRoute: PoliciesPrivacyRoute,
@@ -1748,6 +1915,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrainingCertificationVerifyRoute: TrainingCertificationVerifyRoute,
   TrainingCertificationWaitlistRoute: TrainingCertificationWaitlistRoute,
   AcademyIndexRoute: AcademyIndexRoute,
+  AutoIndexRoute: AutoIndexRoute,
   CompanyIndexRoute: CompanyIndexRoute,
   Eea54IndexRoute: Eea54IndexRoute,
   SophiaIndexRoute: SophiaIndexRoute,

@@ -43,3 +43,6 @@
 - Service portal sections come from pillars.ts in legacy.ts; pillars.ts maps request types for the account filter. Why: one source.
 
 - GETS Trading research navigation/content lives in src/lib/trading.ts; /trading is React-owned inside the legacy shell. Why: a dedicated portal without duplicating business pillars or simulating provider integrations.
+- GET AUTO lives in src/routes/auto.*, src/components/auto, src/lib/auto.ts and src/data/auto; its forms save through SendPanel → saveRequest (submit_service_request) and keep only a convenience copy in the browser. Why: one validated request path with server references.
+- Media from the owner's site package is referenced by CDN URL with pointers in src/assets/media; never commit the binaries. Why: keep the repository small.
+- The six businesses are fuel, power, electricity, auto, academy, eea54 in pillars.ts; GETS Trading is a plain header link and its screens are in src/components/trading with browser-only saved entries read after mount. Why: owner's structure and no hydration mismatch.

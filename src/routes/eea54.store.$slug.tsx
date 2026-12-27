@@ -52,7 +52,7 @@ function StorePage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={eeaQuoteHref(`Products from ${store.name}`)} className={quoteButton}>Ask this store for a price →</a>
           {store.slug === "get-auto" ? (
-            <a href="/ev#vehicle-showroom" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Explore the GET Auto vehicle showroom →</a>
+            <a href="/auto" className="inline-flex min-h-11 items-center font-semibold text-primary underline">See the full GET AUTO range →</a>
           ) : null}
         </div>
       </Section>

@@ -59,7 +59,7 @@ const OWNERSHIP_ROWS = [
   ["Vehicle sourcing and import", "EV24.africa", "Operating", "g"],
   ["Customs, registration, delivery", "EV24.africa", "Operating", "g"],
   ["Home charger survey and installation", "GET Charge Home", "Pilot", "a"],
-  ["Public, destination and fleet charging", "GET Charge network (Vision Lagos 2029)", "Pilot sites in development", "a"],
+  ["Public, destination and fleet charging", "GET Charge network (GET Vision 400)", "Pilot sites in development", "a"],
   ["Backup power: solar, BESS, hybrid", "GET Energy Power as a Service", "Early stage", "a"],
   ["Technician and installer training", "GET Energy Academy", "Dates to be confirmed", "a"],
   ["Discovery, RFQs, suppliers, financing leads", "Independent EEA54.Africa marketplace", "Lagos pilot", "a"],
@@ -118,12 +118,12 @@ const SLIDES: Slide[] = [
           ]} />
           <Card title="GET Energy" items={[
             "Lagos energy company operating since 2023 in diesel supply and community electricity vending.",
-            "Building GET Charge: Vision Lagos 2029 proposes 400 public charging locations.",
+            "Building GET Charge: GET Vision 400 proposes 400 EV charging points across Nigeria by 2029, starting in Lagos.",
             "GET Charge Home wallbox installation, Power as a Service, CNG, and GET Energy Academy training.",
             "A subsidiary of Pancokrato Integrated Services Ltd.",
           ]}>
             <img className="ev24-thumb" src={hubImage.url} alt="GET Energy EV charging hub concept" />
-            <Link to="/ev" hash="vehicle-showroom" className="ev24-button secondary">Explore Vehicle Showroom <ArrowRight aria-hidden /></Link>
+            <Link to="/auto" className="ev24-button secondary">See GET AUTO vehicles <ArrowRight aria-hidden /></Link>
           </Card>
           <Card title="EEA54.Africa" items={[
             "Energy E-Commerce Africa: an independent marketplace for Africa's energy economy.",

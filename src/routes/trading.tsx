@@ -1,22 +1,28 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { TradingPortal } from '@/components/site/TradingPortal';
-import { tradingMarket, tradingView } from '@/lib/trading';
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { TradingPortal, VIEWS, type View } from "@/components/trading/TradingPortal";
+import { MARKETS, type Market } from "@/lib/trading";
 
-const title = 'GETS Trading | Financial Markets Intelligence Centre';
-const description = 'Explore forex, energy stocks, renewable energy, mobility and commodities research with GETS Trading. Education and research, not brokerage or live trading.';
-export const Route = createFileRoute('/trading')({
-  validateSearch: (s: Record<string, unknown>): { view?: string; market?: string } => ({
-    ...(typeof s['view'] === 'string' ? { view: tradingView(s['view']) } : {}),
-    ...(typeof s['market'] === 'string' ? { market: tradingMarket(s['market']) } : {}),
+type Search = { view?: View; market?: Market };
+
+export const Route = createFileRoute("/trading")({
+  validateSearch: (s: Record<string, unknown>): Search => ({
+    ...(typeof s["view"] === "string" && s["view"] in VIEWS ? { view: s["view"] as View } : {}),
+    ...(MARKETS.includes(s["market"] as Market) ? { market: s["market"] as Market } : {}),
   }),
   head: () => ({
     meta: [
-      { title }, { name: 'description', content: description },
-      { property: 'og:title', content: title }, { property: 'og:description', content: description },
-      { property: 'og:type', content: 'website' }, { property: 'og:url', content: 'https://getenergy.ng/trading' },
-      { name: 'twitter:card', content: 'summary' },
+      { title: "GETS Trading | Market Research & Planning Tools | GetEnergy" },
+      { name: "description", content: "Follow forex, energy, clean technology and commodities with a watchlist, price plans, trading journal and risk calculator. For research and learning only." },
+      { property: "og:title", content: "GETS Trading | GetEnergy" },
+      { property: "og:url", content: "https://getenergy.ng/trading" },
     ],
-    links: [{ rel: 'canonical', href: 'https://getenergy.ng/trading' }],
+    links: [{ rel: "canonical", href: "https://getenergy.ng/trading" }],
   }),
-  component: TradingPortal,
+  component: TradingPage,
 });
+
+function TradingPage() {
+  const { view = "markets", market } = Route.useSearch();
+  const navigate = useNavigate();
+  return <TradingPortal view={view} market={market ?? "Watchlist"} onView={(v) => navigate({ to: "/trading", search: v === "markets" ? {} : { view: v }, resetScroll: false })} />;
+}

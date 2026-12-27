@@ -1,5 +1,5 @@
 // The six GET Energy business pillars: one source for names, enquiry paths and page ownership.
-export type PillarKey = "electricity" | "academy" | "auto" | "eea54" | "fuel" | "emobility";
+export type PillarKey = "fuel" | "power" | "electricity" | "auto" | "academy" | "eea54";
 
 export type Pillar = {
   key: PillarKey;
@@ -15,9 +15,24 @@ export type Pillar = {
 
 export const PILLARS: Pillar[] = [
   {
-    key: "electricity", name: "GET Electricity", summary: "Electricity, renewable energy and power solutions",
-    href: "/get-electricity", enquiry: { href: "/get-electricity#elecform", label: "Request an electricity token" },
+    key: "fuel", name: "GET Fuels", summary: "Physical energy supply, procurement and distribution",
+    href: "/get-fuel", enquiry: { href: "/get-fuel#fuel-form", label: "Request a Diesel Quote" },
+    planned: ["LNG and LPG trading", "Energy equipment trading"],
+  },
+  {
+    key: "power", name: "GET Power", summary: "Solar, storage, mini-grids and Power as a Service",
+    href: "/power-as-a-service", enquiry: { href: "/power-as-a-service#paas-form", label: "Request a power proposal" },
     planned: ["Generators and distributed power", "Energy management services"],
+  },
+  {
+    key: "electricity", name: "GET Electricity", summary: "Electricity tokens, smart metering and bill payments",
+    href: "/get-electricity", enquiry: { href: "/get-electricity#elecform", label: "Request an electricity token" },
+    planned: [],
+  },
+  {
+    key: "auto", name: "GET AUTO", summary: "Vehicles, fleets, EV charging and CNG conversion",
+    href: "/auto", enquiry: { href: "/auto#quote", label: "Request a Vehicle Quote" },
+    planned: ["Charging network operations", "GET Vision 400 EV Charging Points Nigeria 2029", "Vehicle financing, leasing and spare parts"],
   },
   {
     key: "academy", name: "GET Academy", summary: "Education, professional development and workforce training",
@@ -25,24 +40,9 @@ export const PILLARS: Pillar[] = [
     planned: ["Scholarships and educational funding", "Workplace productivity and digital skills"],
   },
   {
-    key: "auto", name: "GET Auto", summary: "Vehicle sales, sourcing and fleet solutions",
-    href: "/ev#vehicle-showroom", enquiry: { href: "/ev#ev-form", label: "Request a Vehicle Quote" },
-    planned: ["Conventional vehicles, trucks and buses", "Financing, leasing and hire purchase", "Spare parts and components"],
-  },
-  {
-    key: "eea54", name: "EEA54.AFRICA", summary: "Energy E-Commerce Africa — a separate marketplace GET Energy participates in",
-    href: "/energy-ecommerce", enquiry: { href: "/energy-ecommerce#eea-more", label: "Explore Energy Marketplace & Trading" },
-    planned: ["Supplier onboarding and B2B procurement"],
-  },
-  {
-    key: "fuel", name: "GET Fuel", summary: "Conventional and alternative fuel solutions",
-    href: "/get-fuel", enquiry: { href: "/get-fuel#fuel-form", label: "Request a Diesel Quote" },
-    planned: ["CNG refuelling stations", "CNG conversion centres (proposed, not yet open)"],
-  },
-  {
-    key: "emobility", name: "GET E-Mobility", summary: "Electric mobility infrastructure and services",
-    href: "/ev#ev-charging", enquiry: { href: "/ev#ev-form", label: "Request an EV charging proposal" },
-    planned: ["Charging network operations", "GET Vision Lagos 2029 charging network initiative"],
+    key: "eea54", name: "EEA54.Africa", summary: "Energy E-Commerce Africa, a separate marketplace GET Energy takes part in",
+    href: "/energy-ecommerce", enquiry: { href: "/energy-ecommerce#eea-more", label: "Explore EEA54" },
+    planned: ["Supplier onboarding and business procurement"],
   },
 ];
 
@@ -53,11 +53,11 @@ const PAGE_PILLARS: Record<string, PageEntry> = {
   "get-electricity": { pillars: ["electricity"] },
   "pay-bills": { pillars: ["electricity"], enquiry: { href: "/pay-bills#billform", label: "Request a bill payment" } },
   "energy-saving-equipment": { pillars: ["electricity"], enquiry: { href: "/energy-saving-equipment#equipment-form", label: "Enquire about equipment" } },
-  "power-as-a-service": { pillars: ["electricity"], enquiry: { href: "/power-as-a-service#paas-form", label: "Request a power proposal" } },
+  "power-as-a-service": { pillars: ["power"] },
   "get-fuel": { pillars: ["fuel"] },
   cng: { pillars: ["fuel"], enquiry: { href: "/cng-conversion#cngform", label: "Request a CNG assessment" } },
-  "cng-conversion": { pillars: ["fuel"], enquiry: { href: "/cng-conversion#cngform", label: "Request a CNG assessment" } },
-  ev: { pillars: ["auto", "emobility"] },
+  "cng-conversion": { pillars: ["auto"], enquiry: { href: "/cng-conversion#cngform", label: "Request a CNG assessment" } },
+  ev: { pillars: ["auto"] },
   "energy-ecommerce": { pillars: ["eea54"] },
 };
 
@@ -87,12 +87,12 @@ export function localHref(href: string, pathname: string): string {
 
 /** Which pillar a stored request belongs to, by its request type; shared enquiries list both. */
 const REQUEST_PILLARS: Record<string, PillarKey[]> = {
-  electricity: ["electricity"], bills: ["electricity"], equipment: ["electricity"], paas: ["electricity"], community: ["electricity"],
+  electricity: ["electricity"], bills: ["electricity"], equipment: ["electricity"], paas: ["power"], community: ["electricity"],
   training: ["academy"],
-  ev: ["auto", "emobility"], "fleet-transition": ["auto"],
+  ev: ["auto"], "fleet-transition": ["auto"], "auto-quote": ["auto"], "auto-test-drive": ["auto"], "auto-charger": ["auto"],
   eea: ["eea54"],
-  fuel: ["fuel"], cngbook: ["fuel"], "cng-maintenance": ["fuel"], "cng-refuelling": ["fuel"],
-  "host-site": ["emobility"], "ev-hybrid-services": ["emobility"],
+  fuel: ["fuel"], cngbook: ["auto"], "cng-maintenance": ["auto"], "cng-refuelling": ["fuel"],
+  "host-site": ["auto"], "ev-hybrid-services": ["auto"],
 };
 
 export function pillarsForRequestType(type: string): PillarKey[] {
