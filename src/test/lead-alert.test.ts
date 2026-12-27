@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const fixture = vi.hoisted(() => ({ email: "ada@example.com", token: "good", table: "service_requests", test: false }));
+const fixture = vi.hoisted(() => ({ email: "ada@example.com", token: "good", table: "service_requests", test: false, updates: [] as unknown[] }));
 const notifyOwner = vi.hoisted(() => vi.fn());
 vi.mock("@lovable.dev/email-js", () => ({ notifyOwner }));
 
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     rpc: async (_: string, a: { p_token: string }) => ({ data: a.p_token === "good" }),
-    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: {
+    from: () => ({ update: (v: unknown) => { fixture.updates.push(v); return { eq: async () => ({ error: null }) }; }, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: {
       reference: "GE-TEST-1", request_type: "contact", service_name: "Contact", contact_name: "Ada",
-      contact_email: fixture.email, email: fixture.email, request_reference: fixture.table === "electricity_token_requests" ? "GETELEC-TEST-1" : undefined, is_test: fixture.test, details: {} } }) }) }) }),
+      contact_email: fixture.email, email: fixture.email, request_reference: fixture.table === "electricity_token_requests" ? "GETELEC-TEST-1" : undefined, is_test: fixture.test, details: {}, id: "1", question: "Do you sell LPG?", page: "/faq", status: "new", visitor_email: null, answer_entry_id: null } }) }) }) }),
   },
 }));
 
@@ -126,5 +126,18 @@ describe("lead alert email", () => {
     vi.stubGlobal("fetch", f);
     expect((await call()).status).toBe(502);
     expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it("alerts the owner about a question SOPHIA could not answer without a Resend key", async () => {
+    fixture.table = "unanswered_questions"; fixture.updates = [];
+    const f = vi.fn(); vi.stubGlobal("fetch", f);
+    const r = await call();
+    expect(r.status).toBe(200);
+    expect(notifyOwner).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: "SOPHIA couldn't answer: Do you sell LPG?", text: expect.stringContaining("Page: /faq") }),
+      expect.objectContaining({ idempotencyKey: "sophia-unknown-1" }),
+    );
+    expect(f).not.toHaveBeenCalled();
+    expect(fixture.updates).toEqual([{ alert_status: "sent", alert_provider_status: null }]);
   });
 });

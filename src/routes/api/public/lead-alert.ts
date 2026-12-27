@@ -45,6 +45,23 @@ export const Route = createFileRoute("/api/public/lead-alert")({
           const question = row as {id:string;question:string;page:string;status:string;visitor_email:string|null;answer_entry_id:string|null};
           if(question.status==='dismissed') return Response.json({status:'skipped'});
           const answered = question.status === 'answered';
+          if (!answered) {
+            // Owner alerts go through Lovable's owner notification, so they need no sender domain or mail key.
+            const { notifyOwner } = await import("@lovable.dev/email-js");
+            let sent = false;
+            try {
+              const result = await notifyOwner(
+                { subject: `SOPHIA couldn't answer: ${question.question.slice(0, 60)}`, text: `${question.question}\n\nPage: ${question.page}\nVisitor email: ${question.visitor_email || 'Not supplied'}\nReview in the admin Unanswered tab.` },
+                { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `sophia-unknown-${question.id}` },
+              );
+              if (result.sent) sent = true;
+              else console.error("SOPHIA owner alert not sent", result.reason);
+            } catch (error) {
+              console.error("SOPHIA owner alert failure", error instanceof Error ? error.name : "Unknown error");
+            }
+            await supabaseAdmin.from('unanswered_questions').update({ alert_status: sent ? 'sent' : 'failed', alert_provider_status: null }).eq('id', question.id);
+            return Response.json({ status: sent ? 'sent' : 'failed' }, { status: sent ? 200 : 502 });
+          }
           if (!key) {
             await supabaseAdmin.from('unanswered_questions').update(answered ? {reply_status:'email_not_configured'} : {alert_status:'email_not_configured'}).eq('id',question.id);
             return Response.json({status:'email_not_configured'});
