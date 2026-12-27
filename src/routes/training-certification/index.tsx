@@ -10,6 +10,9 @@ import { CertificationCard } from "@/components/academy/CertificationCard";
 import { CERTIFICATIONS } from "@/lib/certifications";
 import { ACADEMY_AREAS, ACADEMY_CENTRE, CERT_DISCLAIMER, PROGRAMMES, formatNaira, getProgramme, statusOf, whatsappFor } from "@/lib/academy";
 import { AcademyIntro, AcademyCentre } from "@/components/academy/AcademyIntro";
+import { SchoolGrid } from "@/components/academy/ShortCourses";
+import { SCHOOLS, SHORT_COURSES } from "@/lib/academy-courses";
+import { INTAKE } from "@/lib/academy-intake";
 import solarImg from "@/assets/academy/solar.jpg";
 import bessImg from "@/assets/academy/bess.jpg";
 import minigridImg from "@/assets/academy/minigrid.jpg";
@@ -48,7 +51,7 @@ const ACADEMY_SHOWCASES = [
   { src: showcaseOilGas.url, alt: "GET Energy Academy promotional banner for Oil, Gas & CNG Academy: technicians with gas safety equipment in front of a pumpjack, petroleum tanks, a CNG cylinder rack and a gas-to-power plant" },
 ];
 
-const TITLE = "GET Academy — B16 Training Centre & Green Skills | GET Energy";
+const TITLE = "GET Academy — B18 Training Centre & Green Skills | GET Energy";
 const DESC =
   "74 training, career-pathway and professional certification products: solar, BESS, mini-grid, EV, CNG, HSE, smart energy, green economy and project finance. Join a waiting list.";
 
@@ -155,6 +158,44 @@ function AcademyPage() {
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
               </div>
             </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* JANUARY INTAKE */}
+      <Section tone="green">
+        <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider">January 2027 intake · applications open</p>
+            <h2 className="mt-2 text-2xl font-bold md:text-3xl">{INTAKE.title}</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed">{INTAKE.tagline} {INTAKE.format}. Starts {INTAKE.starts} at {INTAKE.venue}.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg" className="min-h-12"><Link to="/training-certification/workplace/apply">Apply now</Link></Button>
+            <Button asChild size="lg" variant="outline" className="min-h-12 bg-background text-foreground"><Link to="/training-certification/workplace">Course details and fees</Link></Button>
+          </div>
+        </div>
+      </Section>
+
+      {/* SHORT COURSES */}
+      <Section id="short-courses">
+        <SectionHeading eyebrow={`${SHORT_COURSES.length} short courses`} title={`Short courses in ${SCHOOLS.length} schools`} body="Take a single course online, in live classes, or blended with supervised practical days. Fees are proposed and no payment is taken yet." />
+        <div className="mt-8"><SchoolGrid /></div>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild className="min-h-11"><Link to="/training-certification/courses">Browse all short courses <ArrowRight className="ml-1 size-4" /></Link></Button>
+        </div>
+        <h3 className="pt-12 text-lg font-semibold text-brand-deep">For organisations</h3>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {([
+            ["/training-certification/corporate", "Employers", "Staff training, Train-the-Trainer and sponsored cohorts."],
+            ["/training-certification/schools", "Schools", "Digital literacy, responsible AI, coding and STEM."],
+            ["/training-certification/universities", "Universities & colleges", "Embedded modules, graduate cohorts and joint courses."],
+            ["/training-certification/training-centres", "Training providers", "Become a training, practical or examination centre."],
+          ] as const).map(([to, t, b]) => (
+            <Link key={to} to={to} className="rounded-2xl border border-border bg-surface p-5 hover:border-primary">
+              <span className="text-base font-semibold text-brand-deep">{t}</span>
+              <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">{b}</span>
+            </Link>
           ))}
         </div>
       </Section>
@@ -330,7 +371,7 @@ function AcademyPage() {
           <div className="rounded-2xl bg-brand-deep p-6 text-brand-foreground lg:col-span-2">
             <Users className="size-7 text-brand-green-soft" />
             <h2 className="mt-3 text-2xl font-bold">Your Training. One Dashboard.</h2>
-            <Link to="/training-certification" hash="b16" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand-green-soft underline">Venue: B16 Training Centre — proposed facility</Link>
+            <Link to="/training-certification" hash="b18" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand-green-soft underline">Venue: B18 Training Centre — proposed facility</Link>
             <p className="mt-2 text-sm text-brand-foreground/80">Apply for programmes, upload your CV, manage payments, track your training, access certificates, monitor CPD and maintain your Skills Passport.</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className={greenBtn}><Link to="/academy/login">Student login</Link></Button>

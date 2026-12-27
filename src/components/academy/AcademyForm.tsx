@@ -9,13 +9,14 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PROGRAMMES, getProgramme, whatsappFor } from "@/lib/academy";
 import { CERTIFICATIONS, getCertification } from "@/lib/certifications";
+import { SCHOOLS, SHORT_COURSES, courseKey, getShortCourseByKey } from "@/lib/academy-courses";
 import { HONEYPOT_NAME, RATE_LIMIT_MESSAGE, readReference } from "@/lib/requests";
 import { currentPageReturnTo } from "@/lib/auth";
 
 export type Field = {
   name: string;
   label: string;
-  type?: "text" | "email" | "tel" | "number" | "select" | "textarea" | "programme" | "certification" | "consent";
+  type?: "text" | "email" | "tel" | "number" | "date" | "select" | "textarea" | "programme" | "certification" | "consent";
   options?: string[];
   required?: boolean;
 };
@@ -28,11 +29,22 @@ export function AcademyForm({
   fields,
   submitLabel,
   initial = {},
+  serviceName = "GET Energy Academy Corporate Training",
+  requestType = "academy-corporate",
+  refLabel = "Request reference: ",
+  doneTitle = "Corporate training request received",
+  doneBody = "Our training team will contact you to scope participants, curriculum, dates and certification options.",
 }: {
   kind: "waitlist" | "corporate" | "certification";
   fields: Field[];
   submitLabel: string;
   initial?: Record<string, string>;
+  /** Enquiry forms only: how the request is named for the team, and the confirmation wording. */
+  serviceName?: string | undefined;
+  requestType?: "academy-corporate" | "academy-application" | undefined;
+  refLabel?: string | undefined;
+  doneTitle?: string | undefined;
+  doneBody?: string | undefined;
 }) {
   const qc = useQueryClient();
   const requiresAccount = kind !== "corporate";
@@ -69,7 +81,7 @@ export function AcademyForm({
   }, [requiresAccount]);
 
   const cert = getCertification(v["certification"] ?? "");
-  const programmeTitle = cert ? `${cert.name} (${cert.code})` : getProgramme(v["programme"] ?? "")?.title ?? v["programmes"] ?? "";
+  const programmeTitle = cert ? `${cert.name} (${cert.code})` : getProgramme(v["programme"] ?? "")?.title ?? getShortCourseByKey(v["programme"] ?? "")?.title ?? v["programmes"] ?? "";
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -115,8 +127,8 @@ export function AcademyForm({
     }
 
     const { data, error } = await supabase.rpc("submit_service_request", {
-      p_request_type: "academy-corporate",
-      p_service_name: "GET Energy Academy Corporate Training",
+      p_request_type: requestType,
+      p_service_name: serviceName,
       p_contact_name: name.slice(0, 200),
       p_contact_email: email,
       p_contact_phone: (v["phone"] ?? "").trim(),
@@ -136,10 +148,10 @@ export function AcademyForm({
       <div className="rounded-2xl border border-brand-green/40 bg-card p-6 card-elevated" role="status">
         <CheckCircle2 className="size-8 text-brand-green" />
         <h2 className="mt-3 text-2xl font-bold">
-          {duplicate ? "You're already registered" : kind !== "corporate" ? "You're on the waiting list" : "Corporate training request received"}
+          {duplicate ? "You're already registered" : kind !== "corporate" ? "You're on the waiting list" : doneTitle}
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          {duplicate ? "Existing registration reference: " : "Request reference: "}<strong className="font-mono text-foreground">{ref}</strong>
+          {duplicate ? "Existing registration reference: " : refLabel}<strong className="font-mono text-foreground">{ref}</strong>
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           {kind !== "corporate" ? (
@@ -149,7 +161,7 @@ export function AcademyForm({
               next cohort, final programme fee, training schedule and certification details are confirmed. No payment is taken yet.
             </>
           ) : (
-            "Our training team will contact you to scope participants, curriculum, dates and certification options."
+            doneBody
           )}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -220,11 +232,22 @@ export function AcademyForm({
             <div className="mt-1.5">
               {f.type === "programme" ? (
                 <select id={id} className={selectCls} value={v[f.name] ?? ""} onChange={(e) => set(f.name, e.target.value)}>
-                  <option value="">Select a programme</option>
-                  {PROGRAMMES.map((p) => (
-                    <option key={p.slug} value={p.slug}>
-                      {String(p.n).padStart(2, "0")}. {p.title}
-                    </option>
+                  <option value="">Select a programme or short course</option>
+                  <optgroup label="Programmes and pathways">
+                    {PROGRAMMES.map((p) => (
+                      <option key={p.slug} value={p.slug}>
+                        {String(p.n).padStart(2, "0")}. {p.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                  {SCHOOLS.map((school) => (
+                    <optgroup key={school.key} label={`Short courses: ${school.name}`}>
+                      {SHORT_COURSES.filter((c) => c.school === school.key).map((c) => (
+                        <option key={c.slug} value={courseKey(c)}>
+                          {c.title}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
                 </select>
               ) : f.type === "certification" ? (

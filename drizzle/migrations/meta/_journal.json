@@ -239,6 +239,13 @@
       "when": 1798372090321,
       "tag": "0033_live_chat_start_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798386966029,
+      "tag": "0034_academy_short_course_waitlist",
+      "breakpoints": true
     }
   ]
 }

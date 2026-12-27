@@ -9,7 +9,7 @@ export type Programme = {
 export const ACADEMY_CATEGORIES = ["Technical Energy","Solar & BESS","Mini-Grid & Power","Smart Energy","Energy Efficiency","HSE & Safety","Green Economy","EV & Mobility","CNG","Project Development","Finance","GreenTech Entrepreneurship","Professional Skills","Corporate Training","Career Pathways"] as const;
 
 export const ACADEMY_CENTRE = {
-  name: "B16 Training Centre",
+  name: "B18 Training Centre",
   status: "Proposed facility",
   imageStatus: "Concept visual — proposed facility",
   introduction: "A dual-service facility for GET Academy and EduAid-Africa Academy — training, certification, education and media production.",

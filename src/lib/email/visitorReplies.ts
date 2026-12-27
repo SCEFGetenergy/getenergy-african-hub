@@ -94,7 +94,7 @@ export function renderVisitorReply(table: string, row: Lead, options: { onlineUr
       "Do you have any hands-on electrical, solar, mechanical or automotive experience? If yes, how many years and what kind of work?",
       "What do you want this training to help you do: get a job, grow in your current job, start your own business, or something else?",
       "Are you currently employed? If yes, what is your role, and is your employer likely to sponsor your training?",
-      "Which city are you in, and can you attend practical sessions in person at our B16 Training Centre?",
+      "Which city are you in, and can you attend practical sessions in person at our B18 Training Centre?",
       "Which days and times suit you best: weekdays, weekends, or evenings?",
       "Would you need a scholarship, sponsorship or loan to take part?",
       "Is there anything we should know to support you during training, such as accessibility needs?",
@@ -114,12 +114,12 @@ export function renderVisitorReply(table: string, row: Lead, options: { onlineUr
   } else if (kind === "corporate") {
     const organisation = field(row, ["company_name", "organisation", "organization"], ["Organisation", "Company / organisation"]);
     subject = `Your corporate training request${organisation ? ` — ${organisation}` : ""}${refSubject}`;
-    body = `Thank you for asking GET Academy to train your team.${refSentence}\n\nWhat happens next\n1. Reply with your answers to the scoping questions below.\n2. We'll suggest the right programmes and a draft outline within 5 working days.\n3. We'll agree dates, venue (your site or our B16 Training Centre) and a written quotation before anything is booked.\n\nScoping questions — please reply with your answers:\n${numbered([
+    body = `Thank you for asking GET Academy to train your team.${refSentence}\n\nWhat happens next\n1. Reply with your answers to the scoping questions below.\n2. We'll suggest the right programmes and a draft outline within 5 working days.\n3. We'll agree dates, venue (your site or our B18 Training Centre) and a written quotation before anything is booked.\n\nScoping questions — please reply with your answers:\n${numbered([
       "Which topics do you need (for example solar, electrical safety, energy audit, CNG, EV, HSE, leadership)?",
       "How many staff, and in what roles?",
       "What should they be able to do after the training?",
       "Do they need an assessment, a certificate of completion, or preparation for an external certification?",
-      "Preferred dates, duration and delivery mode (on-site, at B16, online)?",
+      "Preferred dates, duration and delivery mode (on-site, at B18, online)?",
       "Who approves training spend, and is there a budget range?",
     ])}\n\nGET Academy team`;
   } else if (kind === "electricity") {

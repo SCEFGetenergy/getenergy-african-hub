@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Section, SectionHeading } from "@/components/site/ui-bits";
 import { AcademyForm, type Field } from "@/components/academy/AcademyForm";
 import { getProgramme } from "@/lib/academy";
+import { courseKey, getShortCourseByKey } from "@/lib/academy-courses";
 
 const TITLE = "Join a Training Waiting List | GET Energy Academy";
 const DESC = "Register for the next cohort of a GET Energy Academy programme and receive a request reference.";
@@ -46,7 +47,8 @@ const FIELDS: Field[] = [
 
 function Waitlist() {
   const { programme } = Route.useSearch();
-  const p = programme ? getProgramme(programme) : undefined;
+  const short = programme ? getShortCourseByKey(programme) : undefined;
+  const p = short ? { title: short.title, slug: courseKey(short) } : programme ? getProgramme(programme) : undefined;
   return (
     <Section tone="surface">
       <div className="mx-auto max-w-3xl">

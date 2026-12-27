@@ -151,3 +151,14 @@
 - [x] Live chat for visitors, team inbox and owner alert email; verified with a test chat, then removed
 - [ ] Installable Damilola phone app with offline copy — not built; needs the owner's go-ahead because it changes how the site is cached
 - [ ] "Save course" button from the package — not built
+
+## GET Academy package (27 Dec 2026) — owner chose "Everything, with phone app", intake open, centre B18
+- [x] Short courses: 42 courses in 8 schools, course pages, waiting list accepts them
+- [x] Pages for schools, universities and training centres with enquiry forms
+- [x] Rename the training centre B16 → B18 everywhere
+- [x] January 2027 intake page and application form with Application ID (tested, test row removed)
+- [ ] Intake payment instructions: waiting for the Providus account number and the coordinator's phone
+- [ ] Intake learner documents and Academy policies pages; "check my application / report a payment / accept offer"
+- [ ] Intake team tools: confirm payments, offers, letters
+- [ ] Online exams and scholarships: question bank, timed papers, marking, moderation, certificates
+- [ ] Installable GET Academy phone app

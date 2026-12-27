@@ -25,13 +25,13 @@ export function AcademyIntro() {
     <>
       <section aria-labelledby="academy-title" className="bg-background">
         <div className="relative overflow-hidden bg-surface">
-          <img src={renderSlot("hall", trainingImage.url)} alt="GET Academy proposed B16 classroom concept with an instructor, learners and green-skills training equipment" width={1365} height={768} fetchPriority="high" className="mx-auto block max-h-[60svh] w-full object-contain" />
+          <img src={renderSlot("hall", trainingImage.url)} alt="GET Academy proposed B18 classroom concept with an instructor, learners and green-skills training equipment" width={1365} height={768} fetchPriority="high" className="mx-auto block max-h-[60svh] w-full object-contain" />
           <span className="absolute bottom-3 right-3 bg-background/95 px-3 py-2 text-xs font-semibold text-brand-deep sm:bottom-5 sm:right-6">{ACADEMY_CENTRE.imageStatus}</span>
         </div>
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
           <h1 id="academy-title" className="!text-4xl font-black !leading-tight text-brand-deep sm:!text-5xl">GET Academy</h1>
           <p className="mt-3 text-sm font-bold text-brand-green sm:text-base">Green Skills | Technical Certification | Career Development</p>
-          <a href="#b16" className="mt-4 inline-flex min-h-11 flex-wrap items-center gap-2 border-l-4 border-brand-green bg-surface px-3 py-2 text-sm font-semibold text-brand-deep">Venue: B16 Training Centre <span className="text-xs font-normal text-muted-foreground">— Proposed facility</span></a>
+          <a href="#b18" className="mt-4 inline-flex min-h-11 flex-wrap items-center gap-2 border-l-4 border-brand-green bg-surface px-3 py-2 text-sm font-semibold text-brand-deep">Venue: B18 Training Centre <span className="text-xs font-normal text-muted-foreground">— Proposed facility</span></a>
           <p className="mt-4 text-lg font-semibold text-brand-deep">Build practical skills. Earn relevant certification. Advance your career.</p>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">GET Energy Academy is a commercial learning platform for practical energy skills, competency-based development and career growth across Nigeria’s evolving energy economy.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -59,7 +59,7 @@ export function AcademyCentre() {
   const practicalImages = [solarImage, evImage, cngImage];
   return (
     <>
-    <Section id="b16" tone="surface" className="scroll-mt-24">
+    <Section id="b18" tone="surface" className="scroll-mt-24"><span id="b16" aria-hidden="true" />
       <span id="training-centre" className="scroll-mt-24" />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <SectionHeading eyebrow="Our training venue" title={ACADEMY_CENTRE.name} body={ACADEMY_CENTRE.introduction} />
@@ -88,7 +88,7 @@ export function AcademyCentre() {
     <Section>
       <SectionHeading eyebrow="Shared learning & media" title="Multimedia & Production Zone (in-room)" body="The planned zone supports recorded lessons, livestreamed classes and webinars for both academies." />
       <figure className="mt-8">
-        <img src={renderSlot("studio", studioFallback)} alt="Existing Academy training image used while the B16 in-room multimedia studio render is being confirmed" loading="lazy" width={1024} height={768} className="max-h-96 w-full object-cover" />
+        <img src={renderSlot("studio", studioFallback)} alt="Existing Academy training image used while the B18 in-room multimedia studio render is being confirmed" loading="lazy" width={1024} height={768} className="max-h-96 w-full object-cover" />
         <figcaption className="mt-3 text-xs text-muted-foreground">Illustrative image — proposed production zone.</figcaption>
       </figure>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -108,7 +108,7 @@ export function AcademyCentre() {
       </div>
     </Section>
     <Section>
-      <div className="flex flex-wrap items-center justify-between gap-6"><SectionHeading eyebrow="Proposed venue roles" title="Who runs B16" /><img src="/images/getenergylogo.svg" alt="GETENERGY.ng" loading="lazy" width={160} height={60} className="h-14 w-40 object-contain" /></div>
+      <div className="flex flex-wrap items-center justify-between gap-6"><SectionHeading eyebrow="Proposed venue roles" title="Who runs B18" /><img src="/images/getenergylogo.svg" alt="GETENERGY.ng" loading="lazy" width={160} height={60} className="h-14 w-40 object-contain" /></div>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {ACADEMY_CENTRE.operators.map((operator) => <article key={operator.name} className="border-t-4 border-brand-green pt-5"><h3 className="text-lg font-bold text-brand-deep">{operator.name}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{operator.role}</p></article>)}
       </div>

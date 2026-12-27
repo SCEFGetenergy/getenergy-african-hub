@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { ACADEMY_CENTRE, getProgramme } from "./academy";
 
 describe("Academy facility status", () => {
-  it("keeps B16 a proposed facility rather than an operating centre", () => {
-    expect(ACADEMY_CENTRE.name).toBe("B16 Training Centre");
+  it("keeps B18 a proposed facility rather than an operating centre", () => {
+    expect(ACADEMY_CENTRE.name).toBe("B18 Training Centre");
     expect(ACADEMY_CENTRE.status).toBe("Proposed facility");
   });
   it("uses the owner's 6.50 by 6.90 metre room dimensions and area", () => {

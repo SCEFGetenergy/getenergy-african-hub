@@ -7,7 +7,7 @@ export function B16FloorPlan() {
   const depth = depthMetres * 50;
   return (
     <svg viewBox="0 0 460 455" role="img" aria-labelledby="b16-plan-title b16-plan-description" className="mx-auto block w-full max-w-xl text-brand-deep">
-      <title id="b16-plan-title">B16 Training Centre proposed floor plan</title>
+      <title id="b16-plan-title">B18 Training Centre proposed floor plan</title>
       <desc id="b16-plan-description">6.50 metre wide by 6.90 metre deep room. Presentation wall and screen at the front, instructor desk, front-corner green-screen media zone, generic student seating block for up to 24 learners, and rear entrance. Final seating layout is being confirmed.</desc>
       <g fill="none" stroke="currentColor" strokeWidth="1">
         <path d="M70 30H395 M70 24V36 M395 24V36 M42 55V400 M36 55H48 M36 400H48" />
