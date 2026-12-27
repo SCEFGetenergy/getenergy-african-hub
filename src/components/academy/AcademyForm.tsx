@@ -32,6 +32,7 @@ export function AcademyForm({
   serviceName = "GET Energy Academy Corporate Training",
   requestType = "academy-corporate",
   refLabel = "Request reference: ",
+  detailsExtra,
   doneTitle = "Corporate training request received",
   doneBody = "Our training team will contact you to scope participants, curriculum, dates and certification options.",
 }: {
@@ -43,6 +44,8 @@ export function AcademyForm({
   serviceName?: string | undefined;
   requestType?: "academy-corporate" | "academy-application" | undefined;
   refLabel?: string | undefined;
+  /** Extra saved details that mark what kind of request this is for the team and reply emails. */
+  detailsExtra?: Record<string, string> | undefined;
   doneTitle?: string | undefined;
   doneBody?: string | undefined;
 }) {
@@ -134,7 +137,7 @@ export function AcademyForm({
       p_contact_phone: (v["phone"] ?? "").trim(),
       ...(v["organisation"]?.trim() ? { p_company_name: v["organisation"].trim() } : {}),
       ...(v["city"]?.trim() || v["country"]?.trim() ? { p_location: [v["city"], v["country"]].filter(Boolean).join(", ") } : {}),
-      p_details: { lines, ...v },
+      p_details: { lines, ...v, ...detailsExtra },
     });
     setBusy(false);
     if (error) return setErr("We couldn't save your details. Please try again, or message us on WhatsApp.");

@@ -1,4 +1,4 @@
-export type ReplyKind = "academy" | "careers" | "service" | "electricity" | "corporate";
+export type ReplyKind = "academy" | "careers" | "service" | "electricity" | "corporate" | "intake";
 type Lead = Record<string, unknown>;
 export const REPLY_INBOX = "ccgetenergy@gmail.com";
 const FOOTER = "Questions? WhatsApp +234 818 074 2835 or reply to this email. GET Energy never asks for payment by email.";
@@ -49,6 +49,7 @@ export function replyKind(table: string, row: Lead): ReplyKind {
   if (type === 'sophia' && intake === 'academy') return 'academy';
   if (type === 'sophia' && intake === 'corporate_training') return 'corporate';
   if (type === 'sophia' && ['careers','internship','volunteering'].includes(String(intake))) return 'careers';
+  if (type === "academy-application" && detailsOf(row)["intake_application"]) return "intake";
   if (type === "academy-corporate") return "corporate";
   if (["academy-application", "academy-waitlist", "academy-certification", "training"].includes(type)) return "academy";
   if (type === "careers") return "careers";
@@ -86,7 +87,15 @@ export function renderVisitorReply(table: string, row: Lead, options: { onlineUr
   const email = field(row, [table === "electricity_token_requests" ? "email" : "contact_email"]).toLowerCase();
   let subject: string;
   let body: string;
-  if (kind === "academy") {
+  if (kind === "intake") {
+    const course = clean(row["service_name"]);
+    subject = `We've received your application${course ? ` — ${course}` : ""}${refSubject}`;
+    body = `Thank you for applying${course ? ` to the ${course}` : ""}.${reference ? ` Your Application ID is ${reference}. Please keep it and quote it whenever you contact us.` : ""}\n\nWhat happens next\n${numbered([
+      "Nothing has been paid yet. The Academy team will send you the payment instructions for the application fee.",
+      "Pay only into a GET Energy Trading Services account. Our staff will never ask you to pay into a personal account.",
+      "After your application fee is confirmed, we email your next step: an admission offer, or a scholarship exam invitation if you applied for a scholarship.",
+    ])}\n\nGET Academy team`;
+  } else if (kind === "academy") {
     const course = field(row, ["course_title", "course_name"], ["Programme", "Selected programme", "Certification", "Course", "Programme of interest"]) || clean(row["service_name"]);
     subject = `You're on the GET Academy waiting list${course ? ` — ${course}` : ""}${refSubject}`;
     body = `Thank you for registering${course ? ` for ${course}` : ""}. Your place on the waiting list is confirmed.${refSentence}\n\nWhat happens next\n1. Reply to this email with your answers to the questions below. It takes about 5 minutes.\n2. Our team reviews your answers and may invite you to a short 10–15 minute call to confirm the right course level for you.\n3. When the next cohort's dates, venue and final fee are confirmed, we'll email you first, before places open to the public.\nNo payment is taken at this stage. Final fees are confirmed with each cohort.\n\nPlease reply with your answers:\n${numbered([

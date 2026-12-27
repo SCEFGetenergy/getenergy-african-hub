@@ -18,6 +18,13 @@ describe("approved visitor reply templates", () => {
   it("maps every lead form type without treating support as a registration", () => {
     for (const type of ["training", "academy-application", "academy-waitlist", "academy-certification"]) expect(replyKind("service_requests", { request_type: type })).toBe("academy");
     expect(replyKind("service_requests", { request_type: "academy-corporate" })).toBe("corporate");
+    const intake = { request_type: "academy-application", reference: "GE-TEST-9", service_name: "January 2027 intake: Basic Workplace Productivity Essentials", contact_email: "a@example.com", details: { intake_application: "wpe27" } };
+    expect(replyKind("service_requests", intake)).toBe("intake");
+    const reply = renderVisitorReply("service_requests", intake);
+    expect(reply.subject).toContain("We've received your application");
+    expect(reply.text).toContain("Your Application ID is GE-TEST-9");
+    expect(reply.text).toContain("Nothing has been paid yet");
+    expect(reply.text).not.toMatch(/waiting list|Providus|\d{10}/);
     expect(replyKind("service_requests", { request_type: "careers" })).toBe("careers");
     for (const type of ["bills", "fuel", "community", "cngbook", "ev", "paas", "eea", "invest", "equipment", "contact", "whatsapp", "quote", "sophia", "academy-support", "cng-refuelling", "cng-maintenance", "ev-hybrid-services", "fleet-transition", "host-site"]) expect(replyKind("service_requests", { request_type: type })).toBe("service");
     expect(replyKind("electricity_token_requests", {})).toBe("electricity");

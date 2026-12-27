@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Section, SectionHeading } from "@/components/site/ui-bits";
 import { AcademyForm, type Field } from "@/components/academy/AcademyForm";
 import { audienceHead } from "@/components/academy/AudiencePage";
-import { INTAKE, groupLabel, paymentReady } from "@/lib/academy-intake";
+import { INTAKE, INTAKE_MARK, INTAKE_SERVICE_NAME, groupLabel, paymentReady } from "@/lib/academy-intake";
 import { feeLabel } from "@/lib/academy-courses";
 
 const TITLE = "Apply: Basic Workplace Productivity Essentials, January 2027 | GET Academy";
@@ -52,7 +52,7 @@ function Page() {
         <SectionHeading page eyebrow={`January 2027 intake · application form · ${feeLabel(INTAKE.fees.application)}`} title={`Apply: ${INTAKE.title}`} body="Fill in the form below. You receive your Application ID on screen straight away, and the Academy team follows up by email with payment instructions and each later step." />
         <p className="mt-4 text-sm"><Link to="/training-certification/workplace" className="font-medium text-primary underline">Course details, groups and fees</Link> · <Link to="/policies/privacy" className="font-medium text-primary underline">Privacy policy</Link></p>
         <div className="mt-8">
-          <AcademyForm kind="corporate" requestType="academy-application" fields={FIELDS} submitLabel="Submit application" serviceName={`January 2027 intake: ${INTAKE.title}`} refLabel="Application ID: " doneTitle="Application received" doneBody={doneBody} />
+          <AcademyForm kind="corporate" requestType="academy-application" fields={FIELDS} submitLabel="Submit application" serviceName={INTAKE_SERVICE_NAME} detailsExtra={INTAKE_MARK} refLabel="Application ID: " doneTitle="Application received" doneBody={doneBody} />
         </div>
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">Questions: <a className="underline" href={`mailto:${INTAKE.enquiries}`}>{INTAKE.enquiries}</a></p>
       </div>

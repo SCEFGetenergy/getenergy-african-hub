@@ -31,6 +31,9 @@ export const INTAKE = {
   ],
 } as const;
 
+/** Marks a saved request as an application to this intake (not a waiting-list entry). */
+export const INTAKE_MARK = { intake_application: "wpe27" } as const;
+export const INTAKE_SERVICE_NAME = `January 2027 intake: ${INTAKE.title}`;
 export const groupLabel = (g: (typeof INTAKE.groups)[number]) => `${g.key} · ${g.days} · ${g.time}`;
 /** Payment details are shown only when the bank, account name and account number are all known. */
 export const paymentReady = (p: { bank: string; accountName: string; accountNumber: string } = INTAKE.payment) =>
