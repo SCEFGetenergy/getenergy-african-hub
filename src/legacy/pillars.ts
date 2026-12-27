@@ -41,7 +41,7 @@ export const PILLARS: Pillar[] = [
   },
   {
     key: "eea54", name: "EEA54.Africa", summary: "Energy E-Commerce Africa, a separate marketplace GET Energy takes part in",
-    href: "/energy-ecommerce", enquiry: { href: "/energy-ecommerce#eea-more", label: "Explore EEA54" },
+    href: "/energy-ecommerce", enquiry: { href: "/energy-ecommerce#eea-more", label: "Energy Marketplace & Trading" },
     planned: ["Supplier onboarding and business procurement"],
   },
 ];
