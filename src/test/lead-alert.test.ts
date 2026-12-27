@@ -1,15 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const fixture = vi.hoisted(() => ({ email: "ada@example.com", token: "good", table: "service_requests", test: false, updates: [] as unknown[] }));
+const fixture = vi.hoisted(() => ({ email: "ada@example.com", token: "good", table: "service_requests", test: false, updates: [] as unknown[], rows: {} as Record<string, Record<string, unknown>> }));
 const notifyOwner = vi.hoisted(() => vi.fn());
 vi.mock("@lovable.dev/email-js", () => ({ notifyOwner }));
 
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     rpc: async (_: string, a: { p_token: string }) => ({ data: a.p_token === "good" }),
-    from: () => ({ update: (v: unknown) => { fixture.updates.push(v); return { eq: async () => ({ error: null }) }; }, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: {
+    from: (table: string) => ({ update: (v: unknown) => { fixture.updates.push(v); return { eq: async () => ({ error: null }) }; }, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: {
       reference: "GE-TEST-1", request_type: "contact", service_name: "Contact", contact_name: "Ada",
-      contact_email: fixture.email, email: fixture.email, request_reference: fixture.table === "electricity_token_requests" ? "GETELEC-TEST-1" : undefined, is_test: fixture.test, details: {}, id: "1", question: "Do you sell LPG?", page: "/faq", status: "new", visitor_email: null, answer_entry_id: null, name: "Ada", contact: "0803 000 0000", topic: "Diesel or gas", last_text: "Do you deliver to Ikeja?", kind: "application", transfer_reference: "TRF-123", request_id: "1" } }) }) }) }),
+      contact_email: fixture.email, email: fixture.email, request_reference: fixture.table === "electricity_token_requests" ? "GETELEC-TEST-1" : undefined, is_test: fixture.test, details: {}, id: "1", question: "Do you sell LPG?", page: "/faq", status: "new", visitor_email: null, answer_entry_id: null, name: "Ada", contact: "0803 000 0000", topic: "Diesel or gas", last_text: "Do you deliver to Ikeja?", kind: "application", transfer_reference: "TRF-123", request_id: "1",
+      ...(fixture.rows[table] ?? {}),
+    } }) }) }) }),
   },
 }));
 
@@ -22,7 +24,7 @@ const call = async () => {
 };
 
 describe("lead alert email", () => {
-  beforeEach(() => { vi.stubEnv("RESEND_API_KEY", ""); vi.stubEnv("VISITOR_REPLY_FROM", ""); fixture.email = "ada@example.com"; fixture.token = "good"; fixture.table = "service_requests"; fixture.test = false; notifyOwner.mockReset(); notifyOwner.mockResolvedValue({ sent: true, id: "email-1" }); });
+  beforeEach(() => { fixture.rows = {}; vi.stubEnv("RESEND_API_KEY", ""); vi.stubEnv("VISITOR_REPLY_FROM", ""); fixture.email = "ada@example.com"; fixture.token = "good"; fixture.table = "service_requests"; fixture.test = false; notifyOwner.mockReset(); notifyOwner.mockResolvedValue({ sent: true, id: "email-1" }); });
   afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
   it("emails the owner without a Resend key", async () => {
@@ -149,6 +151,63 @@ describe("lead alert email", () => {
       expect.objectContaining({ subject: "Payment reported: GE-TEST-1", text: expect.stringContaining("Transfer reference: TRF-123") }),
       expect.objectContaining({ idempotencyKey: "intake-receipt-1" }),
     );
+  });
+
+
+  it("emails the candidate and owner when an exam result is approved", async () => {
+    fixture.table = "academy_exam_sittings";
+    fixture.rows = {
+      academy_exam_sittings: { id: "1", status: "approved", score: 85, approved_at: "2026-12-27T12:00:00Z", submitted_at: "2026-12-27T11:00:00Z", paper_id: "dl-knowledge", intake_id: "intake-1", entry_id: null, attempt: 1 },
+      academy_exam_papers: { title: "Digital Literacy: knowledge test", kind: "certification", pass_mark: 70, max_attempts: 2 },
+      service_requests: { reference: "GE-TEST-1", contact_name: "Ada", contact_email: "ada@example.com", is_test: false },
+    };
+    vi.stubEnv("RESEND_API_KEY", "re_test");
+    vi.stubEnv("VISITOR_REPLY_FROM", "GET Academy <hello@notify.getenergy.ng>");
+    const f = vi.fn(async () => new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", f);
+    const response = await call();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ status: "sent", candidate_email: "sent" });
+    expect(f).toHaveBeenCalledTimes(1);
+    const request = (f.mock.calls[0] as any)[1];
+    const message = JSON.parse(request.body);
+    expect(message.to).toEqual(["ada@example.com"]);
+    expect(message.subject).toContain("Digital Literacy: knowledge test");
+    expect(message.text).toContain("You passed with 85%");
+    expect(message.text).toContain("Application ID: GE-TEST-1");
+    expect(message.text).toContain("https://getenergy.ng/academy?tab=exams");
+    expect(request.headers["Idempotency-Key"]).toBe(`exam-result-1-${Date.parse("2026-12-27T12:00:00Z")}`);
+    expect(notifyOwner).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: expect.stringContaining("result approved"), text: expect.stringContaining("Candidate result email: sent") }),
+      expect.objectContaining({ idempotencyKey: `exam-approved-1-${Date.parse("2026-12-27T12:00:00Z")}` }),
+    );
+  });
+
+  it("keeps the owner approval alert when candidate email is not configured", async () => {
+    fixture.table = "academy_exam_sittings";
+    fixture.rows = {
+      academy_exam_sittings: { id: "1", status: "approved", score: 64, approved_at: "2026-12-27T12:00:00Z", paper_id: "wpe27-scholarship", intake_id: "intake-1", entry_id: null, attempt: 1 },
+      academy_exam_papers: { title: "Scholarship exam: January 2027 intake", kind: "scholarship", pass_mark: 0, max_attempts: 1 },
+      service_requests: { reference: "GE-TEST-1", contact_name: "Ada", contact_email: "ada@example.com", is_test: false },
+    };
+    const f = vi.fn(); vi.stubGlobal("fetch", f);
+    const response = await call();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ status: "sent", candidate_email: "not_configured" });
+    expect(f).not.toHaveBeenCalled();
+    expect(notifyOwner).toHaveBeenCalledWith(expect.objectContaining({ text: expect.stringContaining("not sent — sender not configured") }), expect.anything());
+  });
+
+  it("does not email a candidate when a paper is only handed in", async () => {
+    fixture.table = "academy_exam_sittings";
+    fixture.rows = { academy_exam_sittings: { id: "1", status: "submitted", submitted_at: "2026-12-27T11:00:00Z", paper_id: "dl-knowledge", intake_id: "intake-1", entry_id: null, attempt: 1 } };
+    vi.stubEnv("RESEND_API_KEY", "re_test");
+    vi.stubEnv("VISITOR_REPLY_FROM", "GET Academy <hello@notify.getenergy.ng>");
+    const f = vi.fn(); vi.stubGlobal("fetch", f);
+    const response = await call();
+    expect(response.status).toBe(200);
+    expect(f).not.toHaveBeenCalled();
+    expect(notifyOwner).toHaveBeenCalledWith(expect.objectContaining({ subject: expect.stringContaining("paper was handed in") }), expect.anything());
   });
 
   it("alerts the owner when a visitor starts a live chat", async () => {

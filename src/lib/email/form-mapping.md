@@ -29,6 +29,10 @@ All replies are sent only from the existing token-verified `/api/public/lead-ale
 
 Smart-metering, solar/BESS/mini-grid, partner and other service enquiries through quote/SOPHIA are template 3 with the relevant service question set. Unknown services receive template 3 without questions or the “reply before we call” step.
 
+## Academy exam result notifications
+
+Approving an exam result releases it in the Academy portal and triggers the token-verified exam notification. The candidate email contains the paper title, approved score, next step and review instructions, never questions or answers. Scholarship scores are described as one part of the award decision; certification passes are described as knowledge-test results only. The project owner receives an approval alert showing whether the candidate email was sent. Candidate delivery uses the existing visitor-reply sender rules below, so real candidate delivery waits for a verified sender; owner approval alerts use the owner notification and need no sender domain.
+
 ## Not lead submissions (unchanged)
 
 Sign-in/sign-up/password reset, profile changes, administrator setup/team invitation claims, document/CV uploads, certification verification/search and payment-intent/checkout operations are not saved through either lead table and do not send these five replies. Existing authentication emails remain separate. Academy payment requests and document uploads have no matching approved reply template; no new notifications are added to these unrelated account operations.

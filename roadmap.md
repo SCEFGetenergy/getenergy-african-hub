@@ -166,7 +166,9 @@
 - [x] Scholarship exam for invited January intake applicants: eligibility by step, timed paper, marking, second-person approval, review requests, ranking (candidate side tested; team screen not opened signed in)
 - [x] Certification knowledge tests (Digital Literacy, Green Economy Foundations, Solar & Storage Foundation): ask to sit, team eligibility decision, two attempts, approval, review
 - [ ] Exam papers are closed: the owner's subject expert must review the package's pilot questions, then the team opens each paper under Exams
-- [ ] Not built: five-series Green Skills Scholarship call (funding unconfirmed), assessed computer task and supervised practical, certificate issue and verification codes, question editing screen, result emails to candidates
+- [x] Owner exam-activity alerts, including approval, submission, eligibility-request and review-request events; a real owner test alert was sent
+- [ ] Approved-result candidate emails — approval flow and template built, but real delivery is blocked by the invalid existing email key and missing verified sender domain
+- [ ] Not built: five-series Green Skills Scholarship call (funding unconfirmed), assessed computer task and supervised practical, certificate issue and verification codes, question editing screen
 - [ ] EEA54 codebase and GFA Wallet picture sent with the portal request: owner asked what to do with them
 - [ ] Installable GET Academy phone app
 

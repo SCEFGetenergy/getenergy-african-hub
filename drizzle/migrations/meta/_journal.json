@@ -260,6 +260,13 @@
       "when": 1798409612438,
       "tag": "0036_academy_exams",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1798410519167,
+      "tag": "0037_academy_exam_result_notifications",
+      "breakpoints": true
     }
   ]
 }

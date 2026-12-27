@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { examAlert } from "@/lib/email/examAlerts";
+import { examApprovedOwnerAlert } from "@/lib/email/examResult";
 
 // Called by the database after each new lead (notify_new_lead trigger).
 // The caller is verified with a private token stored in the database.
@@ -56,15 +57,67 @@ export const Route = createFileRoute("/api/public/lead-alert")({
           }
           return Response.json({ status: sent ? "sent" : "failed" }, { status: sent ? 200 : 502 });
         }
-        if ((table === "academy_exam_entries" || table === "academy_exam_sittings" || table === "academy_exam_reviews") && body?.id) {
-          // Academy exams: someone asked to sit a test, handed in a paper or asked for a review. No candidate answers are emailed.
+        if (table === "academy_exam_sittings" && body?.id) {
+          // A submitted paper needs marking; an approved paper releases the result and can email the candidate.
+          const { data: sitting } = await supabaseAdmin.from("academy_exam_sittings").select("id,status,score,approved_at,submitted_at,paper_id,intake_id,entry_id,attempt").eq("id", body.id).maybeSingle();
+          if (!sitting) return new Response("Not found", { status: 404 });
+          const { data: lead } = sitting.intake_id
+            ? await supabaseAdmin.from("service_requests").select("reference,contact_name,contact_email,is_test").eq("id", sitting.intake_id).maybeSingle()
+            : { data: null };
+          if (lead?.is_test) return Response.json({ skipped: "test" });
+          const { notifyOwner } = await import("@lovable.dev/email-js");
+          if (sitting.status === "approved") {
+            const { data: paper } = await supabaseAdmin.from("academy_exam_papers").select("title,kind,pass_mark,max_attempts").eq("id", sitting.paper_id).maybeSingle();
+            if (!paper) return new Response("Not found", { status: 404 });
+            let candidateName = lead?.contact_name ?? "Candidate";
+            let candidateEmail = lead?.contact_email ?? "";
+            if (!sitting.intake_id && sitting.entry_id) {
+              const { data: entry } = await supabaseAdmin.from("academy_exam_entries").select("full_name,email").eq("id", sitting.entry_id).maybeSingle();
+              if (!entry) return new Response("Not found", { status: 404 });
+              candidateName = entry.full_name;
+              candidateEmail = entry.email ?? "";
+            }
+            const approvalKey = sitting.approved_at ? String(Date.parse(sitting.approved_at)) : "0";
+            const { sendExamResultEmail } = await import("@/lib/email/examResult.server");
+            const delivery = await sendExamResultEmail(candidateEmail, {
+              candidateName,
+              paperTitle: paper.title,
+              kind: paper.kind === "scholarship" ? "scholarship" : "certification",
+              score: sitting.score ?? 0,
+              passMark: paper.pass_mark,
+              attempt: sitting.attempt,
+              maxAttempts: paper.max_attempts,
+              reference: lead?.reference ?? null,
+            }, {
+              key: process.env["RESEND_API_KEY"] ?? "",
+              sender: process.env["VISITOR_REPLY_FROM"]?.trim() ?? "",
+              idempotencyKey: `exam-result-${sitting.id}-${approvalKey}`,
+            });
+            const emailStatus = delivery === "sent" ? "sent" : delivery === "not_configured" ? "not sent — sender not configured" : delivery === "no_email" ? "not sent — no candidate email" : "not sent — delivery failed";
+            const what = examApprovedOwnerAlert({ paperTitle: paper.title, candidateName, score: sitting.score ?? 0, reference: lead?.reference ?? null, candidateEmailStatus: emailStatus });
+            let sent = false;
+            try {
+              const result = await notifyOwner({ subject: what.subject, text: what.text }, { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `exam-approved-${sitting.id}-${approvalKey}` });
+              if (result.sent) sent = true; else console.error("Exam approval alert not sent", result.reason);
+            } catch (error) {
+              console.error("Exam approval alert failure", error instanceof Error ? error.name : "Unknown error");
+            }
+            return Response.json({ status: sent ? "sent" : "failed", candidate_email: delivery }, { status: sent ? 200 : 502 });
+          }
+          const what = examAlert(table);
+          let sent = false;
+          try {
+            const result = await notifyOwner({ subject: what.subject, text: [what.text, "", "Open the team area and choose Exams."].join("\n") }, { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `exam-submitted-${sitting.id}-${sitting.submitted_at ? Date.parse(sitting.submitted_at) : "0"}` });
+            if (result.sent) sent = true; else console.error("Exam alert not sent", result.reason);
+          } catch (error) {
+            console.error("Exam alert failure", error instanceof Error ? error.name : "Unknown error");
+          }
+          return Response.json({ status: sent ? "sent" : "failed" }, { status: sent ? 200 : 502 });
+        }
+        if ((table === "academy_exam_entries" || table === "academy_exam_reviews") && body?.id) {
+          // Academy exams: someone asked to sit a test or asked for a review. No candidate answers are emailed.
           const { data: found } = await supabaseAdmin.from(table).select("id").eq("id", body.id).maybeSingle();
           if (!found) return new Response("Not found", { status: 404 });
-          if (table === "academy_exam_sittings") {
-            const { data: sitting } = await supabaseAdmin.from("academy_exam_sittings").select("intake_id").eq("id", body.id).maybeSingle();
-            const { data: lead } = sitting?.intake_id ? await supabaseAdmin.from("service_requests").select("is_test").eq("id", sitting.intake_id).maybeSingle() : { data: null };
-            if (lead?.is_test) return Response.json({ skipped: "test" });
-          }
           const what = examAlert(table);
           const { notifyOwner } = await import("@lovable.dev/email-js");
           let sent = false;
