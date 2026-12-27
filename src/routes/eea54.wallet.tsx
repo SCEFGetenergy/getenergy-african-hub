@@ -53,7 +53,7 @@ function WalletPage() {
         <p role="note" className="max-w-3xl rounded-xl border border-border bg-card p-5 text-base">
           <strong>Online payment is not open yet. No money moves on this site.</strong> GFA Wallet is planned for EEA54.Africa and no bank partner has been announced. Until it opens, agree price and payment with the seller, in writing.
         </p>
-        <h2 className="mt-12 text-2xl font-bold">How it will work</h2>
+        <h2 className="mt-12! text-2xl font-bold">How it will work</h2>
         <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(([name, detail], i) => (
             <li key={name} className="border-t-2 border-primary pt-4">
