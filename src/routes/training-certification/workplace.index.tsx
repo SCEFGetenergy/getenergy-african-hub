@@ -23,6 +23,8 @@ function Page() {
       <PageHero eyebrow="January 2027 intake · B18 Training Centre, Lagos" title={INTAKE.title} body={`${INTAKE.tagline} ${INTAKE.audience}`}>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild size="lg" className={green}><Link to="/training-certification/workplace/apply">Apply and choose your group</Link></Button>
+          <Button asChild size="lg" variant="secondary" className="min-h-11"><Link to="/academy" search={{ tab: "apply" }}>Check my application</Link></Button>
+          <Button asChild size="lg" variant="secondary" className="min-h-11"><Link to="/training-certification/workplace/documents">Learner documents</Link></Button>
         </div>
       </PageHero>
 

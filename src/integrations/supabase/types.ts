@@ -57,6 +57,84 @@ export type Database = {
         }
         Relationships: []
       }
+      academy_intake: {
+        Row: {
+          created_at: string
+          group_assigned: string | null
+          id: string
+          offer_deadline: string | null
+          reference: string
+          stage: string
+          tuition_due_ngn: number | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          group_assigned?: string | null
+          id: string
+          offer_deadline?: string | null
+          reference: string
+          stage?: string
+          tuition_due_ngn?: number | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          group_assigned?: string | null
+          id?: string
+          offer_deadline?: string | null
+          reference?: string
+          stage?: string
+          tuition_due_ngn?: number | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academy_intake_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "service_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      academy_intake_receipts: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          request_id: string
+          transfer_reference: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          request_id: string
+          transfer_reference: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          request_id?: string
+          transfer_reference?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academy_intake_receipts_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "academy_intake"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       academy_payments: {
         Row: {
           amount_ngn: number | null
@@ -1976,6 +2054,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      academy_intake_accept: {
+        Args: { p_email: string; p_reference: string }
+        Returns: Json
+      }
+      academy_intake_lookup: {
+        Args: { p_email: string; p_reference: string }
+        Returns: string
+      }
+      academy_intake_report_payment: {
+        Args: {
+          p_email: string
+          p_reference: string
+          p_transfer_reference: string
+        }
+        Returns: Json
+      }
+      academy_intake_status: {
+        Args: { p_email: string; p_reference: string }
+        Returns: Json
+      }
       accept_admin_invitation: { Args: { p_token: string }; Returns: string }
       answer_publish_unanswered: {
         Args: {

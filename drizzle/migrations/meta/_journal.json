@@ -246,6 +246,13 @@
       "when": 1798386966029,
       "tag": "0034_academy_short_course_waitlist",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1798388312580,
+      "tag": "0035_academy_intake_tracking",
+      "breakpoints": true
     }
   ]
 }

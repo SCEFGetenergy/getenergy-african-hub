@@ -9,7 +9,7 @@ vi.mock("@/integrations/supabase/client.server", () => ({
     rpc: async (_: string, a: { p_token: string }) => ({ data: a.p_token === "good" }),
     from: () => ({ update: (v: unknown) => { fixture.updates.push(v); return { eq: async () => ({ error: null }) }; }, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: {
       reference: "GE-TEST-1", request_type: "contact", service_name: "Contact", contact_name: "Ada",
-      contact_email: fixture.email, email: fixture.email, request_reference: fixture.table === "electricity_token_requests" ? "GETELEC-TEST-1" : undefined, is_test: fixture.test, details: {}, id: "1", question: "Do you sell LPG?", page: "/faq", status: "new", visitor_email: null, answer_entry_id: null, name: "Ada", contact: "0803 000 0000", topic: "Diesel or gas", last_text: "Do you deliver to Ikeja?" } }) }) }) }),
+      contact_email: fixture.email, email: fixture.email, request_reference: fixture.table === "electricity_token_requests" ? "GETELEC-TEST-1" : undefined, is_test: fixture.test, details: {}, id: "1", question: "Do you sell LPG?", page: "/faq", status: "new", visitor_email: null, answer_entry_id: null, name: "Ada", contact: "0803 000 0000", topic: "Diesel or gas", last_text: "Do you deliver to Ikeja?", kind: "application", transfer_reference: "TRF-123", request_id: "1" } }) }) }) }),
   },
 }));
 
@@ -139,6 +139,16 @@ describe("lead alert email", () => {
     );
     expect(f).not.toHaveBeenCalled();
     expect(fixture.updates).toEqual([{ alert_status: "sent", alert_provider_status: null }]);
+  });
+
+  it("alerts the owner when an intake applicant reports a payment", async () => {
+    fixture.table = "academy_intake_receipts";
+    const r = await call();
+    expect(r.status).toBe(200);
+    expect(notifyOwner).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: "Payment reported: GE-TEST-1", text: expect.stringContaining("Transfer reference: TRF-123") }),
+      expect.objectContaining({ idempotencyKey: "intake-receipt-1" }),
+    );
   });
 
   it("alerts the owner when a visitor starts a live chat", async () => {

@@ -158,7 +158,11 @@
 - [x] Rename the training centre B16 → B18 everywhere
 - [x] January 2027 intake page and application form with Application ID (tested, test row removed)
 - [ ] Intake payment instructions: waiting for the Providus account number and the coordinator's phone
-- [ ] Intake learner documents and Academy policies pages; "check my application / report a payment / accept offer"
-- [ ] Intake team tools: confirm payments, offers, letters
-- [ ] Online exams and scholarships: question bank, timed papers, marking, moderation, certificates
+- [x] Portal at /academy rebuilt to the owner's phone design: Home, Apply (3 steps), Exams, Help (tested on phone and desktop widths)
+- [x] Learner documents and Academy policies pages; check my application, report a payment, accept an offer
+- [x] Team "January intake" screen: set the step, group, fee due and deadline; reported payments listed (built; not opened signed in)
+- [x] Practice test (8 questions, timed, marked on the server)
+- [ ] Automatic intake letters (waiting for the sender domain to be verified)
+- [ ] Scholarship series, certification tests, question bank, marking, moderation, certificates
+- [ ] EEA54 codebase and GFA Wallet picture sent with the portal request: owner asked what to do with them
 - [ ] Installable GET Academy phone app

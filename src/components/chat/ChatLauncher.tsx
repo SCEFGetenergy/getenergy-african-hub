@@ -11,7 +11,7 @@ export function ChatLauncher() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false), [unread, setUnread] = useState(0);
   const panel = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null);
-  const hidden = /^\/(chat|admin|damilola)(\/|$)/.test(path);
+  const hidden = /^\/(chat|admin|damilola)(\/|$)|^\/academy\/?$/.test(path);
   useEffect(() => { if (hidden) setOpen(false); }, [hidden]);
   useEffect(() => {
     if (!open) return;

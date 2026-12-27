@@ -35,6 +35,26 @@ export const Route = createFileRoute("/api/public/lead-alert")({
         if (ok !== true) return new Response("Forbidden", { status: 403 });
         const body = (await request.json().catch(() => null)) as { table?: string; id?: string } | null;
         const table = body?.table;
+        if (table === "academy_intake_receipts" && body?.id) {
+          // An applicant reported a bank transfer: tell the owner so the fee can be checked and confirmed.
+          const { data: receipt } = await supabaseAdmin.from("academy_intake_receipts").select("id,kind,transfer_reference,request_id").eq("id", body.id).maybeSingle();
+          if (!receipt) return new Response("Not found", { status: 404 });
+          const { data: lead } = await supabaseAdmin.from("service_requests").select("reference,contact_name,contact_email,contact_phone,is_test").eq("id", receipt.request_id).maybeSingle();
+          if (!lead || lead.is_test) return Response.json({ skipped: "test" });
+          const fee = receipt.kind === "exam" ? "scholarship exam fee" : receipt.kind === "tuition" ? "school fee" : "application fee";
+          const { notifyOwner } = await import("@lovable.dev/email-js");
+          let sent = false;
+          try {
+            const result = await notifyOwner(
+              { subject: `Payment reported: ${lead.reference}`, text: [`${lead.contact_name} says the ${fee} has been paid.`, `Application ID: ${lead.reference}`, `Transfer reference: ${receipt.transfer_reference}`, `Email: ${lead.contact_email}`, `Phone: ${lead.contact_phone || "-"}`, "", "Check the bank statement, then confirm the fee in the team area under January intake."].join("\n") },
+              { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `intake-receipt-${receipt.id}` },
+            );
+            if (result.sent) sent = true; else console.error("Intake payment alert not sent", result.reason);
+          } catch (error) {
+            console.error("Intake payment alert failure", error instanceof Error ? error.name : "Unknown error");
+          }
+          return Response.json({ status: sent ? "sent" : "failed" }, { status: sent ? 200 : 502 });
+        }
         if ((table !== "service_requests" && table !== "electricity_token_requests" && table !== 'unanswered_questions' && table !== "chat_rooms") || !body?.id) {
           return new Response("Bad request", { status: 400 });
         }
