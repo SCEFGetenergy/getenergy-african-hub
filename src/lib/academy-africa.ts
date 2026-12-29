@@ -24,14 +24,14 @@ export const ADVANCED_ID = "workplace-productivity-professional-levels";
 export type AcademyGroup = { id: string; name: string; offering: string; stage: string; summary: string; image: string; programmes: { id: string; title: string; label: string }[] };
 
 export const ACADEMY_GROUPS: AcademyGroup[] = [
-  { id: "workplace", name: "Workplace Productivity", offering: "Basic Workplace Productivity Essentials", stage: "Priority launch", summary: "Practical office, business and career skills for your first job or business.", image: wp.url,
-    programmes: [{ id: FLAGSHIP_ID, title: "Basic Workplace Productivity Essentials", label: "Register interest" }, { id: ADVANCED_ID, title: "Professional development pathway (Levels 1–4)", label: "In development" }] },
-  { id: "ai", name: "AI & Digital Skills", offering: "AI tools for everyday work and business", stage: "Register interest", summary: "Use AI and digital tools safely to plan, write, analyse and report.", image: exam.url,
-    programmes: [{ id: "ai-and-digital-tools-for-green-business", title: "AI & Digital Tools for Green Business", label: "Register interest" }] },
-  { id: "business", name: "Entrepreneurship & Business", offering: "Business and financial fundamentals", stage: "Register interest", summary: "Start, cost, sell and fund a small business with confidence.", image: direct.url,
-    programmes: [{ id: "start-your-green-business", title: "Start Your Green Business", label: "Register interest" }] },
-  { id: "energy", name: "Green Energy & Mobility", offering: "Solar, batteries, EV and CNG awareness", stage: "Partner recruitment", summary: "Understand solar, batteries, electric vehicles and CNG, then train with industry partners.", image: gs.url, programmes: [] },
-  { id: "hse", name: "HSE, ESG & Sustainability", offering: "Workplace safety and sustainability awareness", stage: "In development", summary: "Work safely and understand how organisations manage environmental and social impact.", image: esg.url, programmes: [] },
+  { id: "workplace", name: "Workplace Productivity", offering: "Basic Workplace Productivity Essentials", stage: "Waiting list", summary: "Practical office, business and career skills for your first job or business.", image: wp.url,
+    programmes: [{ id: FLAGSHIP_ID, title: "Basic Workplace Productivity Essentials", label: "Join waiting list" }, { id: ADVANCED_ID, title: "Professional development pathway (Levels 1–4)", label: "Join waiting list" }] },
+  { id: "ai", name: "AI & Digital Skills", offering: "AI tools for everyday work and business", stage: "Waiting list", summary: "Use AI and digital tools safely to plan, write, analyse and report.", image: exam.url,
+    programmes: [{ id: "ai-and-digital-tools-for-green-business", title: "AI & Digital Tools for Green Business", label: "Join waiting list" }] },
+  { id: "business", name: "Entrepreneurship & Business", offering: "Business and financial fundamentals", stage: "Waiting list", summary: "Start, cost, sell and fund a small business with confidence.", image: direct.url,
+    programmes: [{ id: "start-your-green-business", title: "Start Your Green Business", label: "Join waiting list" }] },
+  { id: "energy", name: "Green Energy & Mobility", offering: "Solar, batteries, EV and CNG awareness", stage: "Waiting list", summary: "Understand solar, batteries, electric vehicles and CNG, then train with industry partners.", image: gs.url, programmes: [] },
+  { id: "hse", name: "HSE, ESG & Sustainability", offering: "Workplace safety and sustainability awareness", stage: "Waiting list", summary: "Work safely and understand how organisations manage environmental and social impact.", image: esg.url, programmes: [] },
 ];
 
 export const FLAGSHIP = {
@@ -49,10 +49,10 @@ export const FLAGSHIP = {
 /** Workplace Productivity Academy: certification pathway. Professional names stay proposed until approvals are secured. */
 export const WP_PATHWAY: { stage: string; programme: string; who: string; status: string }[] = [
   { stage: "Basic", programme: "Workplace Productivity Essentials", who: "Graduates, NYSC members, job seekers", status: "Join waiting list" },
-  { stage: "Level 1", programme: "Certified Workplace Productivity Associate (CWPA)", who: "Junior employees", status: "In development" },
-  { stage: "Level 2", programme: "Certified Workplace Productivity Professional (CWPP)", who: "Supervisors and team leaders", status: "In development" },
-  { stage: "Level 3", programme: "Certified Workplace Productivity Manager (CWPM)", who: "Managers and departmental heads", status: "In development" },
-  { stage: "Level 4", programme: "Certified Workplace Productivity Executive (CWPE)", who: "Executives, CEOs and business owners", status: "In development" },
+  { stage: "Level 1", programme: "Certified Workplace Productivity Associate (CWPA)", who: "Junior employees", status: "Join waiting list" },
+  { stage: "Level 2", programme: "Certified Workplace Productivity Professional (CWPP)", who: "Supervisors and team leaders", status: "Join waiting list" },
+  { stage: "Level 3", programme: "Certified Workplace Productivity Manager (CWPM)", who: "Managers and departmental heads", status: "Join waiting list" },
+  { stage: "Level 4", programme: "Certified Workplace Productivity Executive (CWPE)", who: "Executives, CEOs and business owners", status: "Join waiting list" },
 ];
 
 /** Proposed industry-specific specialisations. */

@@ -16,9 +16,9 @@ function Figure({ src, card = false, eager = false }: { src: string; card?: bool
 }
 
 function GroupActions({ g }: { g: AcademyGroup }) {
-  if (g.id === "workplace") return <><Link className="btn pri" to="/academy/workplace">Explore</Link><Link className="btn" to="/academy/join" search={{ interest: FLAGSHIP_ID }}>Join the waiting list</Link></>;
-  if (g.id === "energy") return <><Link className="btn" to="/academy/join" search={{ interest: g.id }}>Register interest</Link><Link className="btn" to="/academy/partner" search={{ as: "oem_partner" }}>Partner with us</Link></>;
-  return <Link className="btn" to="/academy/join" search={{ interest: g.id }}>Register interest</Link>;
+  if (g.id === "workplace") return <><Link className="btn pri" to="/academy/workplace">Explore</Link><Link className="btn" to="/academy/join" search={{ interest: FLAGSHIP_ID }}>Join the Waiting List</Link></>;
+  if (g.id === "energy") return <><Link className="btn" to="/academy/join" search={{ interest: g.id }}>Join the Waiting List</Link><Link className="btn" to="/academy/partner" search={{ as: "oem_partner" }}>Partner with us</Link></>;
+  return <Link className="btn" to="/academy/join" search={{ interest: g.id }}>Join the Waiting List</Link>;
 }
 
 function Feature({ children, side }: { children: ReactNode; side: ReactNode }) {
@@ -43,7 +43,7 @@ export function HomePage() {
         <div>
           <p className="kicker">Featured training</p>
           <h2>Basic Workplace Productivity Essentials</h2>
-          <p>The first stage of our Workplace Productivity Academy: the practical skills employers expect from day one, for graduates, job seekers, NYSC corps members in Nigeria, employees and entrepreneurs. Four professional levels are in development.</p>
+          <p>The first stage of our Workplace Productivity Academy: the practical skills employers expect from day one, for graduates, job seekers, NYSC corps members in Nigeria, employees and entrepreneurs. Four professional levels are in development and also accept waiting-list registration.</p>
           <ul className="facts">{FLAGSHIP.facts.map((f) => <li key={f}>{f}</li>)}</ul>
           <div className="ctas"><Link className="btn pri" to="/academy/join" search={{ interest: FLAGSHIP_ID }}>Join the Waiting List</Link><Link className="btn" to="/academy/workplace">Explore Workplace Productivity</Link></div>
         </div>
@@ -52,7 +52,7 @@ export function HomePage() {
 
       <div className="ga-band"><div className="wrap">
         <h2>Explore our five skills categories</h2>
-        <p className="sub">We are launching in stages. Each category opens as instructors and partners come on board.</p>
+        <p className="sub">Every category is currently waiting list only. Courses open as instructors and partners are confirmed.</p>
         <div className="grid g3">
           {ACADEMY_GROUPS.map((g) => (
             <article className="card img" key={g.id}>
@@ -85,7 +85,7 @@ export function HomePage() {
 export function ProgrammesPage() {
   return (
     <>
-      <div className="ga-band tight"><div className="wrap"><h1>Programmes</h1><p className="lead">Five skills categories, launched in stages. Join the waiting list or register interest in any of them; nothing is charged.</p></div></div>
+      <div className="ga-band tight"><div className="wrap"><h1>Programmes</h1><p className="lead">Five skills categories, launched in stages. Join the waiting list for any programme; nothing is charged.</p></div></div>
       <div className="ga-band" style={{ paddingTop: 0 }}><div className="wrap grid">
         {ACADEMY_GROUPS.map((g) => (
           <article className="card" key={g.id} id={`grp-${g.id}`}>
@@ -112,22 +112,22 @@ export function WorkplacePage() {
         <div className="ctas">
           <a className="btn pri" href="#basic">Explore Basic Essentials</a>
           <a className="btn" href="#pathway" onClick={() => { const d = document.getElementById("pathway"); if (d instanceof HTMLDetailsElement) d.open = true; }}>View Professional Development Pathway</a>
-          <Link className="btn" to="/academy/join" search={{ interest: ADVANCED_ID }}>Register Interest in Advanced Training</Link>
+          <Link className="btn" to="/academy/join" search={{ interest: ADVANCED_ID }}>Join the Advanced Training Waiting List</Link>
           <Link className="btn" to="/academy/corporate">Request Organisational Training</Link>
         </div>
       </Feature>
 
       <div className="ga-band soft"><div className="wrap">
         <h2>Professional development pathway</h2>
-        <p className="sub">Five stages, introduced progressively. Only Basic Essentials is open for the initial training intake, as a free waiting list.</p>
+        <p className="sub">Five stages, introduced progressively. Every stage accepts free waiting-list registration; no programme is open for enrolment.</p>
         <details className="wp-more" id="pathway">
           <summary>See the five stages, from Basic to Level 4</summary>
           <div className="tw" tabIndex={0} role="region" aria-label="Workplace Productivity certification pathway"><table>
-            <thead><tr><th scope="col">Stage</th><th scope="col">Programme</th><th scope="col">Target participants</th><th scope="col">Launch status</th></tr></thead>
-            <tbody>{WP_PATHWAY.map((r) => <tr key={r.stage}><td>{r.stage}</td><td>{r.programme}</td><td>{r.who}</td><td><span className={r.stage === "Basic" ? "chip launch" : "chip dev"}>{r.status}</span></td></tr>)}</tbody>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Programme</th><th scope="col">Target participants</th><th scope="col">Waiting-list status</th></tr></thead>
+            <tbody>{WP_PATHWAY.map((r) => <tr key={r.stage}><td>{r.stage}</td><td>{r.programme}</td><td>{r.who}</td><td><span className={chipClass(r.status)}>{r.status}</span></td></tr>)}</tbody>
           </table></div>
-          <p className="small">The professional certification names are proposed and remain so until the necessary approvals are secured. Enrolment, examinations and fees for Levels 1–4 are not open.</p>
-          <div className="ctas"><Link className="btn" to="/academy/join" search={{ interest: ADVANCED_ID }}>Register Interest in Advanced Training</Link></div>
+          <p className="small">All five stages accept waiting-list registration. Levels 1–4 remain in development, and their professional certification names are proposed until the necessary approvals are secured. Enrolment, examinations and fees are not open for any programme.</p>
+          <div className="ctas"><Link className="btn" to="/academy/join" search={{ interest: ADVANCED_ID }}>Join the Advanced Training Waiting List</Link></div>
         </details>
         <details className="wp-more">
           <summary>See the proposed industry specialisations</summary>
@@ -144,7 +144,7 @@ export function WorkplacePage() {
 
       <div className="ga-band soft" id="basic"><div className="wrap feature">
         <div>
-          <p className="kicker">Basic stage · Priority launch: join the waiting list</p>
+          <p className="kicker">Basic stage · Waiting list open</p>
           <h2>Basic Workplace Productivity Essentials</h2>
           <p className="lead">16 practical skills. 4 weeks. 16 training hours. 8 practical sessions.</p>
           <p>Designed for graduates, job seekers, NYSC corps members in Nigeria, employees and entrepreneurs.</p>
