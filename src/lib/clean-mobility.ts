@@ -190,7 +190,7 @@ export const CLEAN_MOBILITY_PAGES: CMPage[] = [
   },
 ];
 
-export const TRAINING_LINK = "/training-certification";
+export const TRAINING_LINK = "/academy";
 
 export const CERT_LANGUAGE = "GET Energy training programmes may include proprietary GET Energy certificates of completion and, where applicable, certification delivered in collaboration with approved or recognised industry, technical, OEM, training or awarding partners.";
 

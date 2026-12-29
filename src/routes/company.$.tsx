@@ -19,7 +19,7 @@ const CANONICAL: Record<string, string> = {
   "solutions/ev-charging": "/ev#ev-charging",
   "solutions/power-as-a-service": "/power-as-a-service",
   "solutions/eea": "/energy-ecommerce",
-  "solutions/training": "/training-certification",
+  "solutions/training": "/academy",
   "solutions/smart-metering": "/get-electricity#smart-metering",
   "solutions/renewables": "/power-as-a-service#renewables-bess",
   "solutions/mini-grids": "/power-as-a-service#mini-grids",

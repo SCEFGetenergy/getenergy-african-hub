@@ -36,8 +36,8 @@ export const PILLARS: Pillar[] = [
   },
   {
     key: "academy", name: "GET Academy", summary: "Education, professional development and workforce training",
-    href: "/training-certification", enquiry: { href: "/training-certification/waitlist", label: "Join the waiting list" },
-    planned: ["Scholarships and educational funding", "Workplace productivity and digital skills"],
+    href: "/academy", enquiry: { href: "/academy/join", label: "Join the waiting list" },
+    planned: ["Scholarships and educational funding", "Professional certifications and examination centres"],
   },
   {
     key: "eea54", name: "EEA54.Africa", summary: "Energy E-Commerce Africa, a separate marketplace GET Energy takes part in",

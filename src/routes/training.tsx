@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Merged into /training-certification; kept as a one-hop permanent redirect for old links.
+// Merged into the GET Academy Africa pages; kept as a one-hop permanent redirect for old links.
 export const Route = createFileRoute("/training")({
   beforeLoad: () => {
-    throw redirect({ href: "/training-certification", statusCode: 301 });
+    throw redirect({ href: "/academy", statusCode: 301 });
   },
 });

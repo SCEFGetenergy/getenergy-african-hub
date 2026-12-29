@@ -49,9 +49,17 @@ import { Route as TrainingRouteImport } from './routes/training'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AcademyIndexRouteImport } from './routes/academy.index'
-import { Route as AcademyLoginRouteImport } from './routes/academy.login'
-import { Route as AcademyRegisterRouteImport } from './routes/academy.register'
-import { Route as AcademyResetPasswordRouteImport } from './routes/academy.reset-password'
+import { Route as AcademySplatRouteImport } from './routes/academy.$'
+import { Route as AcademyAboutRouteImport } from './routes/academy.about'
+import { Route as AcademyContactRouteImport } from './routes/academy.contact'
+import { Route as AcademyCorporateRouteImport } from './routes/academy.corporate'
+import { Route as AcademyJoinRouteImport } from './routes/academy.join'
+import { Route as AcademyPartnerRouteImport } from './routes/academy.partner'
+import { Route as AcademyPartnershipsRouteImport } from './routes/academy.partnerships'
+import { Route as AcademyPrivacyRouteImport } from './routes/academy.privacy'
+import { Route as AcademyProgrammesRouteImport } from './routes/academy.programmes'
+import { Route as AcademyScholarshipRouteImport } from './routes/academy.scholarship'
+import { Route as AcademyWorkplaceRouteImport } from './routes/academy.workplace'
 import { Route as ApiSophiaRouteImport } from './routes/api/sophia'
 import { Route as AutoIndexRouteImport } from './routes/auto.index'
 import { Route as AutoIdRouteImport } from './routes/auto.$id'
@@ -78,37 +86,11 @@ import { Route as SolutionsCleanMobilityRouteImport } from './routes/solutions.c
 import { Route as SophiaIndexRouteImport } from './routes/sophia.index'
 import { Route as SophiaThreadIdRouteImport } from './routes/sophia.$threadId'
 import { Route as TrainingCertificationIndexRouteImport } from './routes/training-certification/index'
-import { Route as TrainingCertificationCorporateRouteImport } from './routes/training-certification/corporate'
-import { Route as TrainingCertificationCpdRouteImport } from './routes/training-certification/cpd'
-import { Route as TrainingCertificationPoliciesRouteImport } from './routes/training-certification/policies'
-import { Route as TrainingCertificationSchoolsRouteImport } from './routes/training-certification/schools'
-import { Route as TrainingCertificationTrainingCentresRouteImport } from './routes/training-certification/training-centres'
-import { Route as TrainingCertificationUniversitiesRouteImport } from './routes/training-certification/universities'
-import { Route as TrainingCertificationVerifyRouteImport } from './routes/training-certification/verify'
-import { Route as TrainingCertificationWaitlistRouteImport } from './routes/training-certification/waitlist'
-import { Route as AuthenticatedAcademyApplicationsRouteImport } from './routes/_authenticated/academy.applications'
-import { Route as AuthenticatedAcademyCertificationsRouteImport } from './routes/_authenticated/academy.certifications'
-import { Route as AuthenticatedAcademyCpdRouteImport } from './routes/_authenticated/academy.cpd'
-import { Route as AuthenticatedAcademyDashboardRouteImport } from './routes/_authenticated/academy.dashboard'
-import { Route as AuthenticatedAcademyDocumentsRouteImport } from './routes/_authenticated/academy.documents'
-import { Route as AuthenticatedAcademyPaymentsRouteImport } from './routes/_authenticated/academy.payments'
-import { Route as AuthenticatedAcademyProfileRouteImport } from './routes/_authenticated/academy.profile'
-import { Route as AuthenticatedAcademyProgrammesRouteImport } from './routes/_authenticated/academy.programmes'
-import { Route as AuthenticatedAcademySkillsPassportRouteImport } from './routes/_authenticated/academy.skills-passport'
-import { Route as AuthenticatedAcademySupportRouteImport } from './routes/_authenticated/academy.support'
+import { Route as TrainingCertificationSplatRouteImport } from './routes/training-certification/$'
 import { Route as ApiPublicLeadAlertRouteImport } from './routes/api/public/lead-alert'
 import { Route as Eea54CategorySlugRouteImport } from './routes/eea54.category.$slug'
 import { Route as Eea54ProductSlugRouteImport } from './routes/eea54.product.$slug'
 import { Route as Eea54StoreSlugRouteImport } from './routes/eea54.store.$slug'
-import { Route as TrainingCertificationCoursesIndexRouteImport } from './routes/training-certification/courses.index'
-import { Route as TrainingCertificationCoursesSlugRouteImport } from './routes/training-certification/courses.$slug'
-import { Route as TrainingCertificationProfessionalCertificationsIndexRouteImport } from './routes/training-certification/professional-certifications/index'
-import { Route as TrainingCertificationProfessionalCertificationsCodeRouteImport } from './routes/training-certification/professional-certifications/$code'
-import { Route as TrainingCertificationProfessionalCertificationsWaitlistRouteImport } from './routes/training-certification/professional-certifications/waitlist'
-import { Route as TrainingCertificationProgrammesSlugRouteImport } from './routes/training-certification/programmes.$slug'
-import { Route as TrainingCertificationWorkplaceIndexRouteImport } from './routes/training-certification/workplace.index'
-import { Route as TrainingCertificationWorkplaceApplyRouteImport } from './routes/training-certification/workplace.apply'
-import { Route as TrainingCertificationWorkplaceDocumentsRouteImport } from './routes/training-certification/workplace.documents'
 import { Route as ApiPublicCronElectricityRequeryRouteImport } from './routes/api/public/cron/electricity-requery'
 import { Route as ApiPublicGatewayWebhookRouteImport } from './routes/api/public/gateway/webhook'
 import { Route as ApiPublicVtpassWebhookRouteImport } from './routes/api/public/vtpass/webhook'
@@ -312,19 +294,59 @@ const AcademyIndexRoute = AcademyIndexRouteImport.update({
   path: '/academy/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AcademyLoginRoute = AcademyLoginRouteImport.update({
-  id: '/academy/login',
-  path: '/academy/login',
+const AcademySplatRoute = AcademySplatRouteImport.update({
+  id: '/academy/$',
+  path: '/academy/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AcademyRegisterRoute = AcademyRegisterRouteImport.update({
-  id: '/academy/register',
-  path: '/academy/register',
+const AcademyAboutRoute = AcademyAboutRouteImport.update({
+  id: '/academy/about',
+  path: '/academy/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AcademyResetPasswordRoute = AcademyResetPasswordRouteImport.update({
-  id: '/academy/reset-password',
-  path: '/academy/reset-password',
+const AcademyContactRoute = AcademyContactRouteImport.update({
+  id: '/academy/contact',
+  path: '/academy/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyCorporateRoute = AcademyCorporateRouteImport.update({
+  id: '/academy/corporate',
+  path: '/academy/corporate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyJoinRoute = AcademyJoinRouteImport.update({
+  id: '/academy/join',
+  path: '/academy/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyPartnerRoute = AcademyPartnerRouteImport.update({
+  id: '/academy/partner',
+  path: '/academy/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyPartnershipsRoute = AcademyPartnershipsRouteImport.update({
+  id: '/academy/partnerships',
+  path: '/academy/partnerships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyPrivacyRoute = AcademyPrivacyRouteImport.update({
+  id: '/academy/privacy',
+  path: '/academy/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyProgrammesRoute = AcademyProgrammesRouteImport.update({
+  id: '/academy/programmes',
+  path: '/academy/programmes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyScholarshipRoute = AcademyScholarshipRouteImport.update({
+  id: '/academy/scholarship',
+  path: '/academy/scholarship',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyWorkplaceRoute = AcademyWorkplaceRouteImport.update({
+  id: '/academy/workplace',
+  path: '/academy/workplace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSophiaRoute = ApiSophiaRouteImport.update({
@@ -459,112 +481,11 @@ const TrainingCertificationIndexRoute =
     path: '/training-certification/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const TrainingCertificationCorporateRoute =
-  TrainingCertificationCorporateRouteImport.update({
-    id: '/training-certification/corporate',
-    path: '/training-certification/corporate',
+const TrainingCertificationSplatRoute =
+  TrainingCertificationSplatRouteImport.update({
+    id: '/training-certification/$',
+    path: '/training-certification/$',
     getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationCpdRoute =
-  TrainingCertificationCpdRouteImport.update({
-    id: '/training-certification/cpd',
-    path: '/training-certification/cpd',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationPoliciesRoute =
-  TrainingCertificationPoliciesRouteImport.update({
-    id: '/training-certification/policies',
-    path: '/training-certification/policies',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationSchoolsRoute =
-  TrainingCertificationSchoolsRouteImport.update({
-    id: '/training-certification/schools',
-    path: '/training-certification/schools',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationTrainingCentresRoute =
-  TrainingCertificationTrainingCentresRouteImport.update({
-    id: '/training-certification/training-centres',
-    path: '/training-certification/training-centres',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationUniversitiesRoute =
-  TrainingCertificationUniversitiesRouteImport.update({
-    id: '/training-certification/universities',
-    path: '/training-certification/universities',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationVerifyRoute =
-  TrainingCertificationVerifyRouteImport.update({
-    id: '/training-certification/verify',
-    path: '/training-certification/verify',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationWaitlistRoute =
-  TrainingCertificationWaitlistRouteImport.update({
-    id: '/training-certification/waitlist',
-    path: '/training-certification/waitlist',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AuthenticatedAcademyApplicationsRoute =
-  AuthenticatedAcademyApplicationsRouteImport.update({
-    id: '/academy/applications',
-    path: '/academy/applications',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademyCertificationsRoute =
-  AuthenticatedAcademyCertificationsRouteImport.update({
-    id: '/academy/certifications',
-    path: '/academy/certifications',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademyCpdRoute = AuthenticatedAcademyCpdRouteImport.update({
-  id: '/academy/cpd',
-  path: '/academy/cpd',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAcademyDashboardRoute =
-  AuthenticatedAcademyDashboardRouteImport.update({
-    id: '/academy/dashboard',
-    path: '/academy/dashboard',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademyDocumentsRoute =
-  AuthenticatedAcademyDocumentsRouteImport.update({
-    id: '/academy/documents',
-    path: '/academy/documents',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademyPaymentsRoute =
-  AuthenticatedAcademyPaymentsRouteImport.update({
-    id: '/academy/payments',
-    path: '/academy/payments',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademyProfileRoute =
-  AuthenticatedAcademyProfileRouteImport.update({
-    id: '/academy/profile',
-    path: '/academy/profile',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademyProgrammesRoute =
-  AuthenticatedAcademyProgrammesRouteImport.update({
-    id: '/academy/programmes',
-    path: '/academy/programmes',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademySkillsPassportRoute =
-  AuthenticatedAcademySkillsPassportRouteImport.update({
-    id: '/academy/skills-passport',
-    path: '/academy/skills-passport',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAcademySupportRoute =
-  AuthenticatedAcademySupportRouteImport.update({
-    id: '/academy/support',
-    path: '/academy/support',
-    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const ApiPublicLeadAlertRoute = ApiPublicLeadAlertRouteImport.update({
   id: '/api/public/lead-alert',
@@ -586,60 +507,6 @@ const Eea54StoreSlugRoute = Eea54StoreSlugRouteImport.update({
   path: '/eea54/store/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TrainingCertificationCoursesIndexRoute =
-  TrainingCertificationCoursesIndexRouteImport.update({
-    id: '/training-certification/courses/',
-    path: '/training-certification/courses/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationCoursesSlugRoute =
-  TrainingCertificationCoursesSlugRouteImport.update({
-    id: '/training-certification/courses/$slug',
-    path: '/training-certification/courses/$slug',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationProfessionalCertificationsIndexRoute =
-  TrainingCertificationProfessionalCertificationsIndexRouteImport.update({
-    id: '/training-certification/professional-certifications/',
-    path: '/training-certification/professional-certifications/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationProfessionalCertificationsCodeRoute =
-  TrainingCertificationProfessionalCertificationsCodeRouteImport.update({
-    id: '/training-certification/professional-certifications/$code',
-    path: '/training-certification/professional-certifications/$code',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationProfessionalCertificationsWaitlistRoute =
-  TrainingCertificationProfessionalCertificationsWaitlistRouteImport.update({
-    id: '/training-certification/professional-certifications/waitlist',
-    path: '/training-certification/professional-certifications/waitlist',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationProgrammesSlugRoute =
-  TrainingCertificationProgrammesSlugRouteImport.update({
-    id: '/training-certification/programmes/$slug',
-    path: '/training-certification/programmes/$slug',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationWorkplaceIndexRoute =
-  TrainingCertificationWorkplaceIndexRouteImport.update({
-    id: '/training-certification/workplace/',
-    path: '/training-certification/workplace/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationWorkplaceApplyRoute =
-  TrainingCertificationWorkplaceApplyRouteImport.update({
-    id: '/training-certification/workplace/apply',
-    path: '/training-certification/workplace/apply',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TrainingCertificationWorkplaceDocumentsRoute =
-  TrainingCertificationWorkplaceDocumentsRouteImport.update({
-    id: '/training-certification/workplace/documents',
-    path: '/training-certification/workplace/documents',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ApiPublicCronElectricityRequeryRoute =
   ApiPublicCronElectricityRequeryRouteImport.update({
     id: '/api/public/cron/electricity-requery',
@@ -696,9 +563,17 @@ export interface FileRoutesByFullPath {
   '/training': typeof TrainingRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/academy/login': typeof AcademyLoginRoute
-  '/academy/register': typeof AcademyRegisterRoute
-  '/academy/reset-password': typeof AcademyResetPasswordRoute
+  '/academy/$': typeof AcademySplatRoute
+  '/academy/about': typeof AcademyAboutRoute
+  '/academy/contact': typeof AcademyContactRoute
+  '/academy/corporate': typeof AcademyCorporateRoute
+  '/academy/join': typeof AcademyJoinRoute
+  '/academy/partner': typeof AcademyPartnerRoute
+  '/academy/partnerships': typeof AcademyPartnershipsRoute
+  '/academy/privacy': typeof AcademyPrivacyRoute
+  '/academy/programmes': typeof AcademyProgrammesRoute
+  '/academy/scholarship': typeof AcademyScholarshipRoute
+  '/academy/workplace': typeof AcademyWorkplaceRoute
   '/api/sophia': typeof ApiSophiaRoute
   '/auto/$id': typeof AutoIdRoute
   '/auto/about': typeof AutoAboutRoute
@@ -719,14 +594,7 @@ export interface FileRoutesByFullPath {
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/solutions/clean-mobility': typeof SolutionsCleanMobilityRoute
   '/sophia/$threadId': typeof SophiaThreadIdRoute
-  '/training-certification/corporate': typeof TrainingCertificationCorporateRoute
-  '/training-certification/cpd': typeof TrainingCertificationCpdRoute
-  '/training-certification/policies': typeof TrainingCertificationPoliciesRoute
-  '/training-certification/schools': typeof TrainingCertificationSchoolsRoute
-  '/training-certification/training-centres': typeof TrainingCertificationTrainingCentresRoute
-  '/training-certification/universities': typeof TrainingCertificationUniversitiesRoute
-  '/training-certification/verify': typeof TrainingCertificationVerifyRoute
-  '/training-certification/waitlist': typeof TrainingCertificationWaitlistRoute
+  '/training-certification/$': typeof TrainingCertificationSplatRoute
   '/academy/': typeof AcademyIndexRoute
   '/auto/': typeof AutoIndexRoute
   '/company/': typeof CompanyIndexRoute
@@ -734,29 +602,10 @@ export interface FileRoutesByFullPath {
   '/eea54/': typeof Eea54IndexRoute
   '/sophia/': typeof SophiaIndexRoute
   '/training-certification/': typeof TrainingCertificationIndexRoute
-  '/academy/applications': typeof AuthenticatedAcademyApplicationsRoute
-  '/academy/certifications': typeof AuthenticatedAcademyCertificationsRoute
-  '/academy/cpd': typeof AuthenticatedAcademyCpdRoute
-  '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
-  '/academy/documents': typeof AuthenticatedAcademyDocumentsRoute
-  '/academy/payments': typeof AuthenticatedAcademyPaymentsRoute
-  '/academy/profile': typeof AuthenticatedAcademyProfileRoute
-  '/academy/programmes': typeof AuthenticatedAcademyProgrammesRoute
-  '/academy/skills-passport': typeof AuthenticatedAcademySkillsPassportRoute
-  '/academy/support': typeof AuthenticatedAcademySupportRoute
   '/api/public/lead-alert': typeof ApiPublicLeadAlertRoute
   '/eea54/category/$slug': typeof Eea54CategorySlugRoute
   '/eea54/product/$slug': typeof Eea54ProductSlugRoute
   '/eea54/store/$slug': typeof Eea54StoreSlugRoute
-  '/training-certification/courses/$slug': typeof TrainingCertificationCoursesSlugRoute
-  '/training-certification/professional-certifications/$code': typeof TrainingCertificationProfessionalCertificationsCodeRoute
-  '/training-certification/professional-certifications/waitlist': typeof TrainingCertificationProfessionalCertificationsWaitlistRoute
-  '/training-certification/programmes/$slug': typeof TrainingCertificationProgrammesSlugRoute
-  '/training-certification/workplace/apply': typeof TrainingCertificationWorkplaceApplyRoute
-  '/training-certification/workplace/documents': typeof TrainingCertificationWorkplaceDocumentsRoute
-  '/training-certification/courses/': typeof TrainingCertificationCoursesIndexRoute
-  '/training-certification/professional-certifications/': typeof TrainingCertificationProfessionalCertificationsIndexRoute
-  '/training-certification/workplace/': typeof TrainingCertificationWorkplaceIndexRoute
   '/api/public/cron/electricity-requery': typeof ApiPublicCronElectricityRequeryRoute
   '/api/public/gateway/webhook': typeof ApiPublicGatewayWebhookRoute
   '/api/public/vtpass/webhook': typeof ApiPublicVtpassWebhookRoute
@@ -800,9 +649,17 @@ export interface FileRoutesByTo {
   '/training': typeof TrainingRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/academy/login': typeof AcademyLoginRoute
-  '/academy/register': typeof AcademyRegisterRoute
-  '/academy/reset-password': typeof AcademyResetPasswordRoute
+  '/academy/$': typeof AcademySplatRoute
+  '/academy/about': typeof AcademyAboutRoute
+  '/academy/contact': typeof AcademyContactRoute
+  '/academy/corporate': typeof AcademyCorporateRoute
+  '/academy/join': typeof AcademyJoinRoute
+  '/academy/partner': typeof AcademyPartnerRoute
+  '/academy/partnerships': typeof AcademyPartnershipsRoute
+  '/academy/privacy': typeof AcademyPrivacyRoute
+  '/academy/programmes': typeof AcademyProgrammesRoute
+  '/academy/scholarship': typeof AcademyScholarshipRoute
+  '/academy/workplace': typeof AcademyWorkplaceRoute
   '/api/sophia': typeof ApiSophiaRoute
   '/auto/$id': typeof AutoIdRoute
   '/auto/about': typeof AutoAboutRoute
@@ -823,14 +680,7 @@ export interface FileRoutesByTo {
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/solutions/clean-mobility': typeof SolutionsCleanMobilityRoute
   '/sophia/$threadId': typeof SophiaThreadIdRoute
-  '/training-certification/corporate': typeof TrainingCertificationCorporateRoute
-  '/training-certification/cpd': typeof TrainingCertificationCpdRoute
-  '/training-certification/policies': typeof TrainingCertificationPoliciesRoute
-  '/training-certification/schools': typeof TrainingCertificationSchoolsRoute
-  '/training-certification/training-centres': typeof TrainingCertificationTrainingCentresRoute
-  '/training-certification/universities': typeof TrainingCertificationUniversitiesRoute
-  '/training-certification/verify': typeof TrainingCertificationVerifyRoute
-  '/training-certification/waitlist': typeof TrainingCertificationWaitlistRoute
+  '/training-certification/$': typeof TrainingCertificationSplatRoute
   '/academy': typeof AcademyIndexRoute
   '/auto': typeof AutoIndexRoute
   '/company': typeof CompanyIndexRoute
@@ -838,29 +688,10 @@ export interface FileRoutesByTo {
   '/eea54': typeof Eea54IndexRoute
   '/sophia': typeof SophiaIndexRoute
   '/training-certification': typeof TrainingCertificationIndexRoute
-  '/academy/applications': typeof AuthenticatedAcademyApplicationsRoute
-  '/academy/certifications': typeof AuthenticatedAcademyCertificationsRoute
-  '/academy/cpd': typeof AuthenticatedAcademyCpdRoute
-  '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
-  '/academy/documents': typeof AuthenticatedAcademyDocumentsRoute
-  '/academy/payments': typeof AuthenticatedAcademyPaymentsRoute
-  '/academy/profile': typeof AuthenticatedAcademyProfileRoute
-  '/academy/programmes': typeof AuthenticatedAcademyProgrammesRoute
-  '/academy/skills-passport': typeof AuthenticatedAcademySkillsPassportRoute
-  '/academy/support': typeof AuthenticatedAcademySupportRoute
   '/api/public/lead-alert': typeof ApiPublicLeadAlertRoute
   '/eea54/category/$slug': typeof Eea54CategorySlugRoute
   '/eea54/product/$slug': typeof Eea54ProductSlugRoute
   '/eea54/store/$slug': typeof Eea54StoreSlugRoute
-  '/training-certification/courses/$slug': typeof TrainingCertificationCoursesSlugRoute
-  '/training-certification/professional-certifications/$code': typeof TrainingCertificationProfessionalCertificationsCodeRoute
-  '/training-certification/professional-certifications/waitlist': typeof TrainingCertificationProfessionalCertificationsWaitlistRoute
-  '/training-certification/programmes/$slug': typeof TrainingCertificationProgrammesSlugRoute
-  '/training-certification/workplace/apply': typeof TrainingCertificationWorkplaceApplyRoute
-  '/training-certification/workplace/documents': typeof TrainingCertificationWorkplaceDocumentsRoute
-  '/training-certification/courses': typeof TrainingCertificationCoursesIndexRoute
-  '/training-certification/professional-certifications': typeof TrainingCertificationProfessionalCertificationsIndexRoute
-  '/training-certification/workplace': typeof TrainingCertificationWorkplaceIndexRoute
   '/api/public/cron/electricity-requery': typeof ApiPublicCronElectricityRequeryRoute
   '/api/public/gateway/webhook': typeof ApiPublicGatewayWebhookRoute
   '/api/public/vtpass/webhook': typeof ApiPublicVtpassWebhookRoute
@@ -906,9 +737,17 @@ export interface FileRoutesById {
   '/training': typeof TrainingRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
-  '/academy/login': typeof AcademyLoginRoute
-  '/academy/register': typeof AcademyRegisterRoute
-  '/academy/reset-password': typeof AcademyResetPasswordRoute
+  '/academy/$': typeof AcademySplatRoute
+  '/academy/about': typeof AcademyAboutRoute
+  '/academy/contact': typeof AcademyContactRoute
+  '/academy/corporate': typeof AcademyCorporateRoute
+  '/academy/join': typeof AcademyJoinRoute
+  '/academy/partner': typeof AcademyPartnerRoute
+  '/academy/partnerships': typeof AcademyPartnershipsRoute
+  '/academy/privacy': typeof AcademyPrivacyRoute
+  '/academy/programmes': typeof AcademyProgrammesRoute
+  '/academy/scholarship': typeof AcademyScholarshipRoute
+  '/academy/workplace': typeof AcademyWorkplaceRoute
   '/api/sophia': typeof ApiSophiaRoute
   '/auto/$id': typeof AutoIdRoute
   '/auto/about': typeof AutoAboutRoute
@@ -929,14 +768,7 @@ export interface FileRoutesById {
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/solutions/clean-mobility': typeof SolutionsCleanMobilityRoute
   '/sophia/$threadId': typeof SophiaThreadIdRoute
-  '/training-certification/corporate': typeof TrainingCertificationCorporateRoute
-  '/training-certification/cpd': typeof TrainingCertificationCpdRoute
-  '/training-certification/policies': typeof TrainingCertificationPoliciesRoute
-  '/training-certification/schools': typeof TrainingCertificationSchoolsRoute
-  '/training-certification/training-centres': typeof TrainingCertificationTrainingCentresRoute
-  '/training-certification/universities': typeof TrainingCertificationUniversitiesRoute
-  '/training-certification/verify': typeof TrainingCertificationVerifyRoute
-  '/training-certification/waitlist': typeof TrainingCertificationWaitlistRoute
+  '/training-certification/$': typeof TrainingCertificationSplatRoute
   '/academy/': typeof AcademyIndexRoute
   '/auto/': typeof AutoIndexRoute
   '/company/': typeof CompanyIndexRoute
@@ -944,29 +776,10 @@ export interface FileRoutesById {
   '/eea54/': typeof Eea54IndexRoute
   '/sophia/': typeof SophiaIndexRoute
   '/training-certification/': typeof TrainingCertificationIndexRoute
-  '/_authenticated/academy/applications': typeof AuthenticatedAcademyApplicationsRoute
-  '/_authenticated/academy/certifications': typeof AuthenticatedAcademyCertificationsRoute
-  '/_authenticated/academy/cpd': typeof AuthenticatedAcademyCpdRoute
-  '/_authenticated/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
-  '/_authenticated/academy/documents': typeof AuthenticatedAcademyDocumentsRoute
-  '/_authenticated/academy/payments': typeof AuthenticatedAcademyPaymentsRoute
-  '/_authenticated/academy/profile': typeof AuthenticatedAcademyProfileRoute
-  '/_authenticated/academy/programmes': typeof AuthenticatedAcademyProgrammesRoute
-  '/_authenticated/academy/skills-passport': typeof AuthenticatedAcademySkillsPassportRoute
-  '/_authenticated/academy/support': typeof AuthenticatedAcademySupportRoute
   '/api/public/lead-alert': typeof ApiPublicLeadAlertRoute
   '/eea54/category/$slug': typeof Eea54CategorySlugRoute
   '/eea54/product/$slug': typeof Eea54ProductSlugRoute
   '/eea54/store/$slug': typeof Eea54StoreSlugRoute
-  '/training-certification/courses/$slug': typeof TrainingCertificationCoursesSlugRoute
-  '/training-certification/professional-certifications/$code': typeof TrainingCertificationProfessionalCertificationsCodeRoute
-  '/training-certification/professional-certifications/waitlist': typeof TrainingCertificationProfessionalCertificationsWaitlistRoute
-  '/training-certification/programmes/$slug': typeof TrainingCertificationProgrammesSlugRoute
-  '/training-certification/workplace/apply': typeof TrainingCertificationWorkplaceApplyRoute
-  '/training-certification/workplace/documents': typeof TrainingCertificationWorkplaceDocumentsRoute
-  '/training-certification/courses/': typeof TrainingCertificationCoursesIndexRoute
-  '/training-certification/professional-certifications/': typeof TrainingCertificationProfessionalCertificationsIndexRoute
-  '/training-certification/workplace/': typeof TrainingCertificationWorkplaceIndexRoute
   '/api/public/cron/electricity-requery': typeof ApiPublicCronElectricityRequeryRoute
   '/api/public/gateway/webhook': typeof ApiPublicGatewayWebhookRoute
   '/api/public/vtpass/webhook': typeof ApiPublicVtpassWebhookRoute
@@ -1012,9 +825,17 @@ export interface FileRouteTypes {
     | '/training'
     | '/account'
     | '/admin'
-    | '/academy/login'
-    | '/academy/register'
-    | '/academy/reset-password'
+    | '/academy/$'
+    | '/academy/about'
+    | '/academy/contact'
+    | '/academy/corporate'
+    | '/academy/join'
+    | '/academy/partner'
+    | '/academy/partnerships'
+    | '/academy/privacy'
+    | '/academy/programmes'
+    | '/academy/scholarship'
+    | '/academy/workplace'
     | '/api/sophia'
     | '/auto/$id'
     | '/auto/about'
@@ -1035,14 +856,7 @@ export interface FileRouteTypes {
     | '/solutions/$slug'
     | '/solutions/clean-mobility'
     | '/sophia/$threadId'
-    | '/training-certification/corporate'
-    | '/training-certification/cpd'
-    | '/training-certification/policies'
-    | '/training-certification/schools'
-    | '/training-certification/training-centres'
-    | '/training-certification/universities'
-    | '/training-certification/verify'
-    | '/training-certification/waitlist'
+    | '/training-certification/$'
     | '/academy/'
     | '/auto/'
     | '/company/'
@@ -1050,29 +864,10 @@ export interface FileRouteTypes {
     | '/eea54/'
     | '/sophia/'
     | '/training-certification/'
-    | '/academy/applications'
-    | '/academy/certifications'
-    | '/academy/cpd'
-    | '/academy/dashboard'
-    | '/academy/documents'
-    | '/academy/payments'
-    | '/academy/profile'
-    | '/academy/programmes'
-    | '/academy/skills-passport'
-    | '/academy/support'
     | '/api/public/lead-alert'
     | '/eea54/category/$slug'
     | '/eea54/product/$slug'
     | '/eea54/store/$slug'
-    | '/training-certification/courses/$slug'
-    | '/training-certification/professional-certifications/$code'
-    | '/training-certification/professional-certifications/waitlist'
-    | '/training-certification/programmes/$slug'
-    | '/training-certification/workplace/apply'
-    | '/training-certification/workplace/documents'
-    | '/training-certification/courses/'
-    | '/training-certification/professional-certifications/'
-    | '/training-certification/workplace/'
     | '/api/public/cron/electricity-requery'
     | '/api/public/gateway/webhook'
     | '/api/public/vtpass/webhook'
@@ -1116,9 +911,17 @@ export interface FileRouteTypes {
     | '/training'
     | '/account'
     | '/admin'
-    | '/academy/login'
-    | '/academy/register'
-    | '/academy/reset-password'
+    | '/academy/$'
+    | '/academy/about'
+    | '/academy/contact'
+    | '/academy/corporate'
+    | '/academy/join'
+    | '/academy/partner'
+    | '/academy/partnerships'
+    | '/academy/privacy'
+    | '/academy/programmes'
+    | '/academy/scholarship'
+    | '/academy/workplace'
     | '/api/sophia'
     | '/auto/$id'
     | '/auto/about'
@@ -1139,14 +942,7 @@ export interface FileRouteTypes {
     | '/solutions/$slug'
     | '/solutions/clean-mobility'
     | '/sophia/$threadId'
-    | '/training-certification/corporate'
-    | '/training-certification/cpd'
-    | '/training-certification/policies'
-    | '/training-certification/schools'
-    | '/training-certification/training-centres'
-    | '/training-certification/universities'
-    | '/training-certification/verify'
-    | '/training-certification/waitlist'
+    | '/training-certification/$'
     | '/academy'
     | '/auto'
     | '/company'
@@ -1154,29 +950,10 @@ export interface FileRouteTypes {
     | '/eea54'
     | '/sophia'
     | '/training-certification'
-    | '/academy/applications'
-    | '/academy/certifications'
-    | '/academy/cpd'
-    | '/academy/dashboard'
-    | '/academy/documents'
-    | '/academy/payments'
-    | '/academy/profile'
-    | '/academy/programmes'
-    | '/academy/skills-passport'
-    | '/academy/support'
     | '/api/public/lead-alert'
     | '/eea54/category/$slug'
     | '/eea54/product/$slug'
     | '/eea54/store/$slug'
-    | '/training-certification/courses/$slug'
-    | '/training-certification/professional-certifications/$code'
-    | '/training-certification/professional-certifications/waitlist'
-    | '/training-certification/programmes/$slug'
-    | '/training-certification/workplace/apply'
-    | '/training-certification/workplace/documents'
-    | '/training-certification/courses'
-    | '/training-certification/professional-certifications'
-    | '/training-certification/workplace'
     | '/api/public/cron/electricity-requery'
     | '/api/public/gateway/webhook'
     | '/api/public/vtpass/webhook'
@@ -1221,9 +998,17 @@ export interface FileRouteTypes {
     | '/training'
     | '/_authenticated/account'
     | '/_authenticated/admin'
-    | '/academy/login'
-    | '/academy/register'
-    | '/academy/reset-password'
+    | '/academy/$'
+    | '/academy/about'
+    | '/academy/contact'
+    | '/academy/corporate'
+    | '/academy/join'
+    | '/academy/partner'
+    | '/academy/partnerships'
+    | '/academy/privacy'
+    | '/academy/programmes'
+    | '/academy/scholarship'
+    | '/academy/workplace'
     | '/api/sophia'
     | '/auto/$id'
     | '/auto/about'
@@ -1244,14 +1029,7 @@ export interface FileRouteTypes {
     | '/solutions/$slug'
     | '/solutions/clean-mobility'
     | '/sophia/$threadId'
-    | '/training-certification/corporate'
-    | '/training-certification/cpd'
-    | '/training-certification/policies'
-    | '/training-certification/schools'
-    | '/training-certification/training-centres'
-    | '/training-certification/universities'
-    | '/training-certification/verify'
-    | '/training-certification/waitlist'
+    | '/training-certification/$'
     | '/academy/'
     | '/auto/'
     | '/company/'
@@ -1259,29 +1037,10 @@ export interface FileRouteTypes {
     | '/eea54/'
     | '/sophia/'
     | '/training-certification/'
-    | '/_authenticated/academy/applications'
-    | '/_authenticated/academy/certifications'
-    | '/_authenticated/academy/cpd'
-    | '/_authenticated/academy/dashboard'
-    | '/_authenticated/academy/documents'
-    | '/_authenticated/academy/payments'
-    | '/_authenticated/academy/profile'
-    | '/_authenticated/academy/programmes'
-    | '/_authenticated/academy/skills-passport'
-    | '/_authenticated/academy/support'
     | '/api/public/lead-alert'
     | '/eea54/category/$slug'
     | '/eea54/product/$slug'
     | '/eea54/store/$slug'
-    | '/training-certification/courses/$slug'
-    | '/training-certification/professional-certifications/$code'
-    | '/training-certification/professional-certifications/waitlist'
-    | '/training-certification/programmes/$slug'
-    | '/training-certification/workplace/apply'
-    | '/training-certification/workplace/documents'
-    | '/training-certification/courses/'
-    | '/training-certification/professional-certifications/'
-    | '/training-certification/workplace/'
     | '/api/public/cron/electricity-requery'
     | '/api/public/gateway/webhook'
     | '/api/public/vtpass/webhook'
@@ -1325,9 +1084,17 @@ export interface RootRouteChildren {
   TechnologyRoute: typeof TechnologyRoute
   TradingRoute: typeof TradingRoute
   TrainingRoute: typeof TrainingRoute
-  AcademyLoginRoute: typeof AcademyLoginRoute
-  AcademyRegisterRoute: typeof AcademyRegisterRoute
-  AcademyResetPasswordRoute: typeof AcademyResetPasswordRoute
+  AcademySplatRoute: typeof AcademySplatRoute
+  AcademyAboutRoute: typeof AcademyAboutRoute
+  AcademyContactRoute: typeof AcademyContactRoute
+  AcademyCorporateRoute: typeof AcademyCorporateRoute
+  AcademyJoinRoute: typeof AcademyJoinRoute
+  AcademyPartnerRoute: typeof AcademyPartnerRoute
+  AcademyPartnershipsRoute: typeof AcademyPartnershipsRoute
+  AcademyPrivacyRoute: typeof AcademyPrivacyRoute
+  AcademyProgrammesRoute: typeof AcademyProgrammesRoute
+  AcademyScholarshipRoute: typeof AcademyScholarshipRoute
+  AcademyWorkplaceRoute: typeof AcademyWorkplaceRoute
   ApiSophiaRoute: typeof ApiSophiaRoute
   AutoIdRoute: typeof AutoIdRoute
   AutoAboutRoute: typeof AutoAboutRoute
@@ -1348,14 +1115,7 @@ export interface RootRouteChildren {
   SolutionsSlugRoute: typeof SolutionsSlugRoute
   SolutionsCleanMobilityRoute: typeof SolutionsCleanMobilityRoute
   SophiaThreadIdRoute: typeof SophiaThreadIdRoute
-  TrainingCertificationCorporateRoute: typeof TrainingCertificationCorporateRoute
-  TrainingCertificationCpdRoute: typeof TrainingCertificationCpdRoute
-  TrainingCertificationPoliciesRoute: typeof TrainingCertificationPoliciesRoute
-  TrainingCertificationSchoolsRoute: typeof TrainingCertificationSchoolsRoute
-  TrainingCertificationTrainingCentresRoute: typeof TrainingCertificationTrainingCentresRoute
-  TrainingCertificationUniversitiesRoute: typeof TrainingCertificationUniversitiesRoute
-  TrainingCertificationVerifyRoute: typeof TrainingCertificationVerifyRoute
-  TrainingCertificationWaitlistRoute: typeof TrainingCertificationWaitlistRoute
+  TrainingCertificationSplatRoute: typeof TrainingCertificationSplatRoute
   AcademyIndexRoute: typeof AcademyIndexRoute
   AutoIndexRoute: typeof AutoIndexRoute
   CompanyIndexRoute: typeof CompanyIndexRoute
@@ -1367,15 +1127,6 @@ export interface RootRouteChildren {
   Eea54CategorySlugRoute: typeof Eea54CategorySlugRoute
   Eea54ProductSlugRoute: typeof Eea54ProductSlugRoute
   Eea54StoreSlugRoute: typeof Eea54StoreSlugRoute
-  TrainingCertificationCoursesSlugRoute: typeof TrainingCertificationCoursesSlugRoute
-  TrainingCertificationProfessionalCertificationsCodeRoute: typeof TrainingCertificationProfessionalCertificationsCodeRoute
-  TrainingCertificationProfessionalCertificationsWaitlistRoute: typeof TrainingCertificationProfessionalCertificationsWaitlistRoute
-  TrainingCertificationProgrammesSlugRoute: typeof TrainingCertificationProgrammesSlugRoute
-  TrainingCertificationWorkplaceApplyRoute: typeof TrainingCertificationWorkplaceApplyRoute
-  TrainingCertificationWorkplaceDocumentsRoute: typeof TrainingCertificationWorkplaceDocumentsRoute
-  TrainingCertificationCoursesIndexRoute: typeof TrainingCertificationCoursesIndexRoute
-  TrainingCertificationProfessionalCertificationsIndexRoute: typeof TrainingCertificationProfessionalCertificationsIndexRoute
-  TrainingCertificationWorkplaceIndexRoute: typeof TrainingCertificationWorkplaceIndexRoute
   ApiPublicCronElectricityRequeryRoute: typeof ApiPublicCronElectricityRequeryRoute
   ApiPublicGatewayWebhookRoute: typeof ApiPublicGatewayWebhookRoute
   ApiPublicVtpassWebhookRoute: typeof ApiPublicVtpassWebhookRoute
@@ -1663,25 +1414,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AcademyIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/academy/login': {
-      id: '/academy/login'
-      path: '/academy/login'
-      fullPath: '/academy/login'
-      preLoaderRoute: typeof AcademyLoginRouteImport
+    '/academy/$': {
+      id: '/academy/$'
+      path: '/academy/$'
+      fullPath: '/academy/$'
+      preLoaderRoute: typeof AcademySplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/academy/register': {
-      id: '/academy/register'
-      path: '/academy/register'
-      fullPath: '/academy/register'
-      preLoaderRoute: typeof AcademyRegisterRouteImport
+    '/academy/about': {
+      id: '/academy/about'
+      path: '/academy/about'
+      fullPath: '/academy/about'
+      preLoaderRoute: typeof AcademyAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/academy/reset-password': {
-      id: '/academy/reset-password'
-      path: '/academy/reset-password'
-      fullPath: '/academy/reset-password'
-      preLoaderRoute: typeof AcademyResetPasswordRouteImport
+    '/academy/contact': {
+      id: '/academy/contact'
+      path: '/academy/contact'
+      fullPath: '/academy/contact'
+      preLoaderRoute: typeof AcademyContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/corporate': {
+      id: '/academy/corporate'
+      path: '/academy/corporate'
+      fullPath: '/academy/corporate'
+      preLoaderRoute: typeof AcademyCorporateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/join': {
+      id: '/academy/join'
+      path: '/academy/join'
+      fullPath: '/academy/join'
+      preLoaderRoute: typeof AcademyJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/partner': {
+      id: '/academy/partner'
+      path: '/academy/partner'
+      fullPath: '/academy/partner'
+      preLoaderRoute: typeof AcademyPartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/partnerships': {
+      id: '/academy/partnerships'
+      path: '/academy/partnerships'
+      fullPath: '/academy/partnerships'
+      preLoaderRoute: typeof AcademyPartnershipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/privacy': {
+      id: '/academy/privacy'
+      path: '/academy/privacy'
+      fullPath: '/academy/privacy'
+      preLoaderRoute: typeof AcademyPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/programmes': {
+      id: '/academy/programmes'
+      path: '/academy/programmes'
+      fullPath: '/academy/programmes'
+      preLoaderRoute: typeof AcademyProgrammesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/scholarship': {
+      id: '/academy/scholarship'
+      path: '/academy/scholarship'
+      fullPath: '/academy/scholarship'
+      preLoaderRoute: typeof AcademyScholarshipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/workplace': {
+      id: '/academy/workplace'
+      path: '/academy/workplace'
+      fullPath: '/academy/workplace'
+      preLoaderRoute: typeof AcademyWorkplaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/sophia': {
@@ -1866,131 +1673,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrainingCertificationIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/training-certification/corporate': {
-      id: '/training-certification/corporate'
-      path: '/training-certification/corporate'
-      fullPath: '/training-certification/corporate'
-      preLoaderRoute: typeof TrainingCertificationCorporateRouteImport
+    '/training-certification/$': {
+      id: '/training-certification/$'
+      path: '/training-certification/$'
+      fullPath: '/training-certification/$'
+      preLoaderRoute: typeof TrainingCertificationSplatRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/cpd': {
-      id: '/training-certification/cpd'
-      path: '/training-certification/cpd'
-      fullPath: '/training-certification/cpd'
-      preLoaderRoute: typeof TrainingCertificationCpdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/policies': {
-      id: '/training-certification/policies'
-      path: '/training-certification/policies'
-      fullPath: '/training-certification/policies'
-      preLoaderRoute: typeof TrainingCertificationPoliciesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/schools': {
-      id: '/training-certification/schools'
-      path: '/training-certification/schools'
-      fullPath: '/training-certification/schools'
-      preLoaderRoute: typeof TrainingCertificationSchoolsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/training-centres': {
-      id: '/training-certification/training-centres'
-      path: '/training-certification/training-centres'
-      fullPath: '/training-certification/training-centres'
-      preLoaderRoute: typeof TrainingCertificationTrainingCentresRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/universities': {
-      id: '/training-certification/universities'
-      path: '/training-certification/universities'
-      fullPath: '/training-certification/universities'
-      preLoaderRoute: typeof TrainingCertificationUniversitiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/verify': {
-      id: '/training-certification/verify'
-      path: '/training-certification/verify'
-      fullPath: '/training-certification/verify'
-      preLoaderRoute: typeof TrainingCertificationVerifyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/waitlist': {
-      id: '/training-certification/waitlist'
-      path: '/training-certification/waitlist'
-      fullPath: '/training-certification/waitlist'
-      preLoaderRoute: typeof TrainingCertificationWaitlistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/academy/applications': {
-      id: '/_authenticated/academy/applications'
-      path: '/academy/applications'
-      fullPath: '/academy/applications'
-      preLoaderRoute: typeof AuthenticatedAcademyApplicationsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academy/certifications': {
-      id: '/_authenticated/academy/certifications'
-      path: '/academy/certifications'
-      fullPath: '/academy/certifications'
-      preLoaderRoute: typeof AuthenticatedAcademyCertificationsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academy/cpd': {
-      id: '/_authenticated/academy/cpd'
-      path: '/academy/cpd'
-      fullPath: '/academy/cpd'
-      preLoaderRoute: typeof AuthenticatedAcademyCpdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academy/dashboard': {
-      id: '/_authenticated/academy/dashboard'
-      path: '/academy/dashboard'
-      fullPath: '/academy/dashboard'
-      preLoaderRoute: typeof AuthenticatedAcademyDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academy/documents': {
-      id: '/_authenticated/academy/documents'
-      path: '/academy/documents'
-      fullPath: '/academy/documents'
-      preLoaderRoute: typeof AuthenticatedAcademyDocumentsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academy/payments': {
-      id: '/_authenticated/academy/payments'
-      path: '/academy/payments'
-      fullPath: '/academy/payments'
-      preLoaderRoute: typeof AuthenticatedAcademyPaymentsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academy/profile': {
-      id: '/_authenticated/academy/profile'
-      path: '/academy/profile'
-      fullPath: '/academy/profile'
-      preLoaderRoute: typeof AuthenticatedAcademyProfileRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academy/programmes': {
-      id: '/_authenticated/academy/programmes'
-      path: '/academy/programmes'
-      fullPath: '/academy/programmes'
-      preLoaderRoute: typeof AuthenticatedAcademyProgrammesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academy/skills-passport': {
-      id: '/_authenticated/academy/skills-passport'
-      path: '/academy/skills-passport'
-      fullPath: '/academy/skills-passport'
-      preLoaderRoute: typeof AuthenticatedAcademySkillsPassportRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/academy/support': {
-      id: '/_authenticated/academy/support'
-      path: '/academy/support'
-      fullPath: '/academy/support'
-      preLoaderRoute: typeof AuthenticatedAcademySupportRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/lead-alert': {
       id: '/api/public/lead-alert'
@@ -2020,69 +1708,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Eea54StoreSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/training-certification/courses/': {
-      id: '/training-certification/courses/'
-      path: '/training-certification/courses'
-      fullPath: '/training-certification/courses/'
-      preLoaderRoute: typeof TrainingCertificationCoursesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/courses/$slug': {
-      id: '/training-certification/courses/$slug'
-      path: '/training-certification/courses/$slug'
-      fullPath: '/training-certification/courses/$slug'
-      preLoaderRoute: typeof TrainingCertificationCoursesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/professional-certifications/': {
-      id: '/training-certification/professional-certifications/'
-      path: '/training-certification/professional-certifications'
-      fullPath: '/training-certification/professional-certifications/'
-      preLoaderRoute: typeof TrainingCertificationProfessionalCertificationsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/professional-certifications/$code': {
-      id: '/training-certification/professional-certifications/$code'
-      path: '/training-certification/professional-certifications/$code'
-      fullPath: '/training-certification/professional-certifications/$code'
-      preLoaderRoute: typeof TrainingCertificationProfessionalCertificationsCodeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/professional-certifications/waitlist': {
-      id: '/training-certification/professional-certifications/waitlist'
-      path: '/training-certification/professional-certifications/waitlist'
-      fullPath: '/training-certification/professional-certifications/waitlist'
-      preLoaderRoute: typeof TrainingCertificationProfessionalCertificationsWaitlistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/programmes/$slug': {
-      id: '/training-certification/programmes/$slug'
-      path: '/training-certification/programmes/$slug'
-      fullPath: '/training-certification/programmes/$slug'
-      preLoaderRoute: typeof TrainingCertificationProgrammesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/workplace/': {
-      id: '/training-certification/workplace/'
-      path: '/training-certification/workplace'
-      fullPath: '/training-certification/workplace/'
-      preLoaderRoute: typeof TrainingCertificationWorkplaceIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/workplace/apply': {
-      id: '/training-certification/workplace/apply'
-      path: '/training-certification/workplace/apply'
-      fullPath: '/training-certification/workplace/apply'
-      preLoaderRoute: typeof TrainingCertificationWorkplaceApplyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/training-certification/workplace/documents': {
-      id: '/training-certification/workplace/documents'
-      path: '/training-certification/workplace/documents'
-      fullPath: '/training-certification/workplace/documents'
-      preLoaderRoute: typeof TrainingCertificationWorkplaceDocumentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/cron/electricity-requery': {
       id: '/api/public/cron/electricity-requery'
       path: '/api/public/cron/electricity-requery'
@@ -2110,33 +1735,11 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
-  AuthenticatedAcademyApplicationsRoute: typeof AuthenticatedAcademyApplicationsRoute
-  AuthenticatedAcademyCertificationsRoute: typeof AuthenticatedAcademyCertificationsRoute
-  AuthenticatedAcademyCpdRoute: typeof AuthenticatedAcademyCpdRoute
-  AuthenticatedAcademyDashboardRoute: typeof AuthenticatedAcademyDashboardRoute
-  AuthenticatedAcademyDocumentsRoute: typeof AuthenticatedAcademyDocumentsRoute
-  AuthenticatedAcademyPaymentsRoute: typeof AuthenticatedAcademyPaymentsRoute
-  AuthenticatedAcademyProfileRoute: typeof AuthenticatedAcademyProfileRoute
-  AuthenticatedAcademyProgrammesRoute: typeof AuthenticatedAcademyProgrammesRoute
-  AuthenticatedAcademySkillsPassportRoute: typeof AuthenticatedAcademySkillsPassportRoute
-  AuthenticatedAcademySupportRoute: typeof AuthenticatedAcademySupportRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
-  AuthenticatedAcademyApplicationsRoute: AuthenticatedAcademyApplicationsRoute,
-  AuthenticatedAcademyCertificationsRoute:
-    AuthenticatedAcademyCertificationsRoute,
-  AuthenticatedAcademyCpdRoute: AuthenticatedAcademyCpdRoute,
-  AuthenticatedAcademyDashboardRoute: AuthenticatedAcademyDashboardRoute,
-  AuthenticatedAcademyDocumentsRoute: AuthenticatedAcademyDocumentsRoute,
-  AuthenticatedAcademyPaymentsRoute: AuthenticatedAcademyPaymentsRoute,
-  AuthenticatedAcademyProfileRoute: AuthenticatedAcademyProfileRoute,
-  AuthenticatedAcademyProgrammesRoute: AuthenticatedAcademyProgrammesRoute,
-  AuthenticatedAcademySkillsPassportRoute:
-    AuthenticatedAcademySkillsPassportRoute,
-  AuthenticatedAcademySupportRoute: AuthenticatedAcademySupportRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -2180,9 +1783,17 @@ const rootRouteChildren: RootRouteChildren = {
   TechnologyRoute: TechnologyRoute,
   TradingRoute: TradingRoute,
   TrainingRoute: TrainingRoute,
-  AcademyLoginRoute: AcademyLoginRoute,
-  AcademyRegisterRoute: AcademyRegisterRoute,
-  AcademyResetPasswordRoute: AcademyResetPasswordRoute,
+  AcademySplatRoute: AcademySplatRoute,
+  AcademyAboutRoute: AcademyAboutRoute,
+  AcademyContactRoute: AcademyContactRoute,
+  AcademyCorporateRoute: AcademyCorporateRoute,
+  AcademyJoinRoute: AcademyJoinRoute,
+  AcademyPartnerRoute: AcademyPartnerRoute,
+  AcademyPartnershipsRoute: AcademyPartnershipsRoute,
+  AcademyPrivacyRoute: AcademyPrivacyRoute,
+  AcademyProgrammesRoute: AcademyProgrammesRoute,
+  AcademyScholarshipRoute: AcademyScholarshipRoute,
+  AcademyWorkplaceRoute: AcademyWorkplaceRoute,
   ApiSophiaRoute: ApiSophiaRoute,
   AutoIdRoute: AutoIdRoute,
   AutoAboutRoute: AutoAboutRoute,
@@ -2203,16 +1814,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolutionsSlugRoute: SolutionsSlugRoute,
   SolutionsCleanMobilityRoute: SolutionsCleanMobilityRoute,
   SophiaThreadIdRoute: SophiaThreadIdRoute,
-  TrainingCertificationCorporateRoute: TrainingCertificationCorporateRoute,
-  TrainingCertificationCpdRoute: TrainingCertificationCpdRoute,
-  TrainingCertificationPoliciesRoute: TrainingCertificationPoliciesRoute,
-  TrainingCertificationSchoolsRoute: TrainingCertificationSchoolsRoute,
-  TrainingCertificationTrainingCentresRoute:
-    TrainingCertificationTrainingCentresRoute,
-  TrainingCertificationUniversitiesRoute:
-    TrainingCertificationUniversitiesRoute,
-  TrainingCertificationVerifyRoute: TrainingCertificationVerifyRoute,
-  TrainingCertificationWaitlistRoute: TrainingCertificationWaitlistRoute,
+  TrainingCertificationSplatRoute: TrainingCertificationSplatRoute,
   AcademyIndexRoute: AcademyIndexRoute,
   AutoIndexRoute: AutoIndexRoute,
   CompanyIndexRoute: CompanyIndexRoute,
@@ -2224,23 +1826,6 @@ const rootRouteChildren: RootRouteChildren = {
   Eea54CategorySlugRoute: Eea54CategorySlugRoute,
   Eea54ProductSlugRoute: Eea54ProductSlugRoute,
   Eea54StoreSlugRoute: Eea54StoreSlugRoute,
-  TrainingCertificationCoursesSlugRoute: TrainingCertificationCoursesSlugRoute,
-  TrainingCertificationProfessionalCertificationsCodeRoute:
-    TrainingCertificationProfessionalCertificationsCodeRoute,
-  TrainingCertificationProfessionalCertificationsWaitlistRoute:
-    TrainingCertificationProfessionalCertificationsWaitlistRoute,
-  TrainingCertificationProgrammesSlugRoute:
-    TrainingCertificationProgrammesSlugRoute,
-  TrainingCertificationWorkplaceApplyRoute:
-    TrainingCertificationWorkplaceApplyRoute,
-  TrainingCertificationWorkplaceDocumentsRoute:
-    TrainingCertificationWorkplaceDocumentsRoute,
-  TrainingCertificationCoursesIndexRoute:
-    TrainingCertificationCoursesIndexRoute,
-  TrainingCertificationProfessionalCertificationsIndexRoute:
-    TrainingCertificationProfessionalCertificationsIndexRoute,
-  TrainingCertificationWorkplaceIndexRoute:
-    TrainingCertificationWorkplaceIndexRoute,
   ApiPublicCronElectricityRequeryRoute: ApiPublicCronElectricityRequeryRoute,
   ApiPublicGatewayWebhookRoute: ApiPublicGatewayWebhookRoute,
   ApiPublicVtpassWebhookRoute: ApiPublicVtpassWebhookRoute,

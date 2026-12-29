@@ -1,0 +1,99 @@
+/* GET Academy Africa Phase One styles, from the owner's package; scoped to .gaa. */
+.gaa{--navy:#0E2A5C;--navy2:#0B2147;--ink:#16202E;--mut:#4A5565;--line:#DCE2EA;--soft:#F4F6F9;--bg:#fff;--ok:#15803d;--warn:#8a5a00;--r:12px;--max:1200px}
+.gaa{margin:0;font-size:17px;line-height:1.6;font-family:inherit;color:var(--ink);background:var(--bg)}
+.gaa a{color:var(--navy)}
+.gaa a:hover{color:var(--navy2)}
+.gaa img{max-width:100%;display:block}
+.gaa .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.gaa .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:16px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}
+.gaa .btn.pri{background:var(--navy);color:#fff}
+.gaa .btn.pri:hover{background:var(--navy2);color:#fff}
+.gaa .btn:hover{background:var(--soft)}
+.gaa .ga-band{padding:56px 0}
+.gaa .ga-band.soft{background:var(--soft)}
+.gaa .ga-band.tight{padding:36px 0}
+.gaa h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em;color:var(--navy2)}
+.gaa h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 12px;color:var(--navy2)}
+.gaa h3{font-size:19px;margin:0 0 6px}
+.gaa .kicker{font-weight:700;color:var(--navy);margin:0 0 6px;font-size:15px}
+.gaa .sub{color:var(--mut);margin:0 0 20px}
+.gaa .lead{font-size:19px;color:var(--ink);max-width:62ch}
+.gaa .ga-muted{color:var(--mut)}
+.gaa .small{font-size:15px;color:var(--mut)}
+.gaa .ga-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.gaa .ga-hero figure{margin:0}
+.gaa .ga-hero img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+.gaa figure{position:relative}
+.gaa figcaption.cap{position:absolute;right:8px;bottom:8px;font-size:12px;line-height:1;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.94);color:#1f2937}
+.gaa .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media(max-width:860px){.gaa .ga-hero{grid-template-columns:1fr}
+.gaa .ga-hero figure{order:-1}}
+.gaa .grid{display:grid;gap:18px}
+.gaa .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gaa .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gaa .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:960px){.gaa .g3,.gaa .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.gaa .g2,.gaa .g3,.gaa .g4{grid-template-columns:1fr}}
+.gaa .card{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.gaa .card.img{padding:0;overflow:hidden}
+.gaa .card.img .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gaa .card.img figure{margin:0}
+.gaa .card.img img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.gaa .card p{margin:0}
+.gaa .card .act{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px}
+.gaa .chip{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.gaa .chip.launch{background:#E8F5EC;border-color:#BFE3CB;color:#0f5f2e}
+.gaa .chip.dev{background:#FFF6E5;border-color:#F2DDB0;color:#6b4600}
+.gaa .facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;padding:0;list-style:none}
+.gaa .facts li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;background:#fff}
+.gaa .feature{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+@media(max-width:860px){.gaa .feature{grid-template-columns:1fr}}
+.gaa .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.gaa .skills{grid-template-columns:1fr}}
+.gaa .skills div{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff}
+.gaa .skills ul{margin:6px 0 0;padding-left:18px}
+.gaa .skills li{margin:2px 0}
+.gaa .notice{border-left:4px solid var(--navy);background:var(--soft);padding:14px 18px;border-radius:0 10px 10px 0}
+.gaa .list{list-style:none;padding:0;margin:0}
+.gaa .list li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.gaa .list li:first-child{border-top:0}
+.gaa table{border-collapse:collapse;width:100%}
+.gaa th,.gaa td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+.gaa thead th{font-size:14px;color:var(--mut)}
+.gaa .tw{overflow-x:auto}
+.gaa form.f{display:grid;gap:14px;max-width:680px}
+.gaa form.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.gaa form.f .two{grid-template-columns:1fr}}
+.gaa label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.gaa label .opt{font-weight:400;color:var(--mut)}
+.gaa input,.gaa select,.gaa textarea{font-family:inherit;font-size:16px;padding:11px 12px;border:1px solid #9AA6B5;border-radius:10px;min-height:46px;background:#fff;color:var(--ink);width:100%}
+.gaa textarea{min-height:120px;resize:vertical}
+.gaa .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.gaa .check input{width:22px;height:22px;min-height:22px;margin-top:2px;flex:none}
+.gaa .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.gaa .msg{padding:14px 16px;border-radius:10px;margin:0}
+.gaa .msg.ok{background:#E8F5EC;color:#0f5f2e}
+.gaa .msg.err{background:#FDECEC;color:#8a1c1c}
+.gaa .partners .card h3{font-size:18px}
+.gaa .ga-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.gaa .ga-steps li{counter-increment:s;padding:14px 16px 14px 56px;position:relative;border:1px solid var(--line);border-radius:10px;background:#fff}
+.gaa .ga-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+/* Academy menu and footer inside the GET Energy site frame. */
+.gaa{background:var(--bg)}
+.gaa .gaa-sub{background:#fff;border-bottom:1px solid var(--line)}
+.gaa .gaa-subbar{display:flex;align-items:center;gap:12px;min-height:60px}
+.gaa .gaa-name{font-weight:700;color:var(--navy2);text-decoration:none;white-space:nowrap;margin-right:auto}
+.gaa .gaa-sub ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.gaa .gaa-sub ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;color:var(--ink);border-radius:8px;font-size:15px;white-space:nowrap}
+.gaa .gaa-sub ul a:hover{background:var(--soft)}
+.gaa .gaa-sub ul a[aria-current=page]{color:var(--navy);font-weight:700;box-shadow:inset 0 -2px 0 var(--navy)}
+.gaa .gaa-cta{white-space:nowrap}
+@media(max-width:1320px){.gaa .gaa-subbar{flex-wrap:wrap;padding-top:8px;padding-bottom:4px}.gaa .gaa-sub ul{order:3;width:100%;overflow-x:auto;padding-bottom:4px}.gaa .gaa-cta{min-height:40px;padding:8px 16px;font-size:15px}}
+.gaa .gaa-foot{background:var(--navy2);color:#E6ECF5;padding:44px 0 28px}
+.gaa .gaa-foot a{color:#fff;display:inline-block;padding:6px 0}
+.gaa .gaa-foot .btn.pri{padding:10px 20px}
+.gaa .gaa-foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+@media(max-width:760px){.gaa .gaa-foot .cols{grid-template-columns:1fr}}
+.gaa .gaa-foot h2{color:#fff;font-size:17px;margin:0 0 8px}
+.gaa .gaa-foot ul{list-style:none;margin:0;padding:0}
+.gaa .gaa-foot .fine{border-top:1px solid #2B4572;margin-top:24px;padding-top:16px;font-size:14px;color:#B9C6DA}

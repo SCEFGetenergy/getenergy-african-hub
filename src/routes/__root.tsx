@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LegacySite } from "@/legacy/LegacySite";
 import { SiteNotices } from "@/components/site/SiteNotices";
 import legacyCss from "@/legacy/legacy.css?url";
+import academyCss from "@/components/academy-africa/academy-africa.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { ChatLauncher } from "@/components/chat/ChatLauncher";
@@ -106,6 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "stylesheet", href: legacyCss },
+      { rel: "stylesheet", href: academyCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
