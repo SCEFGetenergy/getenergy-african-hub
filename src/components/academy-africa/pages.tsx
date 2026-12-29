@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { AcademyForm } from "./AcademyForm";
-import { ACADEMY_CONTACT, ACADEMY_GROUPS, ACADEMY_IMAGES, FLAGSHIP, FLAGSHIP_ID, PARTNER_KINDS, ROADMAP, type AcademyGroup } from "@/lib/academy-africa";
+import { ACADEMY_CONTACT, ACADEMY_GROUPS, ACADEMY_IMAGES, ADVANCED_ID, FLAGSHIP, FLAGSHIP_ID, PARTNER_KINDS, ROADMAP, WP_OFFERED_NOW, WP_PATHWAY, WP_SPECIALISATIONS, WP_WITHHELD, type AcademyGroup } from "@/lib/academy-africa";
 
 const chipClass = (stage: string) => /priority|available|pilot/i.test(stage) ? "chip launch" : /development|awaiting/i.test(stage) ? "chip dev" : "chip";
 const wa = `https://wa.me/${ACADEMY_CONTACT.whatsapp}`;
@@ -43,9 +43,9 @@ export function HomePage() {
         <div>
           <p className="kicker">Featured training</p>
           <h2>Basic Workplace Productivity Essentials</h2>
-          <p>Our flagship programme: the practical skills employers expect from day one, for graduates, job seekers, NYSC corps members in Nigeria, employees and entrepreneurs.</p>
+          <p>The first stage of our Workplace Productivity Academy: the practical skills employers expect from day one, for graduates, job seekers, NYSC corps members in Nigeria, employees and entrepreneurs. Four professional levels are in development.</p>
           <ul className="facts">{FLAGSHIP.facts.map((f) => <li key={f}>{f}</li>)}</ul>
-          <div className="ctas"><Link className="btn pri" to="/academy/join" search={{ interest: FLAGSHIP_ID }}>Join the Waiting List</Link><Link className="btn" to="/academy/workplace">See the 16 skills</Link></div>
+          <div className="ctas"><Link className="btn pri" to="/academy/join" search={{ interest: FLAGSHIP_ID }}>Join the Waiting List</Link><Link className="btn" to="/academy/workplace">Explore Workplace Productivity</Link></div>
         </div>
         <Figure src={ACADEMY_IMAGES.wp} card />
       </div></div>
@@ -105,16 +105,57 @@ export function WorkplacePage() {
   return (
     <>
       <Feature side={<Figure src={ACADEMY_IMAGES.direct} card eager />}>
-        <p className="kicker">Flagship programme · Priority launch: join the waiting list</p>
-        <h1>Basic Workplace Productivity Essentials</h1>
-        <p className="lead">16 practical skills. 4 weeks. 16 training hours. 8 practical sessions.</p>
-        <p>Designed for graduates, job seekers, NYSC corps members in Nigeria, employees and entrepreneurs.</p>
-        <div className="ctas"><Link className="btn pri" to="/academy/join" search={{ interest: FLAGSHIP_ID }}>Join the Waiting List</Link><Link className="btn" to="/academy/scholarship">Register Scholarship Interest</Link><Link className="btn" to="/academy/corporate">Request Corporate Training</Link></div>
+        <p className="kicker">Flagship training division · GET Academy Africa</p>
+        <h1>Workplace Productivity Academy</h1>
+        <p className="lead"><strong>From individual effectiveness to organisational excellence.</strong></p>
+        <p>Develop practical skills to improve performance, efficiency, communication, leadership and business outcomes across every industry, for individuals, businesses and government institutions.</p>
+        <div className="ctas">
+          <a className="btn pri" href="#basic">Explore Basic Essentials</a>
+          <a className="btn" href="#pathway" onClick={() => { const d = document.getElementById("pathway"); if (d instanceof HTMLDetailsElement) d.open = true; }}>View Professional Development Pathway</a>
+          <Link className="btn" to="/academy/join" search={{ interest: ADVANCED_ID }}>Register Interest in Advanced Training</Link>
+          <Link className="btn" to="/academy/corporate">Request Organisational Training</Link>
+        </div>
       </Feature>
-      <div className="ga-band soft"><div className="wrap"><h2>The 16 skills you will practise</h2>
+
+      <div className="ga-band soft"><div className="wrap">
+        <h2>Professional development pathway</h2>
+        <p className="sub">Five stages, introduced progressively. Only Basic Essentials is open for the initial training intake, as a free waiting list.</p>
+        <details className="wp-more" id="pathway">
+          <summary>See the five stages, from Basic to Level 4</summary>
+          <div className="tw" tabIndex={0} role="region" aria-label="Workplace Productivity certification pathway"><table>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Programme</th><th scope="col">Target participants</th><th scope="col">Launch status</th></tr></thead>
+            <tbody>{WP_PATHWAY.map((r) => <tr key={r.stage}><td>{r.stage}</td><td>{r.programme}</td><td>{r.who}</td><td><span className={r.stage === "Basic" ? "chip launch" : "chip dev"}>{r.status}</span></td></tr>)}</tbody>
+          </table></div>
+          <p className="small">The professional certification names are proposed and remain so until the necessary approvals are secured. Enrolment, examinations and fees for Levels 1–4 are not open.</p>
+          <div className="ctas"><Link className="btn" to="/academy/join" search={{ interest: ADVANCED_ID }}>Register Interest in Advanced Training</Link></div>
+        </details>
+        <details className="wp-more">
+          <summary>See the proposed industry specialisations</summary>
+          <ul className="wp-spec">{WP_SPECIALISATIONS.map((x) => <li key={x}>{x}</li>)}</ul>
+          <p className="small">Proposed specialist categories. Each opens only when instructors and curriculum are confirmed.</p>
+        </details>
+      </div></div>
+
+      <div className="ga-band"><div className="wrap grid g2">
+        <div className="card"><h3>Available now</h3><ul>{WP_OFFERED_NOW.map((x) => <li key={x}>{x}</li>)}</ul>
+          <div className="act"><Link className="btn" to="/academy/join" search={{ kind: "webinar", interest: "workplace" }}>Tell me about webinars</Link><Link className="btn" to="/academy/partner" search={{ as: "teach" }}>Instructor or curriculum partner</Link><Link className="btn" to="/academy/partner" search={{ as: "certification_partner" }}>Certification body partner</Link></div></div>
+        <div className="card"><h3>Not available yet</h3><p>Until instructors, curriculum validation and certification arrangements are confirmed, we do not offer:</p><ul>{WP_WITHHELD.map((x) => <li key={x}>{x}</li>)}</ul></div>
+      </div></div>
+
+      <div className="ga-band soft" id="basic"><div className="wrap feature">
+        <div>
+          <p className="kicker">Basic stage · Priority launch: join the waiting list</p>
+          <h2>Basic Workplace Productivity Essentials</h2>
+          <p className="lead">16 practical skills. 4 weeks. 16 training hours. 8 practical sessions.</p>
+          <p>Designed for graduates, job seekers, NYSC corps members in Nigeria, employees and entrepreneurs.</p>
+          <div className="ctas"><Link className="btn pri" to="/academy/join" search={{ interest: FLAGSHIP_ID }}>Join the Waiting List</Link><Link className="btn" to="/academy/scholarship">Register Scholarship Interest</Link></div>
+        </div>
+        <Figure src={ACADEMY_IMAGES.wp} card />
+      </div></div>
+      <div className="ga-band"><div className="wrap"><h2>The 16 skills you will practise</h2>
         <div className="skills">{FLAGSHIP.skills.map(([h, items]) => <div key={h}><h3>{h}</h3><ul>{items.map((i) => <li key={i}>{i}</li>)}</ul></div>)}</div>
       </div></div>
-      <div className="ga-band"><div className="wrap grid g2">
+      <div className="ga-band soft"><div className="wrap grid g2">
         <div><h2>Certificate</h2><p>{FLAGSHIP.certificate}</p></div>
         <div><h2>How it will work</h2><ol className="ga-steps"><li>Join the waiting list today. It is free.</li><li>When the programme is confirmed, we email you the dates, venue, fees and how to register.</li><li>Learn through 8 practical sessions over 4 weeks.</li><li>Complete the requirements to receive your Certificate of Completion.</li></ol></div>
       </div></div>

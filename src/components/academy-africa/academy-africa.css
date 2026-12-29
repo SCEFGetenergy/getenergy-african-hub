@@ -97,3 +97,8 @@
 .gaa .gaa-foot h2{color:#fff;font-size:17px;margin:0 0 8px}
 .gaa .gaa-foot ul{list-style:none;margin:0;padding:0}
 .gaa .gaa-foot .fine{border-top:1px solid #2B4572;margin-top:24px;padding-top:16px;font-size:14px;color:#B9C6DA}
+.gaa .wp-more{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:0 18px;margin-top:14px}
+.gaa .wp-more summary{cursor:pointer;font-weight:700;min-height:52px;display:flex;align-items:center;color:var(--navy2)}
+.gaa .wp-more[open]{padding-bottom:18px}
+.gaa .wp-spec{columns:2;column-gap:28px;margin:0 0 8px;padding-left:20px}
+@media(max-width:640px){.gaa .wp-spec{columns:1}}

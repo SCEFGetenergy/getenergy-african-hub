@@ -18,12 +18,14 @@ export const ACADEMY_CONTACT = {
 };
 
 export const FLAGSHIP_ID = "basic-workplace-productivity-essentials";
+/** Waiting list for the proposed professional levels (owner, 29 Dec 2026). */
+export const ADVANCED_ID = "workplace-productivity-professional-levels";
 
 export type AcademyGroup = { id: string; name: string; offering: string; stage: string; summary: string; image: string; programmes: { id: string; title: string; label: string }[] };
 
 export const ACADEMY_GROUPS: AcademyGroup[] = [
   { id: "workplace", name: "Workplace Productivity", offering: "Basic Workplace Productivity Essentials", stage: "Priority launch", summary: "Practical office, business and career skills for your first job or business.", image: wp.url,
-    programmes: [{ id: FLAGSHIP_ID, title: "Basic Workplace Productivity Essentials", label: "Register interest" }] },
+    programmes: [{ id: FLAGSHIP_ID, title: "Basic Workplace Productivity Essentials", label: "Register interest" }, { id: ADVANCED_ID, title: "Professional development pathway (Levels 1–4)", label: "In development" }] },
   { id: "ai", name: "AI & Digital Skills", offering: "AI tools for everyday work and business", stage: "Register interest", summary: "Use AI and digital tools safely to plan, write, analyse and report.", image: exam.url,
     programmes: [{ id: "ai-and-digital-tools-for-green-business", title: "AI & Digital Tools for Green Business", label: "Register interest" }] },
   { id: "business", name: "Entrepreneurship & Business", offering: "Business and financial fundamentals", stage: "Register interest", summary: "Start, cost, sell and fund a small business with confidence.", image: direct.url,
@@ -43,6 +45,32 @@ export const FLAGSHIP = {
   ] as [string, string[]][],
   certificate: "A GET Academy Certificate of Completion, once the training, instructors and completion requirements are confirmed. No external accreditation or professional recognition is claimed.",
 };
+
+/** Workplace Productivity Academy: certification pathway. Professional names stay proposed until approvals are secured. */
+export const WP_PATHWAY: { stage: string; programme: string; who: string; status: string }[] = [
+  { stage: "Basic", programme: "Workplace Productivity Essentials", who: "Graduates, NYSC members, job seekers", status: "Join waiting list" },
+  { stage: "Level 1", programme: "Certified Workplace Productivity Associate (CWPA)", who: "Junior employees", status: "In development" },
+  { stage: "Level 2", programme: "Certified Workplace Productivity Professional (CWPP)", who: "Supervisors and team leaders", status: "In development" },
+  { stage: "Level 3", programme: "Certified Workplace Productivity Manager (CWPM)", who: "Managers and departmental heads", status: "In development" },
+  { stage: "Level 4", programme: "Certified Workplace Productivity Executive (CWPE)", who: "Executives, CEOs and business owners", status: "In development" },
+];
+
+/** Proposed industry-specific specialisations. */
+export const WP_SPECIALISATIONS = [
+  "Office and Digital Workplace Productivity", "Technical and Blue-Collar Workplace Productivity", "Government and Public Sector Productivity",
+  "Corporate and Institutional Productivity", "Entrepreneurship and SME Productivity", "Energy and Green Economy Productivity",
+  "EV, Mobility and Automotive Productivity", "Manufacturing and Industrial Productivity", "Sales and Customer Service Productivity",
+  "AI-Enabled Workplace Productivity",
+];
+
+export const WP_OFFERED_NOW = [
+  "Basic Workplace Productivity Essentials (waiting list)", "Workplace productivity webinars", "Corporate and government training enquiries",
+  "Professional development waiting lists", "Instructor and curriculum development partnerships", "Certification body partnerships",
+];
+
+export const WP_WITHHELD = [
+  "Professional certification enrolment", "Examination registration", "Certification fees", "Accreditation claims", "Professional designation issuance",
+];
 
 /** [kind, who, call to action, what it means] */
 export const PARTNER_KINDS: [string, string, string, string][] = [

@@ -11,7 +11,8 @@ Never present plans as achievements; never guarantee availability, savings, retu
 
 ## Academy (/academy) — GET Academy Africa, Phase One
 GET Academy Africa is a subsidiary of GET Energy Trading Services Ltd. Phase One is a free waiting list only: no dates, venues, fees, intakes, exams or scholarships are open, and fees and dates are published only when a programme is confirmed. No accreditation or professional recognition is claimed.
-Flagship: Basic Workplace Productivity Essentials (/academy/workplace) — 16 practical skills, 4 weeks, 16 training hours, 8 practical sessions; for graduates, job seekers, NYSC corps members, employees and entrepreneurs; GET Academy Certificate of Completion once requirements are confirmed.
+Workplace Productivity Academy (/academy/workplace) is the flagship division. Proposed pathway (names proposed until approvals; Levels 1–4 in development, no enrolment, exams, fees or designations): Level 1 CWPA (junior employees), Level 2 CWPP (supervisors), Level 3 CWPM (managers), Level 4 CWPE (executives/owners); plus ten proposed industry specialisations. Only Basic is promoted.
+Flagship: Basic Workplace Productivity Essentials — 16 practical skills, 4 weeks, 16 training hours, 8 practical sessions; for graduates, job seekers, NYSC corps members, employees and entrepreneurs; GET Academy Certificate of Completion once requirements are confirmed.
 Five skills categories (/academy/programmes): Workplace Productivity (priority launch); AI & Digital Skills (register interest); Entrepreneurship & Business (register interest); Green Energy & Mobility (partner recruitment); HSE, ESG & Sustainability (in development).
 Pages: waiting list /academy/join, scholarship interest /academy/scholarship (none open yet), corporate training /academy/corporate, partnerships /academy/partnerships and /academy/partner, contact /academy/contact (academy.getenergy@gmail.com, WhatsApp +234 818 074 2835).
 
