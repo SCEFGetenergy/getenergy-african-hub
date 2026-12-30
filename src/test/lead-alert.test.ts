@@ -42,6 +42,25 @@ describe("lead alert email", () => {
     );
   });
 
+  it("identifies Academy waiting-list entries in the owner email", async () => {
+    fixture.rows = {
+      service_requests: {
+        request_type: "academy-waitlist",
+        service_name: "GET Academy Africa: Join the waiting list",
+        details: { lines: ["Programme: Basic Workplace Productivity Essentials"] },
+      },
+    };
+    const response = await call();
+    expect(response.status).toBe(200);
+    expect(notifyOwner).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: "New Academy waiting-list entry GE-TEST-1",
+        text: expect.stringContaining("Programme: Basic Workplace Productivity Essentials"),
+      }),
+      expect.objectContaining({ idempotencyKey: "lead-owner-service_requests-1" }),
+    );
+  });
+
   it("reports owner notification failure without deleting the request", async () => {
     notifyOwner.mockResolvedValue({ sent: false, reason: "rate_limited", message: "Hourly allowance reached" });
     const response = await call();

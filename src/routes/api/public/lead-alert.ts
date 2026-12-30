@@ -24,7 +24,9 @@ function compose(table: string, row: Lead) {
       ];
   const leadEmail = String((isElec ? row["email"] : row["contact_email"]) ?? "").trim();
   const replyTo = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(leadEmail) ? leadEmail : undefined;
-  return { subject: `New GET Energy request ${ref}`, text: lines.join("\n"), replyTo };
+  const isAcademyWaitlist = table === "service_requests" && row["request_type"] === "academy-waitlist";
+  const subject = isAcademyWaitlist ? `New Academy waiting-list entry ${ref}` : `New GET Energy request ${ref}`;
+  return { subject, text: lines.join("\n"), replyTo };
 }
 
 export const Route = createFileRoute("/api/public/lead-alert")({
