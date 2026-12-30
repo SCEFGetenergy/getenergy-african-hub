@@ -27,6 +27,7 @@ import { Route as EnergySavingEquipmentRouteImport } from './routes/energy-savin
 import { Route as EnergyTransitionRouteImport } from './routes/energy-transition'
 import { Route as EvRouteImport } from './routes/ev'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as GetElectricityRouteImport } from './routes/get-electricity'
 import { Route as GetFuelRouteImport } from './routes/get-fuel'
 import { Route as GreenEnergyRouteImport } from './routes/green-energy'
@@ -40,6 +41,7 @@ import { Route as PowerAsAServiceRouteImport } from './routes/power-as-a-service
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RequestEnergyQuoteRouteImport } from './routes/request-energy-quote'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SmartMeteringRouteImport } from './routes/smart-metering'
 import { Route as SolarPowerRouteImport } from './routes/solar-power'
 import { Route as TeamInviteRouteImport } from './routes/team-invite'
@@ -58,6 +60,7 @@ import { Route as AcademyPartnerRouteImport } from './routes/academy.partner'
 import { Route as AcademyPartnershipsRouteImport } from './routes/academy.partnerships'
 import { Route as AcademyPrivacyRouteImport } from './routes/academy.privacy'
 import { Route as AcademyProgrammesRouteImport } from './routes/academy.programmes'
+import { Route as AcademyResetPasswordRouteImport } from './routes/academy.reset-password'
 import { Route as AcademyScholarshipRouteImport } from './routes/academy.scholarship'
 import { Route as AcademyWorkplaceRouteImport } from './routes/academy.workplace'
 import { Route as ApiSophiaRouteImport } from './routes/api/sophia'
@@ -184,6 +187,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GetElectricityRoute = GetElectricityRouteImport.update({
   id: '/get-electricity',
   path: '/get-electricity',
@@ -247,6 +255,11 @@ const RegisterRoute = RegisterRouteImport.update({
 const RequestEnergyQuoteRoute = RequestEnergyQuoteRouteImport.update({
   id: '/request-energy-quote',
   path: '/request-energy-quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SmartMeteringRoute = SmartMeteringRouteImport.update({
@@ -337,6 +350,11 @@ const AcademyPrivacyRoute = AcademyPrivacyRouteImport.update({
 const AcademyProgrammesRoute = AcademyProgrammesRouteImport.update({
   id: '/academy/programmes',
   path: '/academy/programmes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyResetPasswordRoute = AcademyResetPasswordRouteImport.update({
+  id: '/academy/reset-password',
+  path: '/academy/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AcademyScholarshipRoute = AcademyScholarshipRouteImport.update({
@@ -542,6 +560,7 @@ export interface FileRoutesByFullPath {
   '/energy-transition': typeof EnergyTransitionRoute
   '/ev': typeof EvRoute
   '/faq': typeof FaqRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/get-electricity': typeof GetElectricityRoute
   '/get-fuel': typeof GetFuelRoute
   '/green-energy': typeof GreenEnergyRoute
@@ -555,6 +574,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRoute
   '/register': typeof RegisterRoute
   '/request-energy-quote': typeof RequestEnergyQuoteRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/smart-metering': typeof SmartMeteringRoute
   '/solar-power': typeof SolarPowerRoute
   '/team-invite': typeof TeamInviteRoute
@@ -572,6 +592,7 @@ export interface FileRoutesByFullPath {
   '/academy/partnerships': typeof AcademyPartnershipsRoute
   '/academy/privacy': typeof AcademyPrivacyRoute
   '/academy/programmes': typeof AcademyProgrammesRoute
+  '/academy/reset-password': typeof AcademyResetPasswordRoute
   '/academy/scholarship': typeof AcademyScholarshipRoute
   '/academy/workplace': typeof AcademyWorkplaceRoute
   '/api/sophia': typeof ApiSophiaRoute
@@ -628,6 +649,7 @@ export interface FileRoutesByTo {
   '/energy-transition': typeof EnergyTransitionRoute
   '/ev': typeof EvRoute
   '/faq': typeof FaqRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/get-electricity': typeof GetElectricityRoute
   '/get-fuel': typeof GetFuelRoute
   '/green-energy': typeof GreenEnergyRoute
@@ -641,6 +663,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsRoute
   '/register': typeof RegisterRoute
   '/request-energy-quote': typeof RequestEnergyQuoteRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/smart-metering': typeof SmartMeteringRoute
   '/solar-power': typeof SolarPowerRoute
   '/team-invite': typeof TeamInviteRoute
@@ -658,6 +681,7 @@ export interface FileRoutesByTo {
   '/academy/partnerships': typeof AcademyPartnershipsRoute
   '/academy/privacy': typeof AcademyPrivacyRoute
   '/academy/programmes': typeof AcademyProgrammesRoute
+  '/academy/reset-password': typeof AcademyResetPasswordRoute
   '/academy/scholarship': typeof AcademyScholarshipRoute
   '/academy/workplace': typeof AcademyWorkplaceRoute
   '/api/sophia': typeof ApiSophiaRoute
@@ -716,6 +740,7 @@ export interface FileRoutesById {
   '/energy-transition': typeof EnergyTransitionRoute
   '/ev': typeof EvRoute
   '/faq': typeof FaqRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/get-electricity': typeof GetElectricityRoute
   '/get-fuel': typeof GetFuelRoute
   '/green-energy': typeof GreenEnergyRoute
@@ -729,6 +754,7 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRoute
   '/register': typeof RegisterRoute
   '/request-energy-quote': typeof RequestEnergyQuoteRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/smart-metering': typeof SmartMeteringRoute
   '/solar-power': typeof SolarPowerRoute
   '/team-invite': typeof TeamInviteRoute
@@ -746,6 +772,7 @@ export interface FileRoutesById {
   '/academy/partnerships': typeof AcademyPartnershipsRoute
   '/academy/privacy': typeof AcademyPrivacyRoute
   '/academy/programmes': typeof AcademyProgrammesRoute
+  '/academy/reset-password': typeof AcademyResetPasswordRoute
   '/academy/scholarship': typeof AcademyScholarshipRoute
   '/academy/workplace': typeof AcademyWorkplaceRoute
   '/api/sophia': typeof ApiSophiaRoute
@@ -804,6 +831,7 @@ export interface FileRouteTypes {
     | '/energy-transition'
     | '/ev'
     | '/faq'
+    | '/forgot-password'
     | '/get-electricity'
     | '/get-fuel'
     | '/green-energy'
@@ -817,6 +845,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/register'
     | '/request-energy-quote'
+    | '/reset-password'
     | '/smart-metering'
     | '/solar-power'
     | '/team-invite'
@@ -834,6 +863,7 @@ export interface FileRouteTypes {
     | '/academy/partnerships'
     | '/academy/privacy'
     | '/academy/programmes'
+    | '/academy/reset-password'
     | '/academy/scholarship'
     | '/academy/workplace'
     | '/api/sophia'
@@ -890,6 +920,7 @@ export interface FileRouteTypes {
     | '/energy-transition'
     | '/ev'
     | '/faq'
+    | '/forgot-password'
     | '/get-electricity'
     | '/get-fuel'
     | '/green-energy'
@@ -903,6 +934,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/register'
     | '/request-energy-quote'
+    | '/reset-password'
     | '/smart-metering'
     | '/solar-power'
     | '/team-invite'
@@ -920,6 +952,7 @@ export interface FileRouteTypes {
     | '/academy/partnerships'
     | '/academy/privacy'
     | '/academy/programmes'
+    | '/academy/reset-password'
     | '/academy/scholarship'
     | '/academy/workplace'
     | '/api/sophia'
@@ -977,6 +1010,7 @@ export interface FileRouteTypes {
     | '/energy-transition'
     | '/ev'
     | '/faq'
+    | '/forgot-password'
     | '/get-electricity'
     | '/get-fuel'
     | '/green-energy'
@@ -990,6 +1024,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/register'
     | '/request-energy-quote'
+    | '/reset-password'
     | '/smart-metering'
     | '/solar-power'
     | '/team-invite'
@@ -1007,6 +1042,7 @@ export interface FileRouteTypes {
     | '/academy/partnerships'
     | '/academy/privacy'
     | '/academy/programmes'
+    | '/academy/reset-password'
     | '/academy/scholarship'
     | '/academy/workplace'
     | '/api/sophia'
@@ -1065,6 +1101,7 @@ export interface RootRouteChildren {
   EnergyTransitionRoute: typeof EnergyTransitionRoute
   EvRoute: typeof EvRoute
   FaqRoute: typeof FaqRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   GetElectricityRoute: typeof GetElectricityRoute
   GetFuelRoute: typeof GetFuelRoute
   GreenEnergyRoute: typeof GreenEnergyRoute
@@ -1078,6 +1115,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute
   RegisterRoute: typeof RegisterRoute
   RequestEnergyQuoteRoute: typeof RequestEnergyQuoteRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SmartMeteringRoute: typeof SmartMeteringRoute
   SolarPowerRoute: typeof SolarPowerRoute
   TeamInviteRoute: typeof TeamInviteRoute
@@ -1093,6 +1131,7 @@ export interface RootRouteChildren {
   AcademyPartnershipsRoute: typeof AcademyPartnershipsRoute
   AcademyPrivacyRoute: typeof AcademyPrivacyRoute
   AcademyProgrammesRoute: typeof AcademyProgrammesRoute
+  AcademyResetPasswordRoute: typeof AcademyResetPasswordRoute
   AcademyScholarshipRoute: typeof AcademyScholarshipRoute
   AcademyWorkplaceRoute: typeof AcademyWorkplaceRoute
   ApiSophiaRoute: typeof ApiSophiaRoute
@@ -1260,6 +1299,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/get-electricity': {
       id: '/get-electricity'
       path: '/get-electricity'
@@ -1349,6 +1395,13 @@ declare module '@tanstack/react-router' {
       path: '/request-energy-quote'
       fullPath: '/request-energy-quote'
       preLoaderRoute: typeof RequestEnergyQuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/smart-metering': {
@@ -1475,6 +1528,13 @@ declare module '@tanstack/react-router' {
       path: '/academy/programmes'
       fullPath: '/academy/programmes'
       preLoaderRoute: typeof AcademyProgrammesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/reset-password': {
+      id: '/academy/reset-password'
+      path: '/academy/reset-password'
+      fullPath: '/academy/reset-password'
+      preLoaderRoute: typeof AcademyResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/academy/scholarship': {
@@ -1764,6 +1824,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnergyTransitionRoute: EnergyTransitionRoute,
   EvRoute: EvRoute,
   FaqRoute: FaqRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   GetElectricityRoute: GetElectricityRoute,
   GetFuelRoute: GetFuelRoute,
   GreenEnergyRoute: GreenEnergyRoute,
@@ -1777,6 +1838,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   RegisterRoute: RegisterRoute,
   RequestEnergyQuoteRoute: RequestEnergyQuoteRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SmartMeteringRoute: SmartMeteringRoute,
   SolarPowerRoute: SolarPowerRoute,
   TeamInviteRoute: TeamInviteRoute,
@@ -1792,6 +1854,7 @@ const rootRouteChildren: RootRouteChildren = {
   AcademyPartnershipsRoute: AcademyPartnershipsRoute,
   AcademyPrivacyRoute: AcademyPrivacyRoute,
   AcademyProgrammesRoute: AcademyProgrammesRoute,
+  AcademyResetPasswordRoute: AcademyResetPasswordRoute,
   AcademyScholarshipRoute: AcademyScholarshipRoute,
   AcademyWorkplaceRoute: AcademyWorkplaceRoute,
   ApiSophiaRoute: ApiSophiaRoute,

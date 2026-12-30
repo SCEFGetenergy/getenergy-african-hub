@@ -12,6 +12,11 @@ describe('request-answer route ownership', () => {
     expect(isReactPage('/chat')).toBe(true);
     expect(isReactPage('/chatter')).toBe(false);
   });
+  it('renders account recovery through the React outlet', () => {
+    expect(isReactPage('/forgot-password')).toBe(true);
+    expect(isReactPage('/reset-password')).toBe(true);
+    expect(isReactPage('/academy/reset-password')).toBe(true);
+  });
   it('does not consume unrelated legacy or unknown routes', () => {
     expect(isReactPage('/register')).toBe(false);
     expect(isReactPage('/renewables-bess')).toBe(false);
