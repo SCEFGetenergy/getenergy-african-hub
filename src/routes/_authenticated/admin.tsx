@@ -14,6 +14,8 @@ import { AuditLog, DocumentReview, Invitations, PaymentRequests } from "@/compon
 import { Overview, RequestsInbox, ServiceAvailability, SiteNoticeEditor } from "@/components/admin/ControlCentre";
 import { PERMISSIONS, TeamPermissions, type PermissionKey } from "@/components/admin/TeamPermissions";
 import { visibleSections } from "@/lib/adminAccess";
+import { staffGate } from "@/lib/staffAccess";
+import { StaffAuthenticator } from "@/components/admin/StaffAuthenticator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Chats, useChatDesk } from "@/components/admin/Chats";
 import { IntakeDesk } from "@/components/admin/IntakeDesk";
@@ -43,8 +45,24 @@ function ChatWaiting() { const n = useChatDesk(); return n ? <> ({n})</> : null;
 function ChatDesk() { return <Chats />; }
 
 function AdminPage() {
+  const qc = useQueryClient();
+  const gate = useQuery({
+    queryKey: ["staff-gate"],
+    queryFn: async () => {
+      const { data: u } = await supabase.auth.getUser();
+      if (!u.user) return "not-staff" as const;
+      const [roles, level, factors] = await Promise.all([
+        supabase.from("user_roles").select("id", { count: "exact", head: true }).eq("user_id", u.user.id),
+        supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+        supabase.auth.mfa.listFactors(),
+      ]);
+      return staffGate({ roles: roles.count ?? 0, level: level.data?.currentLevel ?? null, verifiedFactors: factors.data?.totp.length ?? 0 });
+    },
+  });
+  const open = gate.data === "ok" || gate.data === "not-staff";
   const access = useQuery({
     queryKey: ["admin-access"],
+    enabled: open,
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
       if (!u.user) return null;
@@ -58,7 +76,9 @@ function AdminPage() {
     },
   });
 
-  if (access.isLoading) return <Section><p>Checking access…</p></Section>;
+  if (gate.data === "enroll" || gate.data === "challenge")
+    return <StaffAuthenticator mode={gate.data} onDone={() => { void qc.invalidateQueries({ queryKey: ["staff-gate"] }); void qc.invalidateQueries({ queryKey: ["admin-access"] }); }} />;
+  if (gate.isLoading || access.isLoading) return <Section><p>Checking access…</p></Section>;
   const a = access.data;
   const any = a && (a.admin || PERMISSIONS.some((p) => a[p.key]));
   if (!a || !any)
