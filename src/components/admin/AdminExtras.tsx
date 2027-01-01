@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { STAFF_ROLES, roleLabel, type StaffRole } from "@/lib/staffAccess";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,7 +12,7 @@ const box = "mt-4 overflow-x-auto rounded-xl border border-border bg-card";
 export function Invitations() {
   const qc = useQueryClient();
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState<"admin" | "staff">("staff");
+  const [role, setRole] = useState<StaffRole>("staff");
   const [link, setLink] = useState("");
   const { data } = useQuery({ queryKey: ["admin-invites"], queryFn: async () => (await supabase.from("admin_invitations").select("id, email, role, expires_at, accepted_at, revoked_at, created_at").order("created_at", { ascending: false })).data ?? [] });
   const create = useMutation({
@@ -34,7 +35,7 @@ export function Invitations() {
       <p className="mt-1 text-xs text-muted-foreground">Single-use links that expire after 72 hours and only work for the invited email address. Copy the link and send it to the team member yourself.</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Input aria-label="Team member email" type="email" placeholder="name@company.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-11 max-w-xs" />
-        <select aria-label="Role" value={role} onChange={(e) => setRole(e.target.value as "admin" | "staff")} className="h-11 rounded-md border border-input bg-background px-2 text-sm"><option value="staff">Staff</option><option value="admin">Admin</option></select>
+        <select aria-label="Role" value={role} onChange={(e) => setRole(e.target.value as StaffRole)} className="h-11 rounded-md border border-input bg-background px-2 text-sm">{[...STAFF_ROLES].reverse().map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}</select>
         <Button className="min-h-11" onClick={() => create.mutate()} disabled={create.isPending || !email}>Create invitation</Button>
       </div>
       {link ? <div className="mt-3 rounded-lg border border-border bg-surface p-3 text-sm"><p className="font-semibold">Invitation link (shown once):</p><code className="mt-1 block break-all text-xs">{link}</code><Button size="sm" variant="outline" className="mt-2 min-h-11" onClick={() => { void navigator.clipboard.writeText(link); toast.success("Copied"); }}>Copy link</Button></div> : null}
@@ -42,7 +43,7 @@ export function Invitations() {
         {!data?.length ? <li className="p-3 text-muted-foreground">No invitations yet.</li> : null}
         {data?.map((i) => (
           <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
-            <span>{i.email} · <span className="font-semibold">{i.role}</span> · {state(i)}<span className="block text-xs text-muted-foreground">Sent {new Date(i.created_at).toLocaleString()}</span></span>
+            <span>{i.email} · <span className="font-semibold">{roleLabel(i.role)}</span> · {state(i)}<span className="block text-xs text-muted-foreground">Sent {new Date(i.created_at).toLocaleString()}</span></span>
             {state(i) === "Pending" ? <Button size="sm" variant="ghost" className="min-h-11" onClick={() => revoke.mutate(i.id)}>Revoke</Button> : null}
           </li>
         ))}

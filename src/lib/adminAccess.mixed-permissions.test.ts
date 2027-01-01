@@ -7,6 +7,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { verifyWithAuthenticator } from "@/test/staffSession";
 
 const URL = process.env["SUPABASE_URL"];
 const PUB = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -72,6 +73,7 @@ describe.skipIf(!enabled)("mixed staff permissions unlock only matching server a
     staff = client(PUB!);
     const s = await staff.auth.signInWithPassword({ email, password });
     if (s.error) throw s.error;
+    await verifyWithAuthenticator(staff);
   }, 30_000);
 
   afterAll(async () => {

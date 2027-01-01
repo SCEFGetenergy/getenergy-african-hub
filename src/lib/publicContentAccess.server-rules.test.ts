@@ -6,6 +6,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { verifyWithAuthenticator } from "@/test/staffSession";
 
 const URL = process.env["SUPABASE_URL"];
 const PUB = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -43,6 +44,9 @@ describe.skipIf(!enabled)("public content write protection", () => {
   beforeAll(async () => {
     service = client(SERVICE!);
     anonymous = client(PUB!);
+    // The database refuses to remove an administrator when exactly two exist, so a temporary one could not be cleaned up.
+    const admins = await service.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
+    if (admins.count === 1) throw new Error("Not safe to run while exactly one administrator exists: the temporary administrator could not be removed afterwards.");
     for (const [kind, role] of [["staff", "staff"], ["admin", "admin"]] as const) {
       const email = `public-access-${kind}-${stamp}@getenergytest.dev`;
       const { data, error } = await service.auth.admin.createUser({ email, password, email_confirm: true });
@@ -55,6 +59,7 @@ describe.skipIf(!enabled)("public content write protection", () => {
       const c = client(PUB!);
       const s = await c.auth.signInWithPassword({ email, password });
       if (s.error) throw s.error;
+      await verifyWithAuthenticator(c);
       if (kind === "staff") staff = c;
       else fullAdmin = c;
     }

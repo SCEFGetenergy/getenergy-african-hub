@@ -16,6 +16,7 @@ import { PERMISSIONS, TeamPermissions, type PermissionKey } from "@/components/a
 import { visibleSections } from "@/lib/adminAccess";
 import { staffGate } from "@/lib/staffAccess";
 import { StaffAuthenticator } from "@/components/admin/StaffAuthenticator";
+import { BusinessCover, SellingSwitches } from "@/components/admin/BusinessSettings";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Chats, useChatDesk } from "@/components/admin/Chats";
 import { IntakeDesk } from "@/components/admin/IntakeDesk";
@@ -104,7 +105,8 @@ function AdminPage() {
     a.admin && { v: "token-sales", l: "Token sales", c: <TokenSales /> },
     (s.has("notice") || s.has("availability")) && { v: "content", l: "Content & availability", c: <>{s.has("notice") ? <SiteNoticeEditor /> : null}{s.has("availability") ? <ServiceAvailability /> : null}</> },
     s.has("academy") && { v: "academy", l: "Academy", c: <><Fees /><Employers /><Applications /><DocumentReview /><PaymentRequests /></> },
-    s.has("team") && { v: "team", l: "Team & audit", c: <>{s.has("permissions") ? <TeamPermissions /> : null}<Invitations /><AuditLog /></> },
+    s.has("team") && { v: "team", l: "Team & audit", c: <>{s.has("permissions") ? <><TeamPermissions /><BusinessCover /></> : null}<Invitations /><AuditLog /></> },
+    a.admin && { v: "businesses", l: "Businesses", c: <SellingSwitches /> },
   ].filter(Boolean) as { v: string; l: string; c: React.ReactNode }[];
 
   const tab = "min-h-11 px-3";

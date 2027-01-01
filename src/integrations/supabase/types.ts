@@ -684,6 +684,37 @@ export type Database = {
         }
         Relationships: []
       }
+      businesses: {
+        Row: {
+          can_sell: boolean
+          code: string
+          name: string
+          selling_on: boolean
+          sort: number
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          can_sell?: boolean
+          code: string
+          name: string
+          selling_on?: boolean
+          sort?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          can_sell?: boolean
+          code?: string
+          name?: string
+          selling_on?: boolean
+          sort?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       certification_employers: {
         Row: {
           certification_code: string
@@ -1962,6 +1993,34 @@ export type Database = {
           },
         ]
       }
+      job_runs: {
+        Row: {
+          detail: string | null
+          finished_at: string | null
+          id: string
+          job: string
+          ok: boolean | null
+          started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          detail?: string | null
+          finished_at?: string | null
+          id?: string
+          job: string
+          ok?: boolean | null
+          started_at?: string
+        }
+        Update: {
+          detail?: string | null
+          finished_at?: string | null
+          id?: string
+          job?: string
+          ok?: boolean | null
+          started_at?: string
+        }
+        Relationships: []
+      }
       kb_entries: {
         Row: {
           answer: string
@@ -2284,6 +2343,39 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_business_scope: {
+        Row: {
+          business_code: string
+          created_at: string
+          granted_by: string | null
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_code: string
+          created_at?: string
+          granted_by?: string | null
+          id?: string
+          user_id: string
+        }
+        Update: {
+          business_code?: string
+          created_at?: string
+          granted_by?: string | null
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_business_scope_business_code_fkey"
+            columns: ["business_code"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
       unanswered_questions: {
         Row: {
           alert_provider_status: number | null
@@ -2573,6 +2665,13 @@ export type Database = {
         }
         Returns: Json
       }
+      remove_staff_role: {
+        Args: {
+          p_role: Database["public"]["Enums"]["app_role"]
+          p_user_id: string
+        }
+        Returns: undefined
+      }
       request_ip_allowed: {
         Args: { p_limit: number; p_scope: string; p_window_seconds: number }
         Returns: boolean
@@ -2605,6 +2704,19 @@ export type Database = {
         Args: { p_granted: boolean; p_permission: string; p_user_id: string }
         Returns: undefined
       }
+      set_business_selling: {
+        Args: { p_code: string; p_on: boolean }
+        Returns: undefined
+      }
+      set_staff_business: {
+        Args: { p_code: string; p_granted: boolean; p_user_id: string }
+        Returns: undefined
+      }
+      staff_covers_business: {
+        Args: { _code: string; _user_id: string }
+        Returns: boolean
+      }
+      staff_mfa_ok: { Args: Record<PropertyKey, never>; Returns: boolean }
       submit_electricity_token_request: {
         Args: {
           p_amount_ngn: number
@@ -2651,7 +2763,14 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "staff"
+      app_role:
+        | "admin"
+        | "staff"
+        | "support"
+        | "manager"
+        | "finance"
+        | "examiner"
+        | "auditor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -2779,7 +2898,15 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "staff"],
+      app_role: [
+        "admin",
+        "staff",
+        "support",
+        "manager",
+        "finance",
+        "examiner",
+        "auditor",
+      ],
     },
   },
 } as const
