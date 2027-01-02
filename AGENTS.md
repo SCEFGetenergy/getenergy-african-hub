@@ -47,3 +47,5 @@
 - The six businesses are fuel, power, electricity, auto, academy, eea54 in pillars.ts; GETS Trading is a plain header link and its screens are in src/components/trading with browser-only saved entries read after mount. Why: owner's structure and no hydration mismatch.
 - Live chat (src/lib/chat.ts, src/components/chat, /chat, admin Chats) uses a browser-held secret checked by the chat_* functions; team via view_requests; new chats reuse the lead-alert callback. Why: no visitor accounts or direct table access.
 - One typeface, Barlow, self-hosted in public/fonts; the brand is written "GET Energy" in visible text. Why: owner's package.
+
+- Staff roles remain in user_roles; has_role/has_permission require verified authenticator sessions. Business cover is staff_business_scope and selling switches are businesses; keep Trading unsellable and protect the last two admins. Why: one database-enforced staff and sales foundation, not parallel roles or switches.

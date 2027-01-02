@@ -1,6 +1,6 @@
 # Stage 1A: database change for your approval
 
-Nothing below has run yet.
+Approved and applied on 1 January 2027 as `0038_stage_1a_roles_selling_switches.sql`. The SQL below is exactly what ran. No public-site publish was performed.
 
 ## In plain words
 
@@ -17,7 +17,7 @@ Nothing below has run yet.
 
 No table, column or row is dropped, renamed or edited. Three existing functions are replaced in place with the same names and inputs: `has_role`, `has_permission`, `set_admin_permission`.
 
-Row counts today, to be compared after the change: 55 requests, 7 profiles, 3,610 audit entries, 25 permission rows, 0 role rows, 8 invitations, 2 Academy payments.
+Row counts immediately before and after the change were identical: 55 requests, 7 profiles, 3,610 audit entries, 25 permission rows, 0 role rows, 8 invitations, 2 Academy payments.
 
 ## The SQL
 

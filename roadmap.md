@@ -1,5 +1,13 @@
 # Roadmap
 
+## Customer accounts and sales — approved stage 1A
+- [x] Apply the approved roles, authenticator access checks, business cover, selling switches, two-admin guard and job-log migration; existing record counts unchanged
+- [x] Team screens for all roles, role removal, business cover and selling switches
+- [x] Verify real sign-in and authenticator setup/challenge, desktop/phone screens and database rules; test accounts removed
+- [ ] Set up the first two real administrators — waiting for the owner to name them
+- [ ] Publish stage 1A — requires the owner’s separate approval
+- [ ] Stages 1B–1G and Release 2 — each requires separate approval; not started
+
 ## Six-pillar restructure (GET Electricity, GET Academy, GET Auto, EEA54.AFRICA, GET Fuel, GET E-Mobility)
 - [x] Each pillar on the top navigation bar with its services and enquiry button; company links in one menu
 - [x] Homepage, services overview, footer, contact choices and service-page enquiry strips aligned; submissions and references unchanged
